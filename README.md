@@ -1,0 +1,60 @@
+# Hi, I'm Shaik Hidayatulla 👋
+
+<p align="center">
+  <img src="https://readme-typing-svg.demolab.com?font=Outfit&weight=600&size=22&pause=1000&color=10B981&width=435&lines=Full-Stack+%26+AI+Developer;Quantum+Computing+Explorer;Building+Intelligent+Systems" alt="Typing SVG" />
+</p>
+
+<p align="center">
+  <a href="mailto:hidayatullashaik268@gmail.com"><img src="https://img.shields.io/badge/Email-hidayatullashaik268%40gmail.com-10B981?style=flat-square&logo=gmail&logoColor=white" alt="Email" /></a>
+  <a href="https://github.com/Hidayatulla268"><img src="https://img.shields.io/badge/GitHub-Hidayatulla268-181717?style=flat-square&logo=github&logoColor=white" alt="GitHub" /></a>
+</p>
+
+---
+
+### 💫 About Me
+
+I am a passionate software engineer and developer specializing in building intelligent web applications, AI models, and exploring the frontiers of **Quantum Computing**. I love creating sleek, high-performance user interfaces and integrating them with state-of-the-art LLMs (like Google Gemini) to solve real-world problems.
+
+- 🔭 I’m currently building: **Farm-Q** (Smart AI Agriculture Assistant) and **Indian Election Assistant**.
+- ⚛️ I'm researching: **Quantum algorithms** using Qiskit (specifically Grover's Search and quantum phase estimation).
+- 💬 Ask me about: Web development, AI multi-agent debate design, or quantum simulations on local simulators!
+- ⚡ Fun fact: I run simulators on my local Ryzen 5 machine to run IBM Qiskit quantum circuits!
+
+---
+
+### 🛠️ Tech Stack & Skills
+
+<p align="left">
+  <a href="https://skillicons.dev">
+    <img src="https://skillicons.dev/icons?i=html,css,js,python,streamlit,git,vscode,github,py" alt="My Skills" />
+  </a>
+</p>
+
+- **Languages & Frameworks**: HTML5, CSS3, JavaScript, Python, Streamlit
+- **AI & Integrations**: Google Gemini API, OpenAI API, LLM Prompt Engineering, Multi-Agent Orchestrations
+- **Quantum Computing**: IBM Qiskit, Qiskit Aer Simulator, IBM Quantum Cloud
+- **Tools**: Git, GitHub Desktop, VS Code, Anaconda
+
+---
+
+### 🚀 Projects Showcase
+
+| Project | Tech Stack | Live Demo / Repo | Description |
+| :--- | :--- | :--- | :--- |
+| **🌾 Farm-Q** | HTML5, CSS3, JS, Gemini API, Speech Synthesis | [Live Link 🌐](https://hidayatulla268.github.io/Farm-Q/) / [Repo 📁](https://github.com/Hidayatulla268/Farm-Q) | **Smart AI Agriculture Assistant.** Diagnoses plant diseases via leaf photos (multimodal AI), provides weather-based watering and soil advisories, and reads guidelines aloud in local languages (English, Hindi, Telugu). |
+| **🗳️ Indian Election Assistant** | HTML5, CSS3, JS, Gemini API, Civic Info API | [Live Link 🌐](https://hidayatulla268.github.io/Election-Assistant/) / [Repo 📁](https://github.com/Hidayatulla268/Election-Assistant) | **Sleek interactive voter guide.** Uses Dark Mode Glassmorphism to explain registration/voting processes, timeline of elections, and has a Gemini AI chatbot to answer civic queries. |
+| **🤖 Multi-Agent AI Debate** | Python, Streamlit, Gemini 2.0 Flash | [Repo 📁](https://github.com/Hidayatulla268/multiagentdebate) | **AI-vs-AI Debate Arena.** Prompts opposing Gemini agents to debate topics (e.g. AI replacing jobs) over multiple rounds and tasks a third Judge agent to provide a final balanced verdict. |
+| **⚛️ Grover's Search Simulation** | Python, IBM Qiskit, AerSimulator | [Repo 📁](https://github.com/Hidayatulla268/quantum) | **Quantum computing circuit simulation.** Implements and visualizes a 2-qubit Grover's Search algorithm locally, marking the $\|11\rangle$ state and amplifying its probability. |
+
+---
+
+### 📊 GitHub Activity & Statistics
+
+<p align="center">
+  <img src="https://github-readme-stats.vercel.app/api?username=Hidayatulla268&show_icons=true&theme=vue-dark&locale=en" alt="Shaik's GitHub Stats" style="max-width: 100%;" />
+  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=Hidayatulla268&layout=compact&theme=vue-dark&locale=en" alt="Shaik's Top Langs" style="max-width: 100%;" />
+</p>
+
+<p align="center">
+  <img src="https://streak-stats.demolab.com/?user=Hidayatulla268&theme=vue-dark" alt="Shaik's Contribution Streak" style="max-width: 100%;" />
+</p>
