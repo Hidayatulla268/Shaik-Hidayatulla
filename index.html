@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="matrix">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <!-- SEO Meta -->
+  <title>Shaik Hidayatulla | Full-Stack & AI Engineer</title>
+  <meta name="description" content="Shaik Hidayatulla — Full-Stack Software Engineer & AI Developer building intelligent web applications, AI systems, and modern digital experiences.">
+  <meta name="keywords" content="Shaik Hidayatulla, Full-Stack Developer, AI Engineer, Google Gemini API, Farm-Q, Web Development, Portfolio">
+  <meta name="author" content="Shaik Hidayatulla">
+  <meta property="og:title" content="Shaik Hidayatulla | Full-Stack & AI Engineer">
+  <meta property="og:description" content="Explore intelligent AI systems, full-stack applications, and interactive projects by Shaik Hidayatulla.">
+  <meta property="og:type" content="website">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <!-- FontAwesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- VANTA / Canvas Background -->
+  <canvas id="bg-canvas"></canvas>
+
+  <!-- Cursor Elements -->
+  <div id="cursor-dot"></div>
+  <div id="cursor-ring"></div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- ============================================================
+       NAVIGATION
+       ============================================================ -->
+  <header>
+    <nav class="navbar" id="navbar">
+      <a href="#hero" class="nav-brand">
+        <div class="brand-mark">SH</div>
+        <span>Shaik<span class="brand-accent">.dev</span></span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#hero" class="nav-link active">Home</a></li>
+        <li><a href="#about" class="nav-link">About</a></li>
+        <li><a href="#skills" class="nav-link">Skills</a></li>
+        <li><a href="#projects" class="nav-link">Projects</a></li>
+        <li><a href="#studio" class="nav-link">AI Studio</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="https://github.com/Hidayatulla268" target="_blank" rel="noopener noreferrer" class="btn-hire">
+          <i class="fa-brands fa-github"></i>
+          <span>GitHub</span>
+        </a>
+        <button class="mobile-toggle" aria-label="Toggle Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ============================================================
+         HERO SECTION
+         ============================================================ -->
+    <section id="hero" class="hero">
+      <div class="hero-inner">
+
+        <div class="hero-eyebrow fade-up">
+          <span class="status-dot"></span>
+          <span>Open to Full-Stack &amp; AI Engineering roles</span>
+        </div>
+
+        <h1 class="hero-name fade-up delay-1">
+          <span class="name-line">Shaik</span>
+          <span class="name-line accent-text">Hidayatulla</span>
+        </h1>
+
+        <div class="hero-role fade-up delay-2">
+          <span id="hero-typing-text">Full-Stack Software Engineer</span>
+          <span class="cursor-blink">|</span>
+        </div>
+
+        <p class="hero-bio fade-up delay-3">
+          Building next-generation AI systems, modern web applications, and intelligent platforms that solve real-world problems with precision and craft.
+        </p>
+
+        <div class="hero-actions fade-up delay-4">
+          <a href="#projects" class="cta-primary">
+            <span>View My Work</span>
+            <i class="fa-solid fa-arrow-right"></i>
+          </a>
+          <a href="#contact" class="cta-secondary">
+            <span>Let's Talk</span>
+          </a>
+        </div>
+
+        <div class="hero-metrics fade-up delay-5">
+          <div class="metric">
+            <div class="metric-num" data-target="5" data-suffix="+">0+</div>
+            <div class="metric-label">Projects Built</div>
+          </div>
+          <div class="metric-divider"></div>
+          <div class="metric">
+            <div class="metric-num" data-target="100" data-suffix="%">0%</div>
+            <div class="metric-label">AI Integrated</div>
+          </div>
+          <div class="metric-divider"></div>
+          <div class="metric">
+            <div class="metric-num" data-target="100" data-suffix="+">0+</div>
+            <div class="metric-label">GitHub Commits</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Floating 3D Canvas -->
+      <div class="hero-3d fade-up delay-2">
+        <canvas id="hero-visual-canvas"></canvas>
+        <div class="hero-3d-label">
+          <i class="fa-solid fa-microchip"></i>
+          <div>
+            <strong>AI Systems Engineer</strong>
+            <span>Gemini · LangChain · Multi-Agent</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Scroll Indicator -->
+      <div class="scroll-hint">
+        <div class="scroll-line"></div>
+        <span>Scroll</span>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         ABOUT SECTION
+         ============================================================ -->
+    <section id="about">
+      <div class="container">
+        <div class="section-label fade-up">
+          <span class="label-line"></span>
+          <span class="label-text">// about_me</span>
+        </div>
+        <h2 class="section-title fade-up delay-1">Engineering <span class="accent-text">Intelligent Software</span></h2>
+
+        <div class="about-grid">
+          <div class="about-text fade-up delay-1">
+            <p>I'm a passionate software engineer specializing in building intelligent web applications, AI models, and scalable digital solutions. I love creating high-performance user interfaces and integrating cutting-edge LLMs like <strong>Google Gemini</strong> to solve real-world challenges.</p>
+            <p>From AI-powered agriculture assistants to civic technology applications and modern campus portals — I focus on clean code, impactful design, and intelligent automation.</p>
+
+            <div class="about-pillars">
+              <div class="pillar">
+                <div class="pillar-icon">🤖</div>
+                <h4>AI & LLM Systems</h4>
+                <p>Gemini API, Multi-Agent frameworks, real-world AI integrations</p>
+              </div>
+              <div class="pillar">
+                <div class="pillar-icon">🌐</div>
+                <h4>Full-Stack Web</h4>
+                <p>Modern JavaScript, Python, Streamlit, REST APIs, responsive UI</p>
+              </div>
+              <div class="pillar">
+                <div class="pillar-icon">⚡</div>
+                <h4>Performance First</h4>
+                <p>WebGL, canvas animations, 60fps rendering, optimized UX</p>
+              </div>
+              <div class="pillar">
+                <div class="pillar-icon">🎯</div>
+                <h4>Impact Driven</h4>
+                <p>Real-world agricultural AI, civic tech, student platforms</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="about-timeline fade-up delay-2">
+            <h3>Education & Journey</h3>
+            <div class="timeline">
+              <div class="tl-item">
+                <div class="tl-dot"></div>
+                <div class="tl-meta">2022 – Present</div>
+                <h4 class="tl-title">B.Tech — Computer Science</h4>
+                <p class="tl-desc">VVIT University, Andhra Pradesh. Specializing in AI, Web Systems, and Cloud Computing.</p>
+              </div>
+              <div class="tl-item">
+                <div class="tl-dot alt"></div>
+                <div class="tl-meta">2024</div>
+                <h4 class="tl-title">Farm-Q: AI Agriculture Platform</h4>
+                <p class="tl-desc">Built an LLM-powered crop diagnosis and treatment recommendation system using Gemini API.</p>
+              </div>
+              <div class="tl-item">
+                <div class="tl-dot"></div>
+                <div class="tl-meta">2024</div>
+                <h4 class="tl-title">Multi-Agent AI Research</h4>
+                <p class="tl-desc">Developed a debate-based multi-agent architecture to reduce LLM hallucination at scale.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SKILLS SECTION
+         ============================================================ -->
+    <section id="skills">
+      <div class="container">
+        <div class="section-label fade-up">
+          <span class="label-line"></span>
+          <span class="label-text">// tech_stack</span>
+        </div>
+        <h2 class="section-title fade-up delay-1">My <span class="accent-text">Technical Arsenal</span></h2>
+
+        <div class="skills-filter fade-up delay-2">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="ai">AI & LLMs</button>
+          <button class="filter-btn" data-filter="web">Full-Stack Web</button>
+          <button class="filter-btn" data-filter="tools">Dev Tools</button>
+        </div>
+
+        <div class="skills-grid">
+          <!-- AI & LLMs -->
+          <div class="skill-card fade-up" data-category="ai">
+            <div class="skill-hd">
+              <span class="skill-emoji">🤖</span>
+              <div>
+                <h4>Google Gemini API</h4>
+                <span>AI & LLMs</span>
+              </div>
+            </div>
+            <div class="skill-bar"><div class="skill-fill" data-w="92%"></div></div>
+          </div>
+
+          <div class="skill-card fade-up delay-1" data-category="ai">
+            <div class="skill-hd">
+              <span class="skill-emoji">⚡</span>
+              <div>
+                <h4>Multi-Agent Systems</h4>
+                <span>AI & LLMs</span>
+              </div>
+            </div>
+            <div class="skill-bar"><div class="skill-fill" data-w="85%"></div></div>
+          </div>
+
+          <div class="skill-card fade-up delay-2" data-category="ai">
+            <div class="skill-hd">
+              <span class="skill-emoji">🧠</span>
+              <div>
+                <h4>LangChain / LLM Chains</h4>
+                <span>AI & LLMs</span>
+              </div>
+            </div>
+            <div class="skill-bar"><div class="skill-fill" data-w="80%"></div></div>
+          </div>
+
+          <div class="skill-card fade-up delay-3" data-category="ai">
+            <div class="skill-hd">
+              <span class="skill-emoji">📊</span>
+              <div>
+                <h4>Streamlit Apps</h4>
+                <span>AI & LLMs</span>
+              </div>
+            </div>
+            <div class="skill-bar"><div class="skill-fill" data-w="90%"></div></div>
+          </div>
+
+          <!-- Web -->
+          <div class="skill-card fade-up" data-category="web">
+            <div class="skill-hd">
+              <span class="skill-emoji">🐍</span>
+              <div>
+                <h4>Python</h4>
+                <span>Full-Stack Web</span>
+              </div>
+            </div>
+            <div class="skill-bar"><div class="skill-fill" data-w="93%"></div></div>
+          </div>
+
+          <div class="skill-card fade-up delay-1" data-category="web">
+            <div class="skill-hd">
+              <span class="skill-emoji">⚡</span>
+              <div>
+                <h4>JavaScript (ES6+)</h4>
+                <span>Full-Stack Web</span>
+              </div>
+            </div>
+            <div class="skill-bar"><div class="skill-fill" data-w="88%"></div></div>
+          </div>
+
+          <div class="skill-card fade-up delay-2" data-category="web">
+            <div class="skill-hd">
+              <span class="skill-emoji">🎨</span>
+              <div>
+                <h4>HTML5 & CSS3</h4>
+                <span>Full-Stack Web</span>
+              </div>
+            </div>
+            <div class="skill-bar"><div class="skill-fill" data-w="95%"></div></div>
+          </div>
+
+          <div class="skill-card fade-up delay-3" data-category="web">
+            <div class="skill-hd">
+              <span class="skill-emoji">🔗</span>
+              <div>
+                <h4>REST API Design</h4>
+                <span>Full-Stack Web</span>
+              </div>
+            </div>
+            <div class="skill-bar"><div class="skill-fill" data-w="82%"></div></div>
+          </div>
+
+          <!-- Tools -->
+          <div class="skill-card fade-up" data-category="tools">
+            <div class="skill-hd">
+              <span class="skill-emoji">🐙</span>
+              <div>
+                <h4>Git & GitHub</h4>
+                <span>Dev Tools</span>
+              </div>
+            </div>
+            <div class="skill-bar"><div class="skill-fill" data-w="90%"></div></div>
+          </div>
+
+          <div class="skill-card fade-up delay-1" data-category="tools">
+            <div class="skill-hd">
+              <span class="skill-emoji">🌐</span>
+              <div>
+                <h4>Three.js / WebGL</h4>
+                <span>Dev Tools</span>
+              </div>
+            </div>
+            <div class="skill-bar"><div class="skill-fill" data-w="75%"></div></div>
+          </div>
+
+          <div class="skill-card fade-up delay-2" data-category="tools">
+            <div class="skill-hd">
+              <span class="skill-emoji">☁️</span>
+              <div>
+                <h4>Cloud Deployment</h4>
+                <span>Dev Tools</span>
+              </div>
+            </div>
+            <div class="skill-bar"><div class="skill-fill" data-w="78%"></div></div>
+          </div>
+
+          <div class="skill-card fade-up delay-3" data-category="tools">
+            <div class="skill-hd">
+              <span class="skill-emoji">🐧</span>
+              <div>
+                <h4>Linux & CLI</h4>
+                <span>Dev Tools</span>
+              </div>
+            </div>
+            <div class="skill-bar"><div class="skill-fill" data-w="80%"></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         PROJECTS SECTION
+         ============================================================ -->
+    <section id="projects">
+      <div class="container">
+        <div class="section-label fade-up">
+          <span class="label-line"></span>
+          <span class="label-text">// featured_work</span>
+        </div>
+        <h2 class="section-title fade-up delay-1">Projects That <span class="accent-text">Matter</span></h2>
+
+        <div class="projects-grid">
+
+          <!-- Farm-Q -->
+          <div class="project-card featured fade-up">
+            <div class="project-top">
+              <div class="project-icon">🌾</div>
+              <span class="project-tag">AI · Agriculture</span>
+            </div>
+            <h3>Farm-Q</h3>
+            <p>AI-powered smart agriculture assistant using Google Gemini API. Farmers select crop type and symptoms to receive real-time, LLM-generated diagnoses and treatment recommendations.</p>
+            <div class="project-stack">
+              <span>Python</span><span>Gemini API</span><span>Streamlit</span><span>LLM</span>
+            </div>
+            <div class="project-links">
+              <a href="https://github.com/Hidayatulla268/Farm-Q" target="_blank" class="proj-btn primary">
+                <i class="fa-brands fa-github"></i> GitHub
+              </a>
+            </div>
+          </div>
+
+          <!-- Multi-Agent Debate -->
+          <div class="project-card fade-up delay-1">
+            <div class="project-top">
+              <div class="project-icon">⚡</div>
+              <span class="project-tag">AI · Multi-Agent</span>
+            </div>
+            <h3>Multi-Agent Debate</h3>
+            <p>Advanced multi-LLM framework where autonomous agents debate and cross-examine reasoning chains to drastically reduce hallucination and improve AI output quality.</p>
+            <div class="project-stack">
+              <span>Python</span><span>Multi-Agent</span><span>LangChain</span>
+            </div>
+            <div class="project-links">
+              <a href="https://github.com/Hidayatulla268/multiagentdebate" target="_blank" class="proj-btn primary">
+                <i class="fa-brands fa-github"></i> GitHub
+              </a>
+            </div>
+          </div>
+
+          <!-- Election Assistant -->
+          <div class="project-card fade-up delay-2">
+            <div class="project-top">
+              <div class="project-icon">🗳️</div>
+              <span class="project-tag">Civic Tech · Web App</span>
+            </div>
+            <h3>Indian Election Assistant</h3>
+            <p>Civic guidance application empowering Indian citizens with accessible voter education, polling procedures, and election awareness through a modern conversational interface.</p>
+            <div class="project-stack">
+              <span>Python</span><span>Gemini</span><span>Streamlit</span><span>Civic Tech</span>
+            </div>
+            <div class="project-links">
+              <a href="https://github.com/Hidayatulla268/Election-Assistant" target="_blank" class="proj-btn primary">
+                <i class="fa-brands fa-github"></i> GitHub
+              </a>
+            </div>
+          </div>
+
+          <!-- VVITU Portal -->
+          <div class="project-card fade-up delay-3">
+            <div class="project-top">
+              <div class="project-icon">🎓</div>
+              <span class="project-tag">Web App · Campus</span>
+            </div>
+            <h3>VVITU Portal</h3>
+            <p>Modern campus portal web application for VVIT University — built for seamless student access to academic resources, announcements, and notices. Full documentation on GitHub.</p>
+            <div class="project-stack">
+              <span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>Web Architecture</span>
+            </div>
+            <div class="project-links">
+              <a href="https://github.com/Hidayatulla268/VVITU-portal" target="_blank" class="proj-btn primary">
+                <i class="fa-brands fa-github"></i> GitHub
+              </a>
+            </div>
+          </div>
+
+          <!-- AI for Beginners -->
+          <div class="project-card fade-up">
+            <div class="project-top">
+              <div class="project-icon">📚</div>
+              <span class="project-tag">Education · AI</span>
+            </div>
+            <h3>AI For Beginners</h3>
+            <p>Comprehensive 24-lesson AI curriculum covering machine learning, neural networks, computer vision, and NLP. A complete educational resource for aspiring AI engineers.</p>
+            <div class="project-stack">
+              <span>Python</span><span>Machine Learning</span><span>Deep Learning</span><span>NLP</span>
+            </div>
+            <div class="project-links">
+              <a href="https://github.com/Hidayatulla268/AI-For-Beginners" target="_blank" class="proj-btn primary">
+                <i class="fa-brands fa-github"></i> GitHub
+              </a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         AI STUDIO SECTION
+         ============================================================ -->
+    <section id="studio">
+      <div class="container">
+        <div class="section-label fade-up">
+          <span class="label-line"></span>
+          <span class="label-text">// interactive_demo</span>
+        </div>
+        <h2 class="section-title fade-up delay-1">Live <span class="accent-text">AI Studio</span></h2>
+        <p class="section-sub fade-up delay-2">Try the actual intelligence behind my projects — live demos, no account required.</p>
+
+        <div class="studio-grid">
+          <!-- Farm-Q Sandbox -->
+          <div class="studio-panel fade-up delay-1">
+            <div class="studio-header">
+              <span class="studio-icon">🌾</span>
+              <div>
+                <h3>Farm-Q Crop AI</h3>
+                <p>Real-time agricultural diagnosis engine</p>
+              </div>
+            </div>
+
+            <div class="sandbox-area">
+              <div class="crop-chips">
+                <button class="crop-chip active" data-crop="Wheat">🌾 Wheat</button>
+                <button class="crop-chip" data-crop="Tomato">🍅 Tomato</button>
+                <button class="crop-chip" data-crop="Rice">🍚 Rice</button>
+                <button class="crop-chip" data-crop="Cotton">🪴 Cotton</button>
+              </div>
+              <select id="symptom-select" class="symptom-select">
+                <option value="yellow">🟡 Yellowing Leaves</option>
+                <option value="pest">🐛 Pest Infestation</option>
+                <option value="drought">☀️ Drought Stress</option>
+              </select>
+              <button id="run-diagnosis-btn" class="run-btn">
+                <i class="fa-solid fa-wand-magic-sparkles"></i>
+                <span>Run AI Diagnosis</span>
+              </button>
+              <div id="ai-diagnosis-output" class="diagnosis-output">
+                <span class="output-placeholder">← Select crop & symptom, then run AI diagnosis</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- AI Assistant -->
+          <div class="studio-panel fade-up delay-2">
+            <div class="studio-header">
+              <span class="studio-icon">💬</span>
+              <div>
+                <h3>Shaik AI Assistant</h3>
+                <p>Ask anything about me or my projects</p>
+              </div>
+            </div>
+
+            <div class="chat-area">
+              <div id="ai-chat-messages" class="chat-messages">
+                <div class="msg bot">
+                  <div class="msg-avatar"><i class="fa-solid fa-sparkles"></i></div>
+                  <div class="msg-bubble">Hi! I'm Shaik's AI assistant. Ask me about his projects, skills, or how to contact him! 👋</div>
+                </div>
+              </div>
+              <div class="quick-chips">
+                <button class="prompt-chip">Tell me about Farm-Q</button>
+                <button class="prompt-chip">What are your skills?</button>
+                <button class="prompt-chip">How to contact Shaik?</button>
+              </div>
+              <div class="chat-input-row">
+                <input type="text" id="ai-chat-input" class="chat-input" placeholder="Type a message...">
+                <button id="ai-chat-send" class="chat-send">
+                  <i class="fa-solid fa-paper-plane"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         CONTACT SECTION
+         ============================================================ -->
+    <section id="contact">
+      <div class="container">
+        <div class="section-label fade-up">
+          <span class="label-line"></span>
+          <span class="label-text">// get_in_touch</span>
+        </div>
+        <h2 class="section-title fade-up delay-1">Let's <span class="accent-text">Build Together</span></h2>
+        <p class="section-sub fade-up delay-2">Open to exciting projects, collaborations, and full-time engineering roles.</p>
+
+        <div class="contact-grid">
+          <div class="contact-channels fade-up delay-1">
+            <a href="mailto:hidayatullashaik268@gmail.com" class="channel-card copy-email-btn">
+              <div class="channel-ico"><i class="fa-solid fa-envelope"></i></div>
+              <div>
+                <h4>Email</h4>
+                <p>hidayatullashaik268@gmail.com</p>
+              </div>
+              <i class="fa-solid fa-arrow-up-right"></i>
+            </a>
+            <a href="https://github.com/Hidayatulla268" target="_blank" rel="noopener" class="channel-card">
+              <div class="channel-ico"><i class="fa-brands fa-github"></i></div>
+              <div>
+                <h4>GitHub</h4>
+                <p>github.com/Hidayatulla268</p>
+              </div>
+              <i class="fa-solid fa-arrow-up-right"></i>
+            </a>
+            <div class="channel-card availability">
+              <div class="channel-ico"><i class="fa-solid fa-circle-check"></i></div>
+              <div>
+                <h4>Availability</h4>
+                <p>Open to opportunities — Aug 2026</p>
+              </div>
+              <span class="avail-dot"></span>
+            </div>
+          </div>
+
+          <form id="portfolio-contact-form" class="contact-form fade-up delay-2">
+            <div class="form-row">
+              <div class="form-field">
+                <label for="form-name">Name</label>
+                <input type="text" id="form-name" placeholder="Your name" required>
+              </div>
+              <div class="form-field">
+                <label for="form-email">Email</label>
+                <input type="email" id="form-email" placeholder="your@email.com" required>
+              </div>
+            </div>
+            <div class="form-field">
+              <label for="form-message">Message</label>
+              <textarea id="form-message" rows="5" placeholder="Tell me about your project..." required></textarea>
+            </div>
+            <button type="submit" class="cta-primary full-w">
+              <span>Send Message</span>
+              <i class="fa-solid fa-paper-plane"></i>
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============================================================
+       FOOTER
+       ============================================================ -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <div class="brand-mark sm">SH</div>
+        <span>Shaik Hidayatulla</span>
+      </div>
+      <p class="footer-copy">Crafted with precision &amp; passion. &copy; 2026 Shaik Hidayatulla.</p>
+      <div class="footer-links">
+        <a href="https://github.com/Hidayatulla268" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i></a>
+        <a href="mailto:hidayatullashaik268@gmail.com"><i class="fa-solid fa-envelope"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <script src="js/three-background.js"></script>
+  <script src="js/three-hero-visual.js"></script>
+  <script src="js/ai-playground.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
