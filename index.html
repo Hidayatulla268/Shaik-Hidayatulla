@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="brick-obsidian">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- SEO Meta -->
+  <title>Shaik Hidayatulla | Full-Stack, AI &amp; Systems Engineer</title>
+  <meta name="description" content="Shaik Hidayatulla — Full-Stack Software Engineer, AI Systems Architect, and Android Developer. Builder of RescuELINK, CyberTrace (SIH 2026), DharaniDrishti AI, SilentMic, ContentIQ, and FinPulse.">
+  <meta name="keywords" content="Shaik Hidayatulla, Full-Stack Developer, AI Engineer, TypeScript, React 19, Next.js, FastAPI, Django, Kotlin, Jetpack Compose, Gemini API, CyberTrace, RescuELINK, Portfolio">
+  <meta name="author" content="Shaik Hidayatulla">
+  <meta property="og:title" content="Shaik Hidayatulla | Full-Stack, AI &amp; Systems Engineer">
+  <meta property="og:description" content="Production AI platforms, national hackathon builds, real-time web systems, and native Android engineering by Shaik Hidayatulla.">
+  <meta property="og:type" content="website">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- FontAwesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Atmospheric Brick-Red & Obsidian Canvas -->
+  <canvas id="bg-canvas"></canvas>
+
+  <!-- Custom Cursor -->
+  <div id="cursor-dot"></div>
+  <div id="cursor-ring"></div>
+
+  <!-- Toast Notifications -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- ============================================================
+       NAVIGATION
+       ============================================================ -->
+  <header>
+    <nav class="navbar" id="navbar">
+      <a href="#hero" class="nav-brand">
+        <div class="brand-mark">SH</div>
+        <span>Shaik<span class="brand-accent">.dev</span></span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#hero" class="nav-link active">Home</a></li>
+        <li><a href="#projects" class="nav-link">Projects</a></li>
+        <li><a href="#about" class="nav-link">About</a></li>
+        <li><a href="#skills" class="nav-link">Skills</a></li>
+        <li><a href="#studio" class="nav-link">AI Studio</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="resume.html" class="btn-nav-ghost">
+          <i class="fa-solid fa-file-lines"></i>
+          <span>Resume</span>
+        </a>
+        <a href="https://github.com/Hidayatulla268" target="_blank" rel="noopener noreferrer" class="btn-hire">
+          <i class="fa-brands fa-github"></i>
+          <span>GitHub</span>
+        </a>
+        <button class="mobile-toggle" aria-label="Toggle Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ============================================================
+         HERO SECTION
+         ============================================================ -->
+    <section id="hero" class="hero">
+      <div class="hero-inner">
+
+        <div class="hero-eyebrow fade-up">
+          <span class="status-dot"></span>
+          <span>Open to Full-Stack, AI &amp; Systems Engineering Roles</span>
+        </div>
+
+        <h1 class="hero-name fade-up delay-1">
+          <span class="name-line">Shaik</span>
+          <span class="name-line accent-text">Hidayatulla</span>
+        </h1>
+
+        <div class="hero-role fade-up delay-2">
+          <span class="role-prefix">&gt;</span>
+          <span id="hero-typing-text">Full-Stack &amp; AI Systems Engineer</span>
+          <span class="cursor-blink">_</span>
+        </div>
+
+        <p class="hero-bio fade-up delay-3">
+          I architect <strong>production-grade AI systems</strong>, real-time web platforms, and native Android experiences — from autonomous smart-city emergency dispatch and <strong>crypto/UPI forensics</strong> to explainable ML infrastructure analytics and Google Meet add-ons.
+        </p>
+
+        <div class="hero-actions fade-up delay-4">
+          <a href="#projects" class="cta-primary">
+            <span>Explore Flagship Work</span>
+            <i class="fa-solid fa-arrow-right"></i>
+          </a>
+          <a href="resume.html" class="cta-secondary">
+            <i class="fa-solid fa-file-pdf"></i>
+            <span>View / Download Resume</span>
+          </a>
+        </div>
+
+        <div class="hero-metrics fade-up delay-5">
+          <div class="metric">
+            <div class="metric-num" data-target="12" data-suffix="+">0+</div>
+            <div class="metric-label">Original Builds</div>
+          </div>
+          <div class="metric-divider"></div>
+          <div class="metric">
+            <div class="metric-num" data-target="8" data-suffix="+">0+</div>
+            <div class="metric-label">Live Deployments</div>
+          </div>
+          <div class="metric-divider"></div>
+          <div class="metric">
+            <div class="metric-num" data-target="3" data-suffix="">0</div>
+            <div class="metric-label">Major Hackathon Tracks</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3D Cinematic Sculpture -->
+      <div class="hero-3d fade-up delay-2">
+        <div class="hero-3d-frame">
+          <div class="hero-3d-corner">
+            <span>ED. 2026</span>
+            <span class="live-badge">SYSTEMS ACTIVE</span>
+          </div>
+          <canvas id="hero-visual-canvas"></canvas>
+          <div class="hero-3d-label">
+            <i class="fa-solid fa-microchip"></i>
+            <div>
+              <strong>AI &amp; Full-Stack Architect</strong>
+              <span>TypeScript · FastAPI · Gemini · Kotlin</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Scroll Indicator -->
+      <div class="scroll-hint">
+        <div class="scroll-line"></div>
+        <span>Scroll</span>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         PROJECTS SECTION — FLAGSHIP INTERVIEW SHOWCASE
+         ============================================================ -->
+    <section id="projects">
+      <div class="container">
+        <div class="section-head-row">
+          <div>
+            <div class="section-label fade-up">
+              <span class="label-line"></span>
+              <span class="label-text">Selected Works · 2025–2026</span>
+            </div>
+            <h2 class="section-title fade-up delay-1">Flagship <span class="accent-text">Engineering</span></h2>
+            <p class="section-sub fade-up delay-2">High-impact systems built for real-world scale — spanning emergency response, cyber forensics, explainable ML, persistent-memory AI agents, and cross-platform apps.</p>
+          </div>
+        </div>
+
+        <div class="projects-filter fade-up delay-2">
+          <button class="filter-btn proj-filter active" data-pfilter="all">All (8)</button>
+          <button class="filter-btn proj-filter" data-pfilter="ai">AI &amp; ML</button>
+          <button class="filter-btn proj-filter" data-pfilter="fullstack">Full-Stack Web</button>
+          <button class="filter-btn proj-filter" data-pfilter="hackathon">National / Hackathons</button>
+          <button class="filter-btn proj-filter" data-pfilter="mobile">Android &amp; Systems</button>
+        </div>
+
+        <div class="projects-grid">
+
+          <!-- 01 · RescuELINK (FEATURED SPOTLIGHT) -->
+          <article class="project-card featured fade-up" data-pcats="ai fullstack">
+            <div class="project-main">
+              <div class="project-top">
+                <div class="project-id-wrap">
+                  <span class="project-index">01</span>
+                  <div class="project-icon"><i class="fa-solid fa-truck-medical"></i></div>
+                </div>
+                <div class="project-badges">
+                  <span class="project-tag gold">Flagship System</span>
+                  <span class="project-tag">AI · Smart City</span>
+                </div>
+              </div>
+              <h3>RescuELINK</h3>
+              <div class="project-subtitle">Autonomous Emergency Dispatch &amp; Urban Resilience Command System (India Edition)</div>
+              <p>End-to-end command platform engineered for Indian metropolitan emergency control rooms, disaster authorities, and hospital networks. Integrates multimodal Gemini vision triage, IoT environmental telemetry, satellite GIS reconnaissance, and autonomous traffic signal preemption across the Bengaluru Urban Emergency Transit Corridor.</p>
+              <div class="project-stack">
+                <span>TypeScript</span><span>React 19</span><span>Vite</span><span>Tailwind</span><span>FastAPI</span><span>Python</span><span>Gemini 3.8 Flash</span><span>Docker</span>
+              </div>
+              <div class="project-links">
+                <a href="https://rescu-elink.vercel.app" target="_blank" rel="noopener noreferrer" class="proj-btn primary">
+                  <i class="fa-solid fa-arrow-up-right-from-square"></i> Live Platform
+                </a>
+                <a href="https://github.com/Hidayatulla268/RescuElink" target="_blank" rel="noopener noreferrer" class="proj-btn secondary">
+                  <i class="fa-brands fa-github"></i> Source Code
+                </a>
+              </div>
+            </div>
+            <div class="project-aside">
+              <div>
+                <div class="aside-heading">// Engineering Highlights</div>
+                <ul class="impact-list">
+                  <li><strong>Unified Helpline Grid:</strong> Connects 112 (Emergency), 108 (Trauma), 101 (Fire), and 100 (Police) dispatch flows.</li>
+                  <li><strong>Multimodal AI Triage:</strong> Real-time Gemini vision assessment paired with live IoT environmental telemetry.</li>
+                  <li><strong>Corridor Intelligence:</strong> Maps Silk Board, Koramangala, Indiranagar, ORR &amp; Hebbal with signal preemption logic.</li>
+                  <li><strong>Containerized Stack:</strong> Async FastAPI backend and React 19 frontend packaged via Docker Compose.</li>
+                </ul>
+              </div>
+              <div class="project-stack">
+                <span>ISRO GIS</span><span>IoT Telemetry</span><span>Async API</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- 02 · CyberTrace -->
+          <article class="project-card fade-up" data-pcats="hackathon fullstack">
+            <div class="project-top">
+              <div class="project-id-wrap">
+                <span class="project-index">02</span>
+                <div class="project-icon"><i class="fa-solid fa-shield-halved"></i></div>
+              </div>
+              <div class="project-badges">
+                <span class="project-tag gold">SIH 2026 · PS-26183</span>
+                <span class="project-tag">Forensics</span>
+              </div>
+            </div>
+            <h3>CyberTrace</h3>
+            <div class="project-subtitle">Enterprise Crypto &amp; UPI Banking Forensics Platform · MHA / I4C</div>
+            <p>Real-time forensics analytics platform built for the Ministry of Home Affairs / I4C problem statement to identify fraud-linked cryptocurrency exchanges and UPI banking rails from victim-reported suspect identifiers.</p>
+            <ul class="project-highlights">
+              <li>Multi-engine forensics architecture with a 15-layer client security shield.</li>
+              <li>Accompanied by generated platform architecture guide &amp; full code documentation PDFs.</li>
+            </ul>
+            <div class="project-stack">
+              <span>JavaScript</span><span>Python</span><span>HTML5 / CSS3</span><span>Forensics Analytics</span><span>PDF Generation</span>
+            </div>
+            <div class="project-links">
+              <a href="https://hidayatulla268.github.io/CyberTrace/" target="_blank" rel="noopener noreferrer" class="proj-btn primary">
+                <i class="fa-solid fa-arrow-up-right-from-square"></i> Live App
+              </a>
+              <a href="https://github.com/Hidayatulla268/CyberTrace" target="_blank" rel="noopener noreferrer" class="proj-btn secondary">
+                <i class="fa-brands fa-github"></i> Source Code
+              </a>
+            </div>
+          </article>
+
+          <!-- 03 · DharaniDrishti AI -->
+          <article class="project-card fade-up delay-1" data-pcats="ai hackathon fullstack">
+            <div class="project-top">
+              <div class="project-id-wrap">
+                <span class="project-index">03</span>
+                <div class="project-icon"><i class="fa-solid fa-map-location-dot"></i></div>
+              </div>
+              <div class="project-badges">
+                <span class="project-tag gold">PS-26017</span>
+                <span class="project-tag">XAI · GIS</span>
+              </div>
+            </div>
+            <h3>DharaniDrishti AI</h3>
+            <div class="project-subtitle">Predictive Analytics for Land Acquisition Delay Detection</div>
+            <p>Enterprise AI decision-support system forecasting statutory land acquisition delays across Highways, High-Speed Rail, Metro Transit, and Airport corridors using ensemble ML and Explainable AI.</p>
+            <ul class="project-highlights">
+              <li>Ensemble forecasting (XGBoost / LightGBM / Random Forest) with SHAP Waterfall attribution.</li>
+              <li>Interactive Google Maps &amp; Leaflet GIS corridor dashboard with Docker, Vercel &amp; Netlify configs.</li>
+            </ul>
+            <div class="project-stack">
+              <span>TypeScript</span><span>React 19</span><span>Vite</span><span>Python</span><span>XGBoost</span><span>SHAP</span><span>Leaflet GIS</span><span>Docker</span>
+            </div>
+            <div class="project-links">
+              <a href="https://github.com/Hidayatulla268/Dharanidrishti_Ai" target="_blank" rel="noopener noreferrer" class="proj-btn primary">
+                <i class="fa-brands fa-github"></i> Source &amp; Manual
+              </a>
+            </div>
+          </article>
+
+          <!-- 04 · SilentMic -->
+          <article class="project-card fade-up" data-pcats="fullstack mobile">
+            <div class="project-top">
+              <div class="project-id-wrap">
+                <span class="project-index">04</span>
+                <div class="project-icon"><i class="fa-solid fa-microphone-lines"></i></div>
+              </div>
+              <div class="project-badges">
+                <span class="project-tag gold">Google Meet Add-on</span>
+                <span class="project-tag">Real-Time PWA</span>
+              </div>
+            </div>
+            <h3>SilentMic</h3>
+            <div class="project-subtitle">Live Auditorium Q&amp;A, Polling &amp; Moderator Console</div>
+            <p>Production Google Meet Add-on transforming every attendee's phone into a zero-login microphone. Eliminates handheld mic bottlenecks in 100+ seat seminars with live moderated Q&amp;A and instant room polling.</p>
+            <ul class="project-highlights">
+              <li>Compact 320px host side panel, draggable floating QR widget, slow mode &amp; identity policy toggle.</li>
+              <li>Monorepo TypeScript client/server, PostgreSQL (PL/pgSQL) migrations, Docker &amp; CSV/JSON export.</li>
+            </ul>
+            <div class="project-stack">
+              <span>TypeScript</span><span>Meet Add-ons SDK</span><span>PWA</span><span>PL/pgSQL</span><span>PostgreSQL</span><span>Docker</span>
+            </div>
+            <div class="project-links">
+              <a href="https://silentmic.vercel.app" target="_blank" rel="noopener noreferrer" class="proj-btn primary">
+                <i class="fa-solid fa-arrow-up-right-from-square"></i> Live App
+              </a>
+              <a href="https://github.com/Hidayatulla268/Silentmic" target="_blank" rel="noopener noreferrer" class="proj-btn secondary">
+                <i class="fa-brands fa-github"></i> Source Code
+              </a>
+            </div>
+          </article>
+
+          <!-- 05 · ContentIQ -->
+          <article class="project-card fade-up delay-1" data-pcats="ai hackathon fullstack">
+            <div class="project-top">
+              <div class="project-id-wrap">
+                <span class="project-index">05</span>
+                <div class="project-icon"><i class="fa-solid fa-brain"></i></div>
+              </div>
+              <div class="project-badges">
+                <span class="project-tag gold">HackwithHyderabad 3.0</span>
+                <span class="project-tag">Memory Agent</span>
+              </div>
+            </div>
+            <h3>ContentIQ</h3>
+            <div class="project-subtitle">AI Content Strategy Agent With Persistent Memory</div>
+            <p>Solves AI amnesia in content strategy by integrating Hindsight as a persistent memory layer — recalling past campaign performance, brand voice, and failed angles while spotting emerging trends.</p>
+            <ul class="project-highlights">
+              <li>Orchestrates Groq Llama 3.3 70B with Hindsight memory retrieval inside a FastAPI backend.</li>
+              <li>Full-stack Next.js 16 dashboard containerized with Docker Compose and feedback-loop learning.</li>
+            </ul>
+            <div class="project-stack">
+              <span>Next.js 16</span><span>TypeScript</span><span>FastAPI</span><span>Python</span><span>Hindsight</span><span>Groq Llama 3.3</span><span>Docker</span>
+            </div>
+            <div class="project-links">
+              <a href="https://content-iq-kappa.vercel.app" target="_blank" rel="noopener noreferrer" class="proj-btn primary">
+                <i class="fa-solid fa-arrow-up-right-from-square"></i> Live App
+              </a>
+              <a href="https://github.com/Hidayatulla268/contentIQ" target="_blank" rel="noopener noreferrer" class="proj-btn secondary">
+                <i class="fa-brands fa-github"></i> Source Code
+              </a>
+            </div>
+          </article>
+
+          <!-- 06 · FinPulse -->
+          <article class="project-card fade-up" data-pcats="ai fullstack mobile">
+            <div class="project-top">
+              <div class="project-id-wrap">
+                <span class="project-index">06</span>
+                <div class="project-icon"><i class="fa-solid fa-indian-rupee-sign"></i></div>
+              </div>
+              <div class="project-badges">
+                <span class="project-tag gold">Web + Android APK</span>
+                <span class="project-tag">FinTech · India</span>
+              </div>
+            </div>
+            <h3>FinPulse</h3>
+            <div class="project-subtitle">Real-Time Daily Budgeting, Burn Pace &amp; UPI Intelligence</div>
+            <p>Personal finance platform tailored for India that converts monthly salary into live daily &amp; hourly spending allowances, detects quick-commerce impulse leaks, and ships as both a web app and Capacitor Android APK.</p>
+            <ul class="project-highlights">
+              <li>Auto-parses HDFC, ICICI, SBI, Axis, GPay, Paytm &amp; PhonePe CSV statements with smart categorization.</li>
+              <li>Includes unit-tested AI &amp; security modules, Chart.js analytics, and 9 PM nightly spend digests.</li>
+            </ul>
+            <div class="project-stack">
+              <span>Next.js 16</span><span>React 19</span><span>TypeScript</span><span>Capacitor</span><span>Tailwind 4</span><span>Chart.js</span>
+            </div>
+            <div class="project-links">
+              <a href="https://hidayatulla268.github.io/FinPulse/" target="_blank" rel="noopener noreferrer" class="proj-btn primary">
+                <i class="fa-solid fa-arrow-up-right-from-square"></i> Live App
+              </a>
+              <a href="https://github.com/Hidayatulla268/FinPulse" target="_blank" rel="noopener noreferrer" class="proj-btn secondary">
+                <i class="fa-brands fa-github"></i> Source &amp; APK
+              </a>
+            </div>
+          </article>
+
+          <!-- 07 · Origin-Flow -->
+          <article class="project-card fade-up delay-1" data-pcats="mobile ai">
+            <div class="project-top">
+              <div class="project-id-wrap">
+                <span class="project-index">07</span>
+                <div class="project-icon"><i class="fa-brands fa-android"></i></div>
+              </div>
+              <div class="project-badges">
+                <span class="project-tag gold">Native Android</span>
+                <span class="project-tag">Spatial UI</span>
+              </div>
+            </div>
+            <h3>Origin-Flow</h3>
+            <div class="project-subtitle">Spatial Multi-App Context Engine · Kotlin &amp; Jetpack Compose</div>
+            <p>System-level Android utility that intercepts text selection and clipboard events across any app to summon a physics-animated radial Intent-Wheel and persistent floating workspace stack right at your touch focus.</p>
+            <ul class="project-highlights">
+              <li>Service-hosted Jetpack Compose overlay via a custom <code>OverlayLifecycleOwner</code> — no Activity required.</li>
+              <li>Radial actions (Summarize, Auto-Schedule, Solve/Extract, Save to Stack) + interactive web simulator.</li>
+            </ul>
+            <div class="project-stack">
+              <span>Kotlin</span><span>Jetpack Compose</span><span>AccessibilityService</span><span>WindowManager</span><span>Web Sim</span>
+            </div>
+            <div class="project-links">
+              <a href="https://github.com/Hidayatulla268/Origin-Flow" target="_blank" rel="noopener noreferrer" class="proj-btn primary">
+                <i class="fa-brands fa-github"></i> Source Code
+              </a>
+            </div>
+          </article>
+
+          <!-- 08 · VVITU Portal -->
+          <article class="project-card fade-up" data-pcats="fullstack ai">
+            <div class="project-top">
+              <div class="project-id-wrap">
+                <span class="project-index">08</span>
+                <div class="project-icon"><i class="fa-solid fa-building-columns"></i></div>
+              </div>
+              <div class="project-badges">
+                <span class="project-tag gold">Production ERP</span>
+                <span class="project-tag">5-Role RBAC</span>
+              </div>
+            </div>
+            <h3>College Portal</h3>
+              <div class="project-subtitle">Multi-Role University ERP System · Django &amp; PostgreSQL</div>
+            <p>Full-featured university ERP system serving Students, Faculty, HODs, DEOs, and Admins with AI attendance prediction, emergency over-limit leave routing, syllabus milestone tracking, and Excel/PDF exports.</p>
+            <ul class="project-highlights">
+              <li>Scoped dashboards for 5 governance roles with customizable monthly faculty leave quotas &amp; alerts.</li>
+              <li>Automated cloud seeding, dark/light themes, unit-by-unit curriculum planner &amp; companion overview site.</li>
+            </ul>
+            <div class="project-stack">
+              <span>Django</span><span>Python</span><span>PostgreSQL</span><span>Chart.js</span><span>Bootstrap 5</span><span>RBAC</span>
+            </div>
+            <div class="project-links">
+              <a href="https://vvitu-portal.vercel.app" target="_blank" rel="noopener noreferrer" class="proj-btn primary">
+                <i class="fa-solid fa-arrow-up-right-from-square"></i> Live Portal
+              </a>
+              <a href="https://github.com/Hidayatulla268/VVITU-portal" target="_blank" rel="noopener noreferrer" class="proj-btn secondary">
+                <i class="fa-brands fa-github"></i> Source Code
+              </a>
+            </div>
+          </article>
+
+        </div>
+
+        <!-- Additional Notable Builds -->
+        <div class="archive-header fade-up">
+          <h3>More Notable Builds</h3>
+          <span class="archive-rule"></span>
+        </div>
+
+        <div class="archive-grid fade-up delay-1">
+          <div class="archive-card">
+            <div class="archive-card-top">
+              <i class="fa-solid fa-scale-balanced"></i>
+              <a href="https://github.com/Hidayatulla268/multiagentdebate" target="_blank" rel="noopener noreferrer" title="GitHub"><i class="fa-brands fa-github"></i></a>
+            </div>
+            <h4>Multi-Agent Debate Arena</h4>
+            <p>Agent PRIME vs Agent NEXUS battle across 5 rounds on any topic with a Supreme Judge agent scoring arguments across 4 criteria.</p>
+            <span class="archive-meta">Python · Streamlit · Gemini 2.0</span>
+          </div>
+
+          <div class="archive-card">
+            <div class="archive-card-top">
+              <i class="fa-solid fa-gavel"></i>
+              <a href="https://github.com/Hidayatulla268/ipl-auction" target="_blank" rel="noopener noreferrer" title="GitHub"><i class="fa-brands fa-github"></i></a>
+            </div>
+            <h4>IPL Auction Live</h4>
+            <p>Real-time multiplayer auction game featuring authentic player rosters, Node.js server engine, automated tests, and Android build.</p>
+            <span class="archive-meta">Node.js · JavaScript · Docker</span>
+          </div>
+
+          <div class="archive-card">
+            <div class="archive-card-top">
+              <i class="fa-solid fa-seedling"></i>
+              <a href="https://hidayatulla268.github.io/Farm-Q/" target="_blank" rel="noopener noreferrer" title="Live Demo"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+            </div>
+            <h4>Farm-Q</h4>
+            <p>Multimodal crop disease diagnoser with weather-aware advisories and offline history, reading guidance aloud in English, Hindi &amp; Telugu.</p>
+            <span class="archive-meta">Gemini API · Web Speech TTS</span>
+          </div>
+
+          <div class="archive-card">
+            <div class="archive-card-top">
+              <i class="fa-solid fa-landmark"></i>
+              <a href="https://hidayatulla268.github.io/Election-Assistant/" target="_blank" rel="noopener noreferrer" title="Live Demo"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+            </div>
+            <h4>Indian Election Assistant</h4>
+            <p>Civic education portal featuring interactive voter registration timelines, Civic Info lookups, and a neutral Gemini AI guide.</p>
+            <span class="archive-meta">JavaScript · Gemini · Civic API</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         ABOUT SECTION
+         ============================================================ -->
+    <section id="about">
+      <div class="container">
+        <div class="section-label fade-up">
+          <span class="label-line"></span>
+          <span class="label-text">Profile &amp; Engineering Philosophy</span>
+        </div>
+        <h2 class="section-title fade-up delay-1">Built for <span class="accent-text">High-Stakes Execution</span></h2>
+
+        <div class="about-grid">
+          <div class="about-text fade-up delay-1">
+            <p>I'm <strong>Shaik Hidayatulla</strong>, a Computer Science engineer at <strong>VVITU</strong> (Andhra Pradesh, India) focused on shipping complete, end-to-end products — not just demos. I specialize in turning ambiguous real-world problems into <em>resilient AI architectures</em>, full-stack web platforms, and native mobile tools.</p>
+            <p>Across 2025–2026 I engineered systems spanning urban emergency response (<strong>RescuELINK</strong>), national cyber-crime forensics (<strong>CyberTrace · SIH 2026 PS-26183</strong>), explainable ML infrastructure forecasting (<strong>DharaniDrishti AI</strong>), persistent-memory AI agents (<strong>ContentIQ</strong>), and a production Google Meet Add-on (<strong>SilentMic</strong>).</p>
+
+            <div class="about-pillars">
+              <div class="pillar">
+                <div class="pillar-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+                <h4>Applied AI &amp; XAI</h4>
+                <p>Gemini multimodal pipelines, Groq Llama 3.3, Hindsight memory agents, XGBoost &amp; SHAP explainability.</p>
+              </div>
+              <div class="pillar">
+                <div class="pillar-icon"><i class="fa-solid fa-layer-group"></i></div>
+                <h4>Full-Stack Systems</h4>
+                <p>TypeScript, React 19, Next.js 16, FastAPI, Django, PostgreSQL / PL/pgSQL &amp; Dockerized deployments.</p>
+              </div>
+              <div class="pillar">
+                <div class="pillar-icon"><i class="fa-solid fa-mobile-screen-button"></i></div>
+                <h4>Android &amp; Spatial UI</h4>
+                <p>Native Kotlin, Jetpack Compose system overlays, Accessibility Services &amp; Capacitor APK packaging.</p>
+              </div>
+              <div class="pillar">
+                <div class="pillar-icon"><i class="fa-solid fa-shield-halved"></i></div>
+                <h4>Security &amp; Craft</h4>
+                <p>RBAC governance, forensics workflows, automated tests, and cinematic, accessible interfaces.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="about-timeline fade-up delay-2">
+            <h3><i class="fa-solid fa-timeline"></i> Engineering Timeline</h3>
+            <div class="timeline">
+              <div class="tl-item">
+                <div class="tl-dot"></div>
+                <div class="tl-meta">Dec 2026</div>
+                <h4 class="tl-title">SilentMic &amp; IPL Auction Live</h4>
+                <p class="tl-desc">Shipped Google Meet Add-on with zero-login mobile PWA, PL/pgSQL backend, and real-time multiplayer auction engine.</p>
+              </div>
+              <div class="tl-item">
+                <div class="tl-dot alt"></div>
+                <div class="tl-meta">Oct – Nov 2026</div>
+                <h4 class="tl-title">RescuELINK, FinPulse &amp; Origin-Flow</h4>
+                <p class="tl-desc">Launched emergency dispatch command platform, UPI budgeting APK (Next.js + Capacitor), and Kotlin Compose spatial overlay.</p>
+              </div>
+              <div class="tl-item">
+                <div class="tl-dot"></div>
+                <div class="tl-meta">Aug – Sep 2026</div>
+                <h4 class="tl-title">CyberTrace (SIH 2026), DharaniDrishti AI &amp; ContentIQ</h4>
+                <p class="tl-desc">Delivered national hackathon builds covering MHA/I4C forensics (PS-26183), SHAP delay forecasting (PS-26017), and HackwithHyderabad 3.0 memory agents.</p>
+              </div>
+              <div class="tl-item">
+                <div class="tl-dot alt"></div>
+                <div class="tl-meta">2022 – Present</div>
+                <h4 class="tl-title">B.Tech — Computer Science · VVITU</h4>
+                <p class="tl-desc">Built the university's multi-role Django ERP (VVITU Portal), Multi-Agent Debate Arena, Farm-Q, and Election Assistant.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SKILLS SECTION
+         ============================================================ -->
+    <section id="skills">
+      <div class="container">
+        <div class="section-label fade-up">
+          <span class="label-line"></span>
+          <span class="label-text">Technical Arsenal</span>
+        </div>
+        <h2 class="section-title fade-up delay-1">Stack &amp; <span class="accent-text">Capabilities</span></h2>
+
+        <div class="skills-filter fade-up delay-2">
+          <button class="filter-btn skill-filter active" data-filter="all">All</button>
+          <button class="filter-btn skill-filter" data-filter="ai">AI &amp; ML</button>
+          <button class="filter-btn skill-filter" data-filter="web">Full-Stack Web</button>
+          <button class="filter-btn skill-filter" data-filter="mobile">Android &amp; Real-Time</button>
+          <button class="filter-btn skill-filter" data-filter="infra">Data &amp; DevOps</button>
+        </div>
+
+        <div class="skills-grid">
+          <!-- AI & ML -->
+          <div class="skill-card fade-up" data-category="ai">
+            <div class="skill-hd">
+              <div class="skill-icon-box"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+              <div><h4>Google Gemini API</h4><span>Multimodal &amp; Vision LLMs</span></div>
+            </div>
+            <div class="skill-bar"><div class="skill-fill" data-w="94%"></div></div>
+          </div>
+
+          <div class="skill-card fade-up delay-1" data-category="ai">
+            <div class="skill-hd">
+              <div class="skill-icon-box"><i class="fa-solid fa-diagram-project"></i></div>
+              <div><h4>Multi-Agent &amp; Memory AI</h4><span>Hindsight · Groq Llama 3.3</span></div>
+            </div>
+            <div class="skill-bar"><div class="skill-fill" data-w="88%"></div></div>
+          </div>
+
+          <div class="skill-card fade-up delay-2" data-category="ai">
+            <div class="skill-hd">
+              <div class="skill-icon-box"><i class="fa-solid fa-chart-line"></i></div>
+              <div><h4>ML &amp; Explainable AI</h4><span>XGBoost · LightGBM · SHAP</span></div>
+            </div>
+            <div class="skill-bar"><div class="skill-fill" data-w="84%"></div></div>
+          </div>
+
+          <div class="skill-card fade-up delay-3" data-category="ai">
+            <div class="skill-hd">
+              <div class="skill-icon-box"><i class="fa-solid fa-atom"></i></div>
+              <div><h4>Quantum Computing</h4><span>IBM Qiskit · Aer Simulator</span></div>
+            </div>
+            <div class="skill-bar"><div class="skill-fill" data-w="72%"></div></div>
+          </div>
+
+          <!-- Full-Stack Web -->
+          <div class="skill-card fade-up" data-category="web">
+            <div class="skill-hd">
+              <div class="skill-icon-box"><i class="fa-brands fa-js"></i></div>
+              <div><h4>TypeScript &amp; JavaScript</h4><span>ES6+ · Strict Typing</span></div>
+            </div>
+            <div class="skill-bar"><div class="skill-fill" data-w="93%"></div></div>
+          </div>
+
+          <div class="skill-card fade-up delay-1" data-category="web">
+            <div class="skill-hd">
+              <div class="skill-icon-box"><i class="fa-brands fa-react"></i></div>
+              <div><h4>React 19 &amp; Next.js 16</h4><span>Vite · Tailwind v4 · Chart.js</span></div>
+            </div>
+            <div class="skill-bar"><div class="skill-fill" data-w="91%"></div></div>
+          </div>
+
+          <div class="skill-card fade-up delay-2" data-category="web">
+            <div class="skill-hd">
+              <div class="skill-icon-box"><i class="fa-brands fa-python"></i></div>
+              <div><h4>Python · FastAPI · Django</h4><span>Async APIs · RBAC ERP</span></div>
+            </div>
+            <div class="skill-bar"><div class="skill-fill" data-w="92%"></div></div>
+          </div>
+
+          <div class="skill-card fade-up delay-3" data-category="web">
+            <div class="skill-hd">
+              <div class="skill-icon-box"><i class="fa-solid fa-code"></i></div>
+              <div><h4>HTML5, CSS3 &amp; WebGL</h4><span>Responsive · Three.js · GIS</span></div>
+            </div>
+            <div class="skill-bar"><div class="skill-fill" data-w="95%"></div></div>
+          </div>
+
+          <!-- Android & Real-Time -->
+          <div class="skill-card fade-up" data-category="mobile">
+            <div class="skill-hd">
+              <div class="skill-icon-box"><i class="fa-brands fa-android"></i></div>
+              <div><h4>Kotlin &amp; Jetpack Compose</h4><span>Overlays · Accessibility API</span></div>
+            </div>
+            <div class="skill-bar"><div class="skill-fill" data-w="82%"></div></div>
+          </div>
+
+          <div class="skill-card fade-up delay-1" data-category="mobile">
+            <div class="skill-hd">
+              <div class="skill-icon-box"><i class="fa-solid fa-mobile-screen"></i></div>
+              <div><h4>Capacitor &amp; Mobile PWA</h4><span>Web-to-APK · Offline First</span></div>
+            </div>
+            <div class="skill-bar"><div class="skill-fill" data-w="85%"></div></div>
+          </div>
+
+          <div class="skill-card fade-up delay-2" data-category="mobile">
+            <div class="skill-hd">
+              <div class="skill-icon-box"><i class="fa-solid fa-video"></i></div>
+              <div><h4>Google Meet Add-ons</h4><span>Side Panels · Real-Time Sync</span></div>
+            </div>
+            <div class="skill-bar"><div class="skill-fill" data-w="86%"></div></div>
+          </div>
+
+          <!-- Data & DevOps -->
+          <div class="skill-card fade-up delay-3" data-category="infra">
+            <div class="skill-hd">
+              <div class="skill-icon-box"><i class="fa-solid fa-database"></i></div>
+              <div><h4>PostgreSQL &amp; PL/pgSQL</h4><span>Migrations · SQLite · Modeling</span></div>
+            </div>
+            <div class="skill-bar"><div class="skill-fill" data-w="84%"></div></div>
+          </div>
+
+          <div class="skill-card fade-up" data-category="infra">
+            <div class="skill-hd">
+              <div class="skill-icon-box"><i class="fa-brands fa-docker"></i></div>
+              <div><h4>Docker &amp; Cloud Deploy</h4><span>Compose · Vercel · Render</span></div>
+            </div>
+            <div class="skill-bar"><div class="skill-fill" data-w="85%"></div></div>
+          </div>
+
+          <div class="skill-card fade-up delay-1" data-category="infra">
+            <div class="skill-hd">
+              <div class="skill-icon-box"><i class="fa-brands fa-git-alt"></i></div>
+              <div><h4>Git, GitHub &amp; Testing</h4><span>CI/CD · Automated Test Suites</span></div>
+            </div>
+            <div class="skill-bar"><div class="skill-fill" data-w="90%"></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         RESUME CALLOUT BANNER
+         ============================================================ -->
+    <section id="resume-band">
+      <div class="container">
+        <div class="resume-banner fade-up">
+          <div>
+            <div class="section-label">
+              <span class="label-line"></span>
+              <span class="label-text">Curriculum Vitae · Updated Dec 2026</span>
+            </div>
+            <h2>Ready for Technical <span class="accent-text">Interviews</span></h2>
+            <p>View or export my ATS-friendly, single-page executive resume featuring all flagship builds — RescuELINK, CyberTrace (SIH 2026), DharaniDrishti AI, SilentMic, ContentIQ, FinPulse, Origin-Flow, and VVITU Portal.</p>
+            <div class="resume-highlights">
+              <span><i class="fa-solid fa-check"></i> One-click PDF export</span>
+              <span><i class="fa-solid fa-check"></i> ATS-parsed structure</span>
+              <span><i class="fa-solid fa-check"></i> Verified live &amp; GitHub links</span>
+            </div>
+          </div>
+          <div class="resume-banner-actions">
+            <a href="resume.html" class="cta-primary full-w">
+              <i class="fa-solid fa-file-pdf"></i>
+              <span>Open Printable Resume</span>
+            </a>
+            <a href="https://github.com/Hidayatulla268" target="_blank" rel="noopener noreferrer" class="cta-secondary" style="justify-content:center;">
+              <i class="fa-brands fa-github"></i>
+              <span>Browse All Repositories</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         INTERACTIVE AI STUDIO
+         ============================================================ -->
+    <section id="studio">
+      <div class="container">
+        <div class="section-label fade-up">
+          <span class="label-line"></span>
+          <span class="label-text">Interactive Sandbox</span>
+        </div>
+        <h2 class="section-title fade-up delay-1">Live <span class="accent-text">AI Studio</span></h2>
+        <p class="section-sub fade-up delay-2">Explore the thinking behind my projects directly in the browser — instant diagnosis demo and an interactive recruiter assistant.</p>
+
+        <div class="studio-grid">
+          <!-- Farm-Q Diagnosis Demo -->
+          <div class="studio-panel fade-up delay-1">
+            <div class="studio-header">
+              <div class="studio-icon"><i class="fa-solid fa-seedling"></i></div>
+              <div>
+                <h3>Farm-Q Crop AI</h3>
+                <p>Multimodal agricultural advisory preview</p>
+              </div>
+            </div>
+
+            <div class="sandbox-area">
+              <div class="crop-chips">
+                <button class="crop-chip active" data-crop="Wheat">Wheat</button>
+                <button class="crop-chip" data-crop="Tomato">Tomato</button>
+                <button class="crop-chip" data-crop="Rice">Rice</button>
+                <button class="crop-chip" data-crop="Cotton">Cotton</button>
+              </div>
+              <select id="symptom-select" class="symptom-select" aria-label="Select crop symptom">
+                <option value="yellow">Yellowing Leaves</option>
+                <option value="pest">Pest Infestation</option>
+                <option value="drought">Drought Stress</option>
+              </select>
+              <button id="run-diagnosis-btn" class="run-btn">
+                <i class="fa-solid fa-wand-magic-sparkles"></i>
+                <span>Run Diagnosis</span>
+              </button>
+              <div id="ai-diagnosis-output" class="diagnosis-output">
+                <span class="output-placeholder">Select a crop &amp; symptom above to generate a sample Farm-Q diagnostic report.</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Recruiter AI Assistant -->
+          <div class="studio-panel fade-up delay-2">
+            <div class="studio-header">
+              <div class="studio-icon"><i class="fa-solid fa-comments"></i></div>
+              <div>
+                <h3>Recruiter Assistant</h3>
+                <p>Ask about flagship projects, architecture, or hiring</p>
+              </div>
+            </div>
+
+            <div class="chat-area">
+              <div id="ai-chat-messages" class="chat-messages">
+                <div class="msg bot">
+                  <div class="msg-avatar"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+                  <div class="msg-bubble">Welcome! Ask me about Shaik's flagship systems — <strong>RescuELINK</strong>, <strong>CyberTrace</strong>, <strong>DharaniDrishti AI</strong>, <strong>SilentMic</strong>, <strong>ContentIQ</strong>, <strong>FinPulse</strong>, or <strong>Origin-Flow</strong> — plus his tech stack and resume.</div>
+                </div>
+              </div>
+              <div class="quick-chips">
+                <button class="prompt-chip">Tell me about RescuELINK</button>
+                <button class="prompt-chip">CyberTrace SIH 2026</button>
+                <button class="prompt-chip">SilentMic &amp; ContentIQ</button>
+                <button class="prompt-chip">Tech stack &amp; resume</button>
+              </div>
+              <div class="chat-input-row">
+                <input type="text" id="ai-chat-input" class="chat-input" placeholder="Ask about a project, skill, or contact...">
+                <button id="ai-chat-send" class="chat-send" aria-label="Send message">
+                  <i class="fa-solid fa-paper-plane"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         CONTACT SECTION
+         ============================================================ -->
+    <section id="contact">
+      <div class="container">
+        <div class="section-label fade-up">
+          <span class="label-line"></span>
+          <span class="label-text">Get In Touch</span>
+        </div>
+        <h2 class="section-title fade-up delay-1">Let's Build Something <span class="accent-text">Unforgettable</span></h2>
+        <p class="section-sub fade-up delay-2">Available for Full-Stack, AI/ML, and Android engineering roles, internships, and high-impact collaborations.</p>
+
+        <div class="contact-grid">
+          <div class="contact-channels fade-up delay-1">
+            <a href="mailto:hidayatullashaik268@gmail.com" class="channel-card copy-email-btn">
+              <div class="channel-ico"><i class="fa-solid fa-envelope"></i></div>
+              <div>
+                <h4>Email (click to copy)</h4>
+                <p>hidayatullashaik268@gmail.com</p>
+              </div>
+              <i class="fa-solid fa-copy"></i>
+            </a>
+            <a href="https://github.com/Hidayatulla268" target="_blank" rel="noopener noreferrer" class="channel-card">
+              <div class="channel-ico"><i class="fa-brands fa-github"></i></div>
+              <div>
+                <h4>GitHub</h4>
+                <p>github.com/Hidayatulla268</p>
+              </div>
+              <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </a>
+            <a href="resume.html" class="channel-card">
+              <div class="channel-ico"><i class="fa-solid fa-file-pdf"></i></div>
+              <div>
+                <h4>Resume / CV</h4>
+                <p>Print-ready single-page PDF view</p>
+              </div>
+              <i class="fa-solid fa-arrow-right"></i>
+            </a>
+            <div class="channel-card">
+              <div class="channel-ico"><i class="fa-solid fa-location-dot"></i></div>
+              <div>
+                <h4>Availability</h4>
+                <p>Andhra Pradesh, India · Open to Remote &amp; On-site</p>
+              </div>
+              <span class="avail-dot"></span>
+            </div>
+          </div>
+
+          <form id="portfolio-contact-form" class="contact-form fade-up delay-2">
+            <div class="form-row">
+              <div class="form-field">
+                <label for="form-name">Name</label>
+                <input type="text" id="form-name" placeholder="Your name" required>
+              </div>
+              <div class="form-field">
+                <label for="form-email">Email</label>
+                <input type="email" id="form-email" placeholder="you@company.com" required>
+              </div>
+            </div>
+            <div class="form-field">
+              <label for="form-message">Message</label>
+              <textarea id="form-message" rows="5" placeholder="Tell me about the role, team, or project..." required></textarea>
+            </div>
+            <button type="submit" class="cta-primary full-w">
+              <span>Send Message</span>
+              <i class="fa-solid fa-paper-plane"></i>
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============================================================
+       FOOTER
+       ============================================================ -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <div class="brand-mark sm">SH</div>
+        <span>Shaik Hidayatulla</span>
+      </div>
+      <p class="footer-copy">Engineered with precision. &copy; 2026 Shaik Hidayatulla.</p>
+      <div class="footer-links">
+        <a href="resume.html" title="Resume"><i class="fa-solid fa-file-lines"></i></a>
+        <a href="https://github.com/Hidayatulla268" target="_blank" rel="noopener noreferrer" title="GitHub"><i class="fa-brands fa-github"></i></a>
+        <a href="mailto:hidayatullashaik268@gmail.com" title="Email"><i class="fa-solid fa-envelope"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <script src="js/three-background.js"></script>
+  <script src="js/three-hero-visual.js"></script>
+  <script src="js/ai-playground.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
