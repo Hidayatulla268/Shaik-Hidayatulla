@@ -13,22 +13,48 @@ export function SelectedWorks() {
   const [presenterState, setPresenterState] = useState<PresenterState>('idle');
   const cardRefs = useRef<Array<HTMLElement | null>>([]);
   const hoverLockRef = useRef(false);
-  const stateTimerRef = useRef<number | null>(null);
+  const settleTimerRef = useRef<number | null>(null);
+  const relaxTimerRef = useRef<number | null>(null);
+  const lastSwitchAtRef = useRef(0);
+  const presenterStateRef = useRef<PresenterState>('idle');
 
-  const triggerGesture = (idx: number) => {
-    // Alternate between right-pointing presenting gesture and warm smiling gesture
-    setPresenterState(idx % 2 === 0 ? 'active' : 'walk');
-    if (stateTimerRef.current) window.clearTimeout(stateTimerRef.current);
-    stateTimerRef.current = window.setTimeout(() => setPresenterState('idle'), 6200);
+  useEffect(() => {
+    presenterStateRef.current = presenterState;
+  }, [presenterState]);
+
+  const activeProject = FLAGSHIP_PROJECTS[activeIndex];
+
+  /**
+   * Smoothly queues a presenter clip transition instead of cutting abruptly mid-scroll.
+   * Waits for the user to linger on a card (650ms scroll / 240ms hover) and respects a
+   * 4.5s minimum dwell time so transitions always feel calm and cinematic.
+   */
+  const scheduleGesture = (idx: number, delayMs: number) => {
+    if (settleTimerRef.current) window.clearTimeout(settleTimerRef.current);
+    settleTimerRef.current = window.setTimeout(() => {
+      const nextState: PresenterState = idx % 2 === 0 ? 'active' : 'walk';
+      const now = Date.now();
+      if (nextState !== presenterStateRef.current && now - lastSwitchAtRef.current < 4500) {
+        return;
+      }
+      if (nextState !== presenterStateRef.current) {
+        lastSwitchAtRef.current = now;
+        setPresenterState(nextState);
+      }
+      if (relaxTimerRef.current) window.clearTimeout(relaxTimerRef.current);
+      relaxTimerRef.current = window.setTimeout(() => {
+        lastSwitchAtRef.current = Date.now();
+        setPresenterState('idle');
+      }, 8500);
+    }, delayMs);
   };
 
   useEffect(() => {
     return () => {
-      if (stateTimerRef.current) window.clearTimeout(stateTimerRef.current);
+      if (settleTimerRef.current) window.clearTimeout(settleTimerRef.current);
+      if (relaxTimerRef.current) window.clearTimeout(relaxTimerRef.current);
     };
   }, []);
-
-  const activeProject = FLAGSHIP_PROJECTS[activeIndex];
 
   // Track which project card is in the middle band of the viewport while scrolling
   useEffect(() => {
@@ -42,13 +68,13 @@ export function SelectedWorks() {
           const idx = Number((visible[0].target as HTMLElement).dataset.idx);
           if (!Number.isNaN(idx)) {
             setActiveIndex(idx);
-            triggerGesture(idx);
+            scheduleGesture(idx, 650);
           }
         }
       },
       {
         rootMargin: '-28% 0px -36% 0px',
-        threshold: [0.25, 0.5, 0.75],
+        threshold: [0.3, 0.55, 0.8],
       }
     );
 
@@ -219,7 +245,7 @@ export function SelectedWorks() {
                 onMouseEnter={() => {
                   hoverLockRef.current = true;
                   setActiveIndex(idx);
-                  triggerGesture(idx);
+                  scheduleGesture(idx, 240);
                 }}
                 onMouseLeave={() => {
                   hoverLockRef.current = false;

@@ -12,6 +12,7 @@ const INTRO_SCRIPT =
 export function HeroSection() {
   const stageRef = useRef<HTMLDivElement | null>(null);
   const [isPlaying, setIsPlaying] = useState(false);
+  const [replayTrigger, setReplayTrigger] = useState(0);
 
   // Mouse-tilt parallax motion values
   const mouseX = useMotionValue(0);
@@ -67,6 +68,7 @@ export function HeroSection() {
     utterance.onerror = () => setIsPlaying(false);
 
     setIsPlaying(true);
+    setReplayTrigger((n) => n + 1);
     window.speechSynthesis.speak(utterance);
   };
 
@@ -249,7 +251,7 @@ export function HeroSection() {
             transition={{ duration: 1.05, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
             className="relative flex h-full w-full max-w-[600px] items-end justify-center"
           >
-            {/* Situational living presenter — auto-plays blinking/gesturing MP4s when configured */}
+            {/* Mirrored right-to-left toward the name — plays once on load, pauses 2 min, then replays once */}
             <div className="presenter-mask-hero relative h-full w-full overflow-hidden">
               <PresenterMedia
                 media={HERO_PRESENTER_MEDIA}
@@ -257,6 +259,10 @@ export function HeroSection() {
                 alt="Shaik Hidayatulla presenting his portfolio"
                 fitClass="object-cover"
                 objectPositionClass="object-top"
+                mirror
+                playOncePauseMs={120_000}
+                replayTrigger={replayTrigger}
+                breathePoster
               />
             </div>
 
