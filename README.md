@@ -5,7 +5,7 @@
 <img src="https://readme-typing-svg.demolab.com?font=Syne&weight=700&size=22&pause=1000&color=C83E37&center=true&vCenter=true&width=560&lines=Full-Stack+%26+AI+Systems+Engineer;Multi-Agent+%26+Explainable+AI+Builder;Android+Spatial+UI+%26+Real-Time+Web;Quantum+Computing+Explorer" alt="Typing SVG" />
 
 <p>
-  <a href="https://hidayatulla268.github.io/Hidayatullashaik/"><img src="https://img.shields.io/badge/Portfolio-Live_Site-9E2A2B?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Portfolio" /></a>
+  <a href="https://hidayatulla268.github.io/Shaik-Hidayatulla/"><img src="https://img.shields.io/badge/Portfolio-Live_Site-9E2A2B?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Portfolio" /></a>
   <a href="https://github.com/Hidayatulla268"><img src="https://img.shields.io/badge/GitHub-Hidayatulla268-140B0B?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" /></a>
   <a href="mailto:hidayatullashaik268@gmail.com"><img src="https://img.shields.io/badge/Email-hidayatullashaik268%40gmail.com-6B1414?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" /></a>
 </p>
