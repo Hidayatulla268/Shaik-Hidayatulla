@@ -24,7 +24,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
   <!-- Stylesheet -->
-  <link rel="stylesheet" href="css/style.css?v=20261230b">
+  <link rel="stylesheet" href="css/style.css?v=20261230c">
 </head>
 <body>
 
@@ -129,10 +129,18 @@
         </div>
       </div>
 
-      <!-- Studio-Graded Editorial Portrait -->
+      <!-- Studio-Graded Living Editorial Portrait -->
       <div class="hero-portrait-wrap fade-up delay-2">
-        <div class="hero-portrait-frame">
+        <div class="portrait-halo-orb" aria-hidden="true"></div>
+        <div class="hero-portrait-frame living-portrait">
           <img src="assets/shaik-hero.jpg" alt="Shaik Hidayatulla — Full-Stack &amp; AI Systems Engineer" class="hero-portrait-img">
+          <div class="portrait-rim-sweep" aria-hidden="true"></div>
+          <div class="portrait-glass-sheen" aria-hidden="true"></div>
+          <canvas class="portrait-particles" aria-hidden="true"></canvas>
+          <span class="portrait-bracket tl" aria-hidden="true"></span>
+          <span class="portrait-bracket tr" aria-hidden="true"></span>
+          <span class="portrait-bracket bl" aria-hidden="true"></span>
+          <span class="portrait-bracket br" aria-hidden="true"></span>
           <div class="hero-portrait-caption">
             <div>
               <strong>Shaik Hidayatulla</strong>
@@ -502,14 +510,21 @@
         <h2 class="section-title fade-up delay-1">Built for <span class="accent-text">High-Stakes Execution</span></h2>
 
         <div class="about-grid">
-          <div class="about-portrait-card fade-up delay-1">
-            <img src="assets/shaik-about.jpg" alt="Shaik Hidayatulla full-length executive studio portrait">
-            <div class="about-portrait-meta">
-              <div>
-                <strong>Shaik Hidayatulla</strong>
-                <span>B.Tech CSE · VVITU</span>
+          <div class="about-portrait-wrap fade-up delay-1">
+            <div class="about-portrait-card living-portrait">
+              <div class="about-portrait-stage">
+                <img src="assets/shaik-about.jpg" alt="Shaik Hidayatulla full-length executive studio portrait">
+                <div class="portrait-rim-sweep" aria-hidden="true"></div>
+                <div class="portrait-glass-sheen" aria-hidden="true"></div>
+                <canvas class="portrait-particles" aria-hidden="true"></canvas>
               </div>
-              <span class="meta-loc"><i class="fa-solid fa-location-dot"></i> AP, India</span>
+              <div class="about-portrait-meta">
+                <div>
+                  <strong>Shaik Hidayatulla</strong>
+                  <span>B.Tech CSE · VVITU</span>
+                </div>
+                <span class="meta-loc"><i class="fa-solid fa-location-dot"></i> AP, India</span>
+              </div>
             </div>
           </div>
 
@@ -784,7 +799,8 @@
   </footer>
 
   <!-- Scripts -->
-  <script src="js/three-background.js?v=20261230b"></script>
-  <script src="js/main.js?v=20261230b"></script>
+  <script src="js/three-background.js?v=20261230c"></script>
+  <script src="js/living-portrait.js?v=20261230c"></script>
+  <script src="js/main.js?v=20261230c"></script>
 </body>
 </html>

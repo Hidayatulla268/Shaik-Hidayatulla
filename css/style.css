@@ -489,19 +489,75 @@ header { position: fixed; top: 0; width: 100%; z-index: 100; }
     0 36px 96px rgba(0, 0, 0, 0.78),
     0 0 80px rgba(158, 42, 43, 0.2),
     inset 0 1px 0 rgba(246, 241, 237, 0.12);
+  transform-style: preserve-3d;
+  will-change: transform;
 }
+.portrait-halo-orb {
+  position: absolute;
+  inset: -18px;
+  border-radius: 26px;
+  background: radial-gradient(circle at 55% 45%, rgba(185, 42, 38, 0.55) 0%, rgba(105, 16, 16, 0.28) 45%, transparent 72%);
+  filter: blur(34px);
+  opacity: 0.28;
+  z-index: -1;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+.living-portrait img {
+  transform-origin: center 88%;
+  will-change: transform;
+}
+.portrait-rim-sweep {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  opacity: 0.7;
+  transition: opacity 0.4s;
+}
+.portrait-glass-sheen {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  mix-blend-mode: soft-light;
+}
+.portrait-particles {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 3;
+  pointer-events: none;
+}
+.portrait-bracket {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  z-index: 4;
+  pointer-events: none;
+  opacity: 0.65;
+  border-color: rgba(224, 90, 79, 0.72);
+  border-style: solid;
+  border-width: 0;
+}
+.portrait-bracket.tl { top: 12px; left: 12px; border-top-width: 1.5px; border-left-width: 1.5px; }
+.portrait-bracket.tr { top: 12px; right: 12px; border-top-width: 1.5px; border-right-width: 1.5px; }
+.portrait-bracket.bl { bottom: 68px; left: 12px; border-bottom-width: 1.5px; border-left-width: 1.5px; }
+.portrait-bracket.br { bottom: 68px; right: 12px; border-bottom-width: 1.5px; border-right-width: 1.5px; }
 .hero-portrait-frame::before {
   content: '';
   position: absolute; top: 0; left: 0; right: 0; height: 2px;
   background: linear-gradient(90deg, transparent, var(--brick-bright), var(--copper), transparent);
-  z-index: 3;
+  z-index: 4;
 }
 .hero-portrait-frame::after {
   content: '';
   position: absolute; inset: 0;
-  background: linear-gradient(to top, rgba(6, 3, 3, 0.88) 0%, rgba(6, 3, 3, 0.18) 32%, transparent 56%);
+  background: linear-gradient(to top, rgba(6, 3, 3, 0.90) 0%, rgba(6, 3, 3, 0.16) 30%, transparent 56%);
   pointer-events: none;
-  z-index: 2;
+  z-index: 3;
 }
 .hero-portrait-img {
   width: 100%;
@@ -509,14 +565,10 @@ header { position: fixed; top: 0; width: 100%; z-index: 100; }
   object-fit: cover;
   object-position: center top;
   display: block;
-  transition: transform 0.9s var(--ease);
-}
-.hero-portrait-frame:hover .hero-portrait-img {
-  transform: scale(1.03);
 }
 .hero-portrait-caption {
   position: absolute; bottom: 1.25rem; left: 1.35rem; right: 1.35rem;
-  z-index: 3;
+  z-index: 4;
   display: flex; align-items: flex-end; justify-content: space-between; gap: .75rem;
 }
 .hero-portrait-caption strong {
@@ -571,23 +623,33 @@ header { position: fixed; top: 0; width: 100%; z-index: 100; }
   display: grid; grid-template-columns: 0.78fr 1.22fr;
   gap: 3.5rem; margin-top: 3rem; align-items: start;
 }
-.about-portrait-card {
+.about-portrait-wrap {
   position: sticky; top: 6.5rem;
+}
+.about-portrait-card {
+  position: relative;
   border-radius: 16px;
   overflow: hidden;
   border: 1px solid rgba(200, 62, 55, 0.28);
   background: var(--bg-1);
   box-shadow: 0 28px 72px rgba(0, 0, 0, 0.72), 0 0 50px rgba(158, 42, 43, 0.14);
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+.about-portrait-stage {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 3 / 4;
 }
 .about-portrait-card::before {
   content: '';
   position: absolute; top: 0; left: 0; right: 0; height: 2px;
   background: linear-gradient(90deg, var(--brick-bright), var(--copper), transparent);
-  z-index: 2;
+  z-index: 4;
 }
-.about-portrait-card img {
+.about-portrait-stage img {
   width: 100%;
-  aspect-ratio: 3 / 4;
+  height: 100%;
   object-fit: cover;
   object-position: center top;
   display: block;
