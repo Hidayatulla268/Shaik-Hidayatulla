@@ -2,14 +2,30 @@ import { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowUpRight, Github, Layers } from 'lucide-react';
 import { ARCHIVE_BUILDS, FLAGSHIP_PROJECTS, type ProjectItem } from '../data/projects';
+import { PROJECTS_PRESENTER_MEDIA } from '../data/presenterMedia';
+import { PresenterMedia, type PresenterState } from './PresenterMedia';
 import { ProjectArtwork } from './ProjectArtwork';
 import { CaseStudyModal } from './CaseStudyModal';
 
 export function SelectedWorks() {
   const [activeIndex, setActiveIndex] = useState(0);
   const [selected, setSelected] = useState<ProjectItem | null>(null);
+  const [presenterState, setPresenterState] = useState<PresenterState>('idle');
   const cardRefs = useRef<Array<HTMLElement | null>>([]);
   const hoverLockRef = useRef(false);
+  const stateTimerRef = useRef<number | null>(null);
+
+  const triggerGesture = () => {
+    setPresenterState('active');
+    if (stateTimerRef.current) window.clearTimeout(stateTimerRef.current);
+    stateTimerRef.current = window.setTimeout(() => setPresenterState('idle'), 4500);
+  };
+
+  useEffect(() => {
+    return () => {
+      if (stateTimerRef.current) window.clearTimeout(stateTimerRef.current);
+    };
+  }, []);
 
   const activeProject = FLAGSHIP_PROJECTS[activeIndex];
 
@@ -102,10 +118,12 @@ export function SelectedWorks() {
                 className="relative h-full w-full max-w-[420px] origin-bottom"
               >
                 <div className="presenter-mask-full relative h-full w-full overflow-hidden">
-                  <img
-                    src="assets/shaik-about.jpg"
+                  <PresenterMedia
+                    media={PROJECTS_PRESENTER_MEDIA}
+                    state={selected ? 'active' : presenterState}
                     alt="Shaik Hidayatulla presenting selected engineering works"
-                    className="animate-breathe h-full w-full object-contain object-bottom"
+                    fitClass="object-contain"
+                    objectPositionClass="object-bottom"
                   />
                 </div>
 
@@ -189,6 +207,7 @@ export function SelectedWorks() {
                 onMouseEnter={() => {
                   hoverLockRef.current = true;
                   setActiveIndex(idx);
+                  triggerGesture();
                 }}
                 onMouseLeave={() => {
                   hoverLockRef.current = false;

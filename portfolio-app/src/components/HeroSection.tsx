@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
 import { ArrowDownRight, FileText, MapPin, GraduationCap, Sparkles, Play, Square } from 'lucide-react';
+import { HERO_PRESENTER_MEDIA } from '../data/presenterMedia';
+import { PresenterMedia } from './PresenterMedia';
 
 const WAVE_HEIGHTS = [0.45, 0.9, 0.62, 1.0, 0.72, 0.55, 0.85];
 
@@ -247,12 +249,14 @@ export function HeroSection() {
             transition={{ duration: 1.05, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
             className="relative flex h-full w-full max-w-[600px] items-end justify-center"
           >
-            {/* Optional looping video slot — drop assets/hero-presenter.mp4 to upgrade effortlessly */}
+            {/* Situational living presenter — auto-plays blinking/gesturing MP4s when configured */}
             <div className="presenter-mask-hero relative h-full w-full overflow-hidden">
-              <img
-                src="assets/shaik-hero.jpg"
+              <PresenterMedia
+                media={HERO_PRESENTER_MEDIA}
+                state={isPlaying ? 'active' : 'idle'}
                 alt="Shaik Hidayatulla presenting his portfolio"
-                className="animate-breathe h-full w-full object-cover object-top"
+                fitClass="object-cover"
+                objectPositionClass="object-top"
               />
             </div>
 
