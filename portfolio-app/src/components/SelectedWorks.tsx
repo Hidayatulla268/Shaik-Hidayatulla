@@ -15,10 +15,11 @@ export function SelectedWorks() {
   const hoverLockRef = useRef(false);
   const stateTimerRef = useRef<number | null>(null);
 
-  const triggerGesture = () => {
-    setPresenterState('active');
+  const triggerGesture = (idx: number) => {
+    // Alternate between right-pointing presenting gesture and warm smiling gesture
+    setPresenterState(idx % 2 === 0 ? 'active' : 'walk');
     if (stateTimerRef.current) window.clearTimeout(stateTimerRef.current);
-    stateTimerRef.current = window.setTimeout(() => setPresenterState('idle'), 4500);
+    stateTimerRef.current = window.setTimeout(() => setPresenterState('idle'), 6200);
   };
 
   useEffect(() => {
@@ -39,7 +40,10 @@ export function SelectedWorks() {
           .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
         if (visible.length > 0) {
           const idx = Number((visible[0].target as HTMLElement).dataset.idx);
-          if (!Number.isNaN(idx)) setActiveIndex(idx);
+          if (!Number.isNaN(idx)) {
+            setActiveIndex(idx);
+            triggerGesture(idx);
+          }
         }
       },
       {
@@ -131,7 +135,15 @@ export function SelectedWorks() {
                 <div
                   className="pointer-events-none absolute inset-x-0 bottom-0 h-[34%]"
                   style={{
-                    background: 'linear-gradient(to top, #070709 5%, transparent 100%)',
+                    background: 'linear-gradient(to top, #070709 6%, rgba(7,7,9,0.45) 36%, transparent 100%)',
+                  }}
+                />
+                {/* Soft radial edge vignette blending studio walls invisibly into #070709 */}
+                <div
+                  className="pointer-events-none absolute inset-0"
+                  style={{
+                    background:
+                      'radial-gradient(ellipse 68% 82% at 50% 46%, transparent 44%, rgba(7,7,9,0.88) 100%)',
                   }}
                 />
               </motion.div>
@@ -207,7 +219,7 @@ export function SelectedWorks() {
                 onMouseEnter={() => {
                   hoverLockRef.current = true;
                   setActiveIndex(idx);
-                  triggerGesture();
+                  triggerGesture(idx);
                 }}
                 onMouseLeave={() => {
                   hoverLockRef.current = false;

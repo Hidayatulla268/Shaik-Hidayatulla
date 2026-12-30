@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { PresenterVideoSet } from '../data/presenterMedia';
 
 export type PresenterState = 'idle' | 'active' | 'walk';
@@ -13,9 +13,9 @@ interface Props {
 }
 
 /**
- * Seamlessly renders situational looping video clips (idle blink, speaking/gesturing, walking)
- * with smooth opacity cross-fades — and falls back cleanly to the high-res studio portrait
- * with subtle breathing motion when video clips are not configured yet (zero 404 console errors).
+ * Seamlessly cross-fades preloaded silent MP4 presenter clips inside the dark stage
+ * so switching between idle breathing/blinking and presenting hand gestures looks like
+ * one continuous person living inside the page.
  */
 export function PresenterMedia({
   media,
@@ -26,6 +26,14 @@ export function PresenterMedia({
   fitClass = 'object-cover',
 }: Props) {
   const [failedSrcs, setFailedSrcs] = useState<Record<string, boolean>>({});
+  const [readySrcs, setReadySrcs] = useState<Record<string, boolean>>({});
+  const idleRef = useRef<HTMLVideoElement | null>(null);
+  const gestureRef = useRef<HTMLVideoElement | null>(null);
+  const altRef = useRef<HTMLVideoElement | null>(null);
+
+  const uniqueSrcs = Array.from(
+    new Set([media.idleVideo, media.activeVideo, media.walkVideo].filter((s): s is string => Boolean(s)))
+  );
 
   const resolveSrc = (s: PresenterState): string | undefined => {
     if (s === 'walk' && media.walkVideo && !failedSrcs[media.walkVideo]) return media.walkVideo;
@@ -35,75 +43,70 @@ export function PresenterMedia({
   };
 
   const activeSrc = resolveSrc(state);
-  const idleSrc = media.idleVideo && !failedSrcs[media.idleVideo] ? media.idleVideo : undefined;
-  const gestureSrc = media.activeVideo && !failedSrcs[media.activeVideo] ? media.activeVideo : undefined;
-  const walkSrc = media.walkVideo && !failedSrcs[media.walkVideo] ? media.walkVideo : undefined;
+  const anyReady = activeSrc ? Boolean(readySrcs[activeSrc]) : false;
 
+  // Keep active clip smoothly playing
   useEffect(() => {
-    setFailedSrcs({});
-  }, [media.idleVideo, media.activeVideo, media.walkVideo]);
+    const map: Array<[string | undefined, HTMLVideoElement | null]> = [
+      [media.idleVideo, idleRef.current],
+      [media.activeVideo, gestureRef.current],
+      [media.walkVideo, altRef.current],
+    ];
+    for (const [src, el] of map) {
+      if (!el || !src) continue;
+      if (src === activeSrc) {
+        const playPromise = el.play();
+        if (playPromise && typeof playPromise.catch === 'function') {
+          playPromise.catch(() => {});
+        }
+      }
+    }
+  }, [activeSrc, media.idleVideo, media.activeVideo, media.walkVideo]);
 
-  const markFailed = (src: string) => {
-    setFailedSrcs((prev) => ({ ...prev, [src]: true }));
+  const markReady = (src: string) => setReadySrcs((prev) => ({ ...prev, [src]: true }));
+  const markFailed = (src: string) => setFailedSrcs((prev) => ({ ...prev, [src]: true }));
+
+  const refFor = (src: string) => {
+    if (src === media.idleVideo) return idleRef;
+    if (src === media.activeVideo) return gestureRef;
+    return altRef;
   };
 
   return (
     <div className={`relative h-full w-full ${className}`}>
-      {/* Base high-resolution portrait (always present as instant poster & fallback) */}
+      {/* Instant high-res studio poster shown until first video frame paints */}
       <img
         src={media.poster}
         alt={alt}
-        className={`h-full w-full ${fitClass} ${objectPositionClass} transition-opacity duration-500 ${
-          activeSrc ? 'opacity-0' : 'animate-breathe opacity-100'
+        className={`h-full w-full ${fitClass} ${objectPositionClass} transition-opacity duration-700 ${
+          anyReady ? 'opacity-0' : 'opacity-100'
         }`}
       />
 
-      {/* Idle blinking / breathing loop */}
-      {idleSrc && (
-        <video
-          src={idleSrc}
-          poster={media.poster}
-          autoPlay
-          loop
-          muted
-          playsInline
-          onError={() => markFailed(idleSrc)}
-          className={`absolute inset-0 h-full w-full ${fitClass} ${objectPositionClass} transition-opacity duration-500 ${
-            activeSrc === idleSrc ? 'opacity-100' : 'opacity-0'
-          }`}
-        />
-      )}
-
-      {/* Active speaking / gesturing clip */}
-      {gestureSrc && (
-        <video
-          src={gestureSrc}
-          poster={media.poster}
-          autoPlay
-          loop
-          muted
-          playsInline
-          onError={() => markFailed(gestureSrc)}
-          className={`absolute inset-0 h-full w-full ${fitClass} ${objectPositionClass} transition-opacity duration-500 ${
-            activeSrc === gestureSrc ? 'opacity-100' : 'opacity-0'
-          }`}
-        />
-      )}
-
-      {/* Optional walk / entrance shift clip */}
-      {walkSrc && (
-        <video
-          src={walkSrc}
-          poster={media.poster}
-          autoPlay
-          muted
-          playsInline
-          onError={() => markFailed(walkSrc)}
-          className={`absolute inset-0 h-full w-full ${fitClass} ${objectPositionClass} transition-opacity duration-500 ${
-            activeSrc === walkSrc ? 'opacity-100' : 'opacity-0'
-          }`}
-        />
-      )}
+      {/* Preloaded unique video layers with smooth 700ms cross-fade */}
+      {uniqueSrcs.map((src) => {
+        if (failedSrcs[src]) return null;
+        const isCurrent = src === activeSrc && readySrcs[src];
+        return (
+          <video
+            key={src}
+            ref={refFor(src)}
+            src={src}
+            poster={media.poster}
+            autoPlay
+            loop
+            muted
+            playsInline
+            preload="auto"
+            onLoadedData={() => markReady(src)}
+            onCanPlay={() => markReady(src)}
+            onError={() => markFailed(src)}
+            className={`absolute inset-0 h-full w-full ${fitClass} ${objectPositionClass} transition-opacity duration-700 ease-out ${
+              isCurrent ? 'opacity-100' : 'opacity-0'
+            }`}
+          />
+        );
+      })}
     </div>
   );
 }
