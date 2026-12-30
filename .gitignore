@@ -1,0 +1,4 @@
+portfolio-app/node_modules/
+portfolio-app/dist/
+.DS_Store
+Thumbs.db

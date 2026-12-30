@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shaik Hidayatulla — Executive Resume</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    :root {
+      --bg-page:    #050303;
+      --masthead:   #0b0505;
+      --paper:      #faf7f5;
+      --ink:        #140f0f;
+      --muted:      #473e3c;
+      --subtle:     #736764;
+      --rule:       #e3d9d6;
+      --brick-deep: #6b1515;
+      --brick:      #9e2a2b;
+      --ember:      #d95348;
+      --copper:     #d29a72;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse 85% 55% at 15% 0%, rgba(143, 29, 29, 0.30) 0%, transparent 60%),
+        radial-gradient(ellipse 70% 50% at 88% 100%, rgba(94, 19, 19, 0.25) 0%, transparent 62%),
+        var(--bg-page);
+      min-height: 100vh;
+      padding: 2rem 1rem 3.5rem;
+      line-height: 1.44;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Screen-only Action Bar */
+    .toolbar {
+      max-width: 820px;
+      margin: 0 auto 1.15rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      padding: .68rem 1rem;
+      background: rgba(16, 8, 8, 0.92);
+      border: 1px solid rgba(200, 62, 55, 0.28);
+      border-radius: 10px;
+      backdrop-filter: blur(14px);
+    }
+    .toolbar-left { display: flex; align-items: center; gap: .6rem; }
+    .toolbar a, .toolbar button {
+      display: inline-flex; align-items: center; gap: .48rem;
+      padding: .48rem .95rem; border-radius: 7px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: .82rem; font-weight: 600;
+      text-decoration: none; cursor: pointer;
+      transition: transform .18s, filter .18s, border-color .18s;
+    }
+    .btn-ghost {
+      background: rgba(246, 241, 237, 0.05);
+      border: 1px solid rgba(246, 241, 237, 0.14);
+      color: #f6f1ed;
+    }
+    .btn-ghost:hover { border-color: rgba(200, 62, 55, 0.5); }
+    .btn-primary {
+      background: linear-gradient(135deg, #c83e37, #8a1c1c);
+      border: 1px solid rgba(246, 241, 237, 0.14);
+      color: #fff;
+      box-shadow: 0 6px 22px rgba(143, 29, 29, 0.42);
+    }
+    .btn-primary:hover { transform: translateY(-1px); filter: brightness(1.06); }
+    .toolbar-meta {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .68rem; color: #a99b96;
+      letter-spacing: .06em; text-transform: uppercase;
+    }
+
+    /* Executive Resume Sheet */
+    .sheet {
+      max-width: 820px;
+      margin: 0 auto;
+      background: var(--paper);
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 40px 100px rgba(0, 0, 0, 0.78), 0 0 60px rgba(158, 42, 43, 0.14);
+      border: 1px solid rgba(200, 62, 55, 0.25);
+    }
+
+    /* Cinematic Obsidian & Brick-Red Masthead */
+    .masthead {
+      background:
+        radial-gradient(ellipse 65% 130% at 92% 45%, rgba(158, 42, 43, 0.34) 0%, transparent 65%),
+        linear-gradient(135deg, #0d0606 0%, #060303 100%);
+      color: #f6f1ed;
+      padding: 28px 36px;
+      display: grid;
+      grid-template-columns: 88px 1fr;
+      gap: 24px;
+      align-items: center;
+      position: relative;
+      border-bottom: 3px solid var(--brick);
+    }
+    .masthead-photo {
+      width: 88px;
+      height: 108px;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1.5px solid rgba(200, 62, 55, 0.55);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.65);
+    }
+    .masthead-photo img {
+      width: 100%; height: 100%;
+      object-fit: cover; object-position: center top;
+      display: block;
+    }
+    .masthead-body {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 1.2rem;
+      flex-wrap: wrap;
+    }
+    .cv-name {
+      font-family: 'Syne', sans-serif;
+      font-size: 27px; font-weight: 800;
+      letter-spacing: -.03em; line-height: 1.04;
+      color: #f6f1ed;
+    }
+    .cv-name span { color: var(--ember); }
+    .cv-role {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px; letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--copper);
+      margin-top: 6px;
+    }
+    .cv-contact {
+      display: flex; flex-direction: column;
+      align-items: flex-end; gap: 3px;
+      font-size: 10.2px; color: #c7b9b3;
+    }
+    .cv-contact a {
+      color: #f6f1ed; text-decoration: none;
+      transition: color .15s;
+    }
+    .cv-contact a:hover { color: var(--ember); }
+    .cv-contact i { color: var(--ember); width: 13px; text-align: center; margin-right: 4px; font-size: 9.5px; }
+
+    /* Body Container */
+    .cv-body { padding: 26px 36px 28px; }
+
+    .cv-section { margin-bottom: 18px; }
+    .cv-section:last-child { margin-bottom: 0; }
+
+    .cv-sec-title {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9.5px; font-weight: 600;
+      letter-spacing: .16em; text-transform: uppercase;
+      color: var(--brick);
+      display: flex; align-items: center; gap: 10px;
+      margin-bottom: 10px;
+    }
+    .cv-sec-title::after {
+      content: ''; flex: 1; height: 1px;
+      background: linear-gradient(90deg, rgba(158, 42, 43, 0.35), var(--rule));
+    }
+
+    .summary {
+      font-size: 10.8px;
+      color: var(--muted);
+      line-height: 1.56;
+    }
+    .summary strong { color: var(--ink); font-weight: 600; }
+
+    /* Project Entries */
+    .proj-list { display: flex; flex-direction: column; gap: 11px; }
+    .proj-item {
+      padding-left: 12px;
+      border-left: 2px solid rgba(158, 42, 43, 0.28);
+    }
+    .proj-item.flagship { border-left-color: var(--brick); }
+    .proj-head {
+      display: flex; justify-content: space-between;
+      align-items: baseline; gap: .75rem; flex-wrap: wrap;
+    }
+    .proj-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 12.2px; font-weight: 700; color: var(--ink);
+      letter-spacing: -.01em;
+    }
+    .proj-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 8.6px; color: var(--brick);
+      margin-left: 6px; font-weight: 500;
+      letter-spacing: .04em; text-transform: uppercase;
+    }
+    .proj-links {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9px; color: var(--subtle);
+      white-space: nowrap;
+    }
+    .proj-links a {
+      color: var(--brick); text-decoration: none; font-weight: 500;
+    }
+    .proj-links a:hover { text-decoration: underline; }
+    .proj-meta {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 8.9px; color: var(--subtle);
+      margin: 1.5px 0 3px;
+    }
+    .proj-desc {
+      font-size: 10.2px; color: var(--muted);
+      line-height: 1.44;
+    }
+    .proj-desc strong { color: var(--ink); font-weight: 600; }
+
+    /* Technical Stack Grid */
+    .stack-grid {
+      display: grid;
+      grid-template-columns: 115px 1fr;
+      row-gap: 4.5px;
+      column-gap: 12px;
+      font-size: 10.2px;
+    }
+    .stack-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 8.9px; font-weight: 600;
+      color: var(--ink); text-transform: uppercase;
+      letter-spacing: .05em; padding-top: 1px;
+    }
+    .stack-val { color: var(--muted); line-height: 1.42; }
+
+    /* Education Row */
+    .edu-row {
+      display: flex; justify-content: space-between;
+      align-items: baseline; gap: 1rem; flex-wrap: wrap;
+    }
+    .edu-degree {
+      font-family: 'Syne', sans-serif;
+      font-size: 11.6px; font-weight: 700; color: var(--ink);
+    }
+    .edu-school { font-size: 10.2px; color: var(--muted); margin-top: 1px; }
+    .edu-date {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9.2px; color: var(--brick); font-weight: 500;
+    }
+
+    /* Print Mode (crisp A4 single page) */
+    @page {
+      size: A4;
+      margin: 0;
+    }
+    @media print {
+      body { background: #fff !important; padding: 0 !important; }
+      .toolbar { display: none !important; }
+      .sheet {
+        max-width: 100% !important;
+        border: none !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+      }
+      .masthead {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+        padding: 22px 30px;
+      }
+      .cv-body { padding: 20px 30px 22px; }
+      .cv-section { margin-bottom: 14px; }
+      .proj-list { gap: 9px; }
+      a { text-decoration: none !important; }
+    }
+
+    @media (max-width: 680px) {
+      .masthead {
+        grid-template-columns: 74px 1fr;
+        padding: 22px 20px;
+        gap: 16px;
+      }
+      .masthead-photo { width: 74px; height: 92px; }
+      .masthead-body { flex-direction: column; align-items: flex-start; gap: 10px; }
+      .cv-contact { align-items: flex-start; }
+      .cv-body { padding: 20px; }
+      .stack-grid { grid-template-columns: 1fr; row-gap: 2px; }
+      .stack-val { margin-bottom: 6px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="toolbar">
+    <div class="toolbar-left">
+      <a href="index.html" class="btn-ghost">
+        <i class="fa-solid fa-arrow-left"></i> Portfolio
+      </a>
+    </div>
+    <span class="toolbar-meta">Executive Resume · One Page · 2026</span>
+    <button class="btn-primary" onclick="window.print()">
+      <i class="fa-solid fa-file-pdf"></i> Export PDF
+    </button>
+  </div>
+
+  <main class="sheet">
+
+    <!-- Cinematic Masthead -->
+    <header class="masthead">
+      <div class="masthead-photo">
+        <img src="assets/shaik-hero.jpg" alt="Shaik Hidayatulla">
+      </div>
+      <div class="masthead-body">
+        <div>
+          <h1 class="cv-name">SHAIK <span>HIDAYATULLA</span></h1>
+          <div class="cv-role">Full-Stack · Applied AI &amp; Systems Engineer</div>
+        </div>
+        <div class="cv-contact">
+          <a href="mailto:hidayatullashaik268@gmail.com"><i class="fa-solid fa-envelope"></i>hidayatullashaik268@gmail.com</a>
+          <a href="https://github.com/Hidayatulla268" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i>github.com/Hidayatulla268</a>
+          <a href="https://hidayatulla268.github.io/Shaik-Hidayatulla/" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-globe"></i>hidayatulla268.github.io/Shaik-Hidayatulla</a>
+          <span><i class="fa-solid fa-location-dot"></i>Andhra Pradesh, India</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="cv-body">
+
+      <!-- Profile -->
+      <section class="cv-section">
+        <h2 class="cv-sec-title">Profile</h2>
+        <p class="summary">
+          Computer Science engineer shipping <strong>production AI platforms, real-time web systems, and native Android software</strong> end to end. Experience spans smart-city emergency dispatch, national cyber-forensics and explainable ML hackathon builds, persistent-memory AI agents, and Google Meet Add-ons.
+        </p>
+      </section>
+
+      <!-- Selected Engineering Projects -->
+      <section class="cv-section">
+        <h2 class="cv-sec-title">Selected Engineering Projects</h2>
+        <div class="proj-list">
+
+          <article class="proj-item flagship">
+            <div class="proj-head">
+              <div><span class="proj-title">RescuELINK</span><span class="proj-tag">Emergency Command · Flagship</span></div>
+              <div class="proj-links"><a href="https://rescu-elink.vercel.app" target="_blank">Live</a> · <a href="https://github.com/Hidayatulla268/RescuElink" target="_blank">GitHub</a></div>
+            </div>
+            <div class="proj-meta">TypeScript · React 19 · Vite · Tailwind · Python · FastAPI (Async) · Gemini 3.8 Flash · Docker</div>
+            <p class="proj-desc">Autonomous smart-city emergency dispatch platform for Indian metro corridors unifying <strong>112/108/101/100</strong> routing, multimodal Gemini vision triage, IoT telemetry, satellite GIS reconnaissance, and traffic signal preemption in a Dockerized stack.</p>
+          </article>
+
+          <article class="proj-item flagship">
+            <div class="proj-head">
+              <div><span class="proj-title">CyberTrace</span><span class="proj-tag">SIH 2026 · PS-26183 (MHA / I4C)</span></div>
+              <div class="proj-links"><a href="https://hidayatulla268.github.io/CyberTrace/" target="_blank">Live</a> · <a href="https://github.com/Hidayatulla268/CyberTrace" target="_blank">GitHub</a></div>
+            </div>
+            <div class="proj-meta">JavaScript · Python · Forensics Analytics · Security Shield · Automated PDF Docs</div>
+            <p class="proj-desc">Real-time forensics platform identifying fraud-linked cryptocurrency exchanges and UPI banking rails from victim-reported suspect identifiers, protected by a <strong>15-layer client security shield</strong> with scripted architecture manuals.</p>
+          </article>
+
+          <article class="proj-item">
+            <div class="proj-head">
+              <div><span class="proj-title">DharaniDrishti AI</span><span class="proj-tag">PS-26017 · Explainable ML</span></div>
+              <div class="proj-links"><a href="https://github.com/Hidayatulla268/Dharanidrishti_Ai" target="_blank">GitHub</a></div>
+            </div>
+            <div class="proj-meta">TypeScript · React 19 · Python · XGBoost · LightGBM · SHAP · Leaflet &amp; Google Maps GIS · Docker</div>
+            <p class="proj-desc">Decision-support platform predicting statutory land acquisition delays across highway, rail, metro, and airport corridors using <strong>ensemble ML and SHAP Waterfall attribution</strong> with interactive GIS mapping.</p>
+          </article>
+
+          <article class="proj-item">
+            <div class="proj-head">
+              <div><span class="proj-title">SilentMic</span><span class="proj-tag">Google Meet Add-on</span></div>
+              <div class="proj-links"><a href="https://silentmic.vercel.app" target="_blank">Live</a> · <a href="https://github.com/Hidayatulla268/Silentmic" target="_blank">GitHub</a></div>
+            </div>
+            <div class="proj-meta">TypeScript · @googleworkspace/meet-addons · PWA · PostgreSQL (PL/pgSQL) · Docker</div>
+            <p class="proj-desc">Turns attendees' phones into zero-login auditorium microphones with a <strong>320px host side panel</strong>, draggable floating QR widget, live MCQ/text polls, identity policy controls, slow mode, and CSV/JSON exports.</p>
+          </article>
+
+          <article class="proj-item">
+            <div class="proj-head">
+              <div><span class="proj-title">ContentIQ</span><span class="proj-tag">HackwithHyderabad 3.0</span></div>
+              <div class="proj-links"><a href="https://content-iq-kappa.vercel.app" target="_blank">Live</a> · <a href="https://github.com/Hidayatulla268/contentIQ" target="_blank">GitHub</a></div>
+            </div>
+            <div class="proj-meta">Next.js 16 · TypeScript · FastAPI · Python · Hindsight Memory · Groq Llama 3.3 70B · Docker</div>
+            <p class="proj-desc">AI content strategy agent integrating <strong>Hindsight persistent memory</strong> with Groq Llama 3.3 to retain brand voice, historical campaign benchmarks, and failed angles across sessions.</p>
+          </article>
+
+          <article class="proj-item">
+            <div class="proj-head">
+              <div><span class="proj-title">FinPulse</span><span class="proj-tag">Web + Android APK</span></div>
+              <div class="proj-links"><a href="https://hidayatulla268.github.io/FinPulse/" target="_blank">Live</a> · <a href="https://github.com/Hidayatulla268/FinPulse" target="_blank">GitHub</a></div>
+            </div>
+            <div class="proj-meta">Next.js 16 · React 19 · TypeScript · Capacitor · Tailwind 4 · Chart.js · Automated Tests</div>
+            <p class="proj-desc">Personal finance app converting monthly salary into live daily/hourly allowances; parses <strong>HDFC, ICICI, SBI, Axis, GPay, Paytm &amp; PhonePe CSVs</strong> with impulse-spend detection and unit-tested AI/security modules.</p>
+          </article>
+
+          <article class="proj-item">
+            <div class="proj-head">
+              <div><span class="proj-title">Origin-Flow</span><span class="proj-tag">Native Android</span></div>
+              <div class="proj-links"><a href="https://github.com/Hidayatulla268/Origin-Flow" target="_blank">GitHub</a></div>
+            </div>
+            <div class="proj-meta">Kotlin · Jetpack Compose · AccessibilityService · WindowManager Overlays</div>
+            <p class="proj-desc">Service-hosted Jetpack Compose spatial context engine using a custom <strong>OverlayLifecycleOwner</strong> (no Activity host) to display a physics-animated radial Intent-Wheel and floating workspace stack across apps.</p>
+          </article>
+
+          <article class="proj-item">
+            <div class="proj-head">
+              <div><span class="proj-title">College Portal</span><span class="proj-tag">5-Role University ERP</span></div>
+              <div class="proj-links"><a href="https://vvitu-portal.vercel.app" target="_blank">Live</a> · <a href="https://github.com/Hidayatulla268/VVITU-portal" target="_blank">GitHub</a></div>
+            </div>
+            <div class="proj-meta">Django · Python · PostgreSQL · Bootstrap 5 · Chart.js · RBAC · Excel/PDF Export</div>
+            <p class="proj-desc">University ERP serving Students, Faculty, HODs, DEOs, and Admins with AI attendance prediction, emergency over-limit leave workflows, unit-by-unit syllabus milestones, and automated cloud seeding.</p>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- Technical Stack -->
+      <section class="cv-section">
+        <h2 class="cv-sec-title">Technical Stack</h2>
+        <div class="stack-grid">
+          <div class="stack-label">Languages</div>
+          <div class="stack-val">TypeScript, Python, JavaScript (ES6+), Kotlin, SQL (PL/pgSQL), HTML5, CSS3</div>
+
+          <div class="stack-label">Web &amp; Mobile</div>
+          <div class="stack-val">React 19, Next.js 16, Vite, Tailwind CSS v4, Jetpack Compose, AccessibilityService, Capacitor (APK), PWA, Leaflet GIS</div>
+
+          <div class="stack-label">Backend &amp; Data</div>
+          <div class="stack-val">FastAPI, Django, Node.js, REST APIs, PostgreSQL, SQLite, Google Meet Add-ons SDK</div>
+
+          <div class="stack-label">AI, ML &amp; Cloud</div>
+          <div class="stack-val">Google Gemini API, Groq Llama 3.3 70B, Hindsight Memory, XGBoost, LightGBM, SHAP (XAI), IBM Qiskit, Docker, Vercel, Render</div>
+        </div>
+      </section>
+
+      <!-- Education -->
+      <section class="cv-section">
+        <h2 class="cv-sec-title">Education</h2>
+        <div class="edu-row">
+          <div>
+            <div class="edu-degree">B.Tech — Computer Science &amp; Engineering</div>
+            <div class="edu-school">Vasireddy Venkatadri International Technological University (VVITU), Andhra Pradesh</div>
+          </div>
+          <div class="edu-date">2022 – Present</div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+</body>
+</html>
