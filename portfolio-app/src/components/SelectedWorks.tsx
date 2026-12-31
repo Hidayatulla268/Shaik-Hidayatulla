@@ -13,50 +13,10 @@ export function SelectedWorks() {
   const [presenterState, setPresenterState] = useState<PresenterState>('idle');
   const cardRefs = useRef<Array<HTMLElement | null>>([]);
   const hoverLockRef = useRef(false);
-  const settleTimerRef = useRef<number | null>(null);
-  const relaxTimerRef = useRef<number | null>(null);
-  const lastSwitchAtRef = useRef(0);
-  const presenterStateRef = useRef<PresenterState>('idle');
-
-  useEffect(() => {
-    presenterStateRef.current = presenterState;
-  }, [presenterState]);
 
   const activeProject = FLAGSHIP_PROJECTS[activeIndex];
 
-  /**
-   * Smoothly queues a presenter clip transition instead of cutting abruptly mid-scroll.
-   * Waits for the user to linger on a card (650ms scroll / 240ms hover) and respects a
-   * 4.5s minimum dwell time so transitions always feel calm and cinematic.
-   */
-  const scheduleGesture = (idx: number, delayMs: number) => {
-    if (settleTimerRef.current) window.clearTimeout(settleTimerRef.current);
-    settleTimerRef.current = window.setTimeout(() => {
-      const nextState: PresenterState = idx % 2 === 0 ? 'active' : 'walk';
-      const now = Date.now();
-      if (nextState !== presenterStateRef.current && now - lastSwitchAtRef.current < 4500) {
-        return;
-      }
-      if (nextState !== presenterStateRef.current) {
-        lastSwitchAtRef.current = now;
-        setPresenterState(nextState);
-      }
-      if (relaxTimerRef.current) window.clearTimeout(relaxTimerRef.current);
-      relaxTimerRef.current = window.setTimeout(() => {
-        lastSwitchAtRef.current = Date.now();
-        setPresenterState('idle');
-      }, 8500);
-    }, delayMs);
-  };
-
-  useEffect(() => {
-    return () => {
-      if (settleTimerRef.current) window.clearTimeout(settleTimerRef.current);
-      if (relaxTimerRef.current) window.clearTimeout(relaxTimerRef.current);
-    };
-  }, []);
-
-  // Track which project card is in the middle band of the viewport while scrolling
+  // Track which project card is centered while scrolling — smooth brief updates, NO jarring video swapping
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
@@ -66,10 +26,7 @@ export function SelectedWorks() {
           .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
         if (visible.length > 0) {
           const idx = Number((visible[0].target as HTMLElement).dataset.idx);
-          if (!Number.isNaN(idx)) {
-            setActiveIndex(idx);
-            scheduleGesture(idx, 650);
-          }
+          if (!Number.isNaN(idx)) setActiveIndex(idx);
         }
       },
       {
@@ -84,9 +41,29 @@ export function SelectedWorks() {
     return () => observer.disconnect();
   }, []);
 
+  // Only cue the presenting gesture clip during deliberate focus (opening a case study modal)
+  useEffect(() => {
+    setPresenterState(selected ? 'active' : 'idle');
+  }, [selected]);
+
+  const jumpToProject = (idx: number) => {
+    setActiveIndex(idx);
+    const el = cardRefs.current[idx];
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  };
+
+  // Linear-style magnetic cursor spotlight on project cards
+  const handleCardMouseMove = (e: React.MouseEvent<HTMLElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    e.currentTarget.style.setProperty('--spot-x', `${e.clientX - rect.left}px`);
+    e.currentTarget.style.setProperty('--spot-y', `${e.clientY - rect.top}px`);
+  };
+
   return (
     <section id="works" className="relative bg-[#070709] py-24 lg:py-32">
-      {/* Subtle section top divider */}
+      {/* Section Header */}
       <div className="mx-auto mb-14 max-w-[1380px] px-6 lg:px-10">
         <div className="mb-12 h-px w-full bg-gradient-to-r from-transparent via-[#9B2C2C]/40 to-transparent" />
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
@@ -110,124 +87,135 @@ export function SelectedWorks() {
             </h2>
           </div>
           <p className="max-w-[460px] text-[15px] leading-relaxed text-[#A39E99]">
-            Scroll or hover any showcase card to inspect its live brief beside the presenter. Click any project to open the full problem–solution case study.
+            Scroll through the showcase or select any project index to inspect its engineering brief. Click any card for the complete problem–solution case study.
           </p>
         </div>
       </div>
 
-      {/* Main Split: Sticky Full-Body Presenter (Left) + 16:9 Project Feed (Right) */}
+      {/* Main Split: Clean Sticky Studio Presenter (Left) + Spotlight 16:9 Feed (Right) */}
       <div className="mx-auto grid max-w-[1380px] grid-cols-1 gap-10 px-6 lg:grid-cols-12 lg:gap-12 lg:px-10">
-        {/* LEFT — Sticky Full-Body Presenter Stage */}
+        {/* LEFT — Sticky Studio Stage + Unobstructed Commentary Panel Underneath */}
         <div className="hidden lg:col-span-5 lg:block">
-          <div className="sticky top-[10vh] flex h-[82vh] flex-col justify-end">
-            <div className="relative flex h-full w-full items-end justify-start">
-              {/* Dynamic Brick-Red Radial Backlight reacting to active project */}
-              <motion.div
+          <div className="sticky top-24 flex flex-col gap-5">
+            {/* Architectural Portrait Stage (Zero Overlapping Text!) */}
+            <div className="relative mx-auto w-full max-w-[360px]">
+              {/* Subtle ambient brick-red backlight */}
+              <div
                 aria-hidden="true"
-                animate={{
-                  y: (activeIndex % 3 - 1) * 18,
-                  scale: activeIndex % 2 === 0 ? 1.02 : 0.96,
-                  opacity: 0.95,
-                }}
-                transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
-                className="pointer-events-none absolute bottom-10 left-4 h-[76%] w-[86%] rounded-full blur-[60px]"
+                className="pointer-events-none absolute -inset-6 rounded-full blur-[55px]"
                 style={{
                   background:
-                    'radial-gradient(circle at 46% 48%, rgba(155, 44, 44, 0.30) 0%, rgba(155, 44, 44, 0.22) 32%, transparent 72%)',
+                    'radial-gradient(circle at 50% 45%, rgba(155, 44, 44, 0.24) 0%, transparent 70%)',
                 }}
               />
 
-              {/* Full-Body projects-presenter with subtle focus-shift toward active card */}
-              <motion.div
-                animate={{
-                  x: activeIndex % 2 === 0 ? 4 : 10,
-                  rotateY: activeIndex % 2 === 0 ? 2.5 : 4.5,
-                  scale: 1.01,
-                }}
-                transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-                className="relative h-full w-full max-w-[420px] origin-bottom"
-              >
-                <div className="presenter-mask-full relative h-full w-full overflow-hidden">
-                  <PresenterMedia
-                    media={PROJECTS_PRESENTER_MEDIA}
-                    state={selected ? 'active' : presenterState}
-                    alt="Shaik Hidayatulla presenting selected engineering works"
-                    fitClass="object-contain"
-                    objectPositionClass="object-bottom"
-                  />
-                </div>
+              <div className="relative aspect-[9/14] w-full overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0B0B0E] shadow-[0_32px_80px_rgba(0,0,0,0.75)]">
+                {/* Crisp top accent hairline */}
+                <div className="pointer-events-none absolute inset-x-0 top-0 z-20 h-[2px] bg-gradient-to-r from-transparent via-[#B23A3A]/75 to-transparent" />
 
-                {/* Required bottom gradient mask */}
+                <PresenterMedia
+                  media={PROJECTS_PRESENTER_MEDIA}
+                  state={presenterState}
+                  alt="Shaik Hidayatulla presenting selected engineering works"
+                  fitClass="object-cover"
+                  objectPositionClass="object-top"
+                  veilTransition
+                />
+
+                {/* Soft bottom obsidian blend */}
                 <div
-                  className="pointer-events-none absolute inset-x-0 bottom-0 h-[34%]"
+                  className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-28"
                   style={{
-                    background: 'linear-gradient(to top, #070709 6%, rgba(7,7,9,0.45) 36%, transparent 100%)',
+                    background: 'linear-gradient(to top, #070709 10%, rgba(7,7,9,0.45) 48%, transparent 100%)',
                   }}
                 />
-                {/* Soft radial edge vignette blending studio walls invisibly into #070709 */}
-                <div
-                  className="pointer-events-none absolute inset-0"
-                  style={{
-                    background:
-                      'radial-gradient(ellipse 68% 82% at 50% 46%, transparent 44%, rgba(7,7,9,0.88) 100%)',
-                  }}
-                />
-              </motion.div>
 
-              {/* Live Brick-Red Accented Commentary Badge */}
-              <div className="absolute bottom-8 right-0 z-20 w-[260px] xl:w-[290px]">
-                <AnimatePresence mode="wait">
-                  <motion.div
-                    key={activeProject.id}
-                    initial={{ opacity: 0, y: 14, filter: 'blur(4px)' }}
-                    animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-                    exit={{ opacity: 0, y: -10, filter: 'blur(4px)' }}
-                    transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-                    className="rounded-xl border border-[#9B2C2C]/45 bg-[#111115]/90 p-4 shadow-[0_24px_60px_rgba(0,0,0,0.8)] backdrop-blur-xl"
+                {/* Minimal status footer inside frame */}
+                <div className="absolute inset-x-4 bottom-3.5 z-20 flex items-center justify-between">
+                  <span className="font-mono text-[9.5px] uppercase tracking-[0.16em] text-[#F5F3F0]/75">
+                    {presenterState === 'active' ? 'Presenting Case Study' : 'Shaik Hidayatulla'}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setPresenterState((s) => (s === 'idle' ? 'active' : 'idle'))}
+                    className="rounded-full border border-white/15 bg-[#070709]/70 px-2.5 py-0.5 font-mono text-[9px] uppercase tracking-[0.12em] text-[#F5F3F0]/85 backdrop-blur-md transition-colors hover:border-[#B23A3A] hover:text-[#F5F3F0]"
                   >
-                    <div className="mb-2 flex items-center justify-between gap-2">
-                      <span className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-[#B23A3A]">
-                        <span className="h-1.5 w-1.5 rounded-full bg-[#B23A3A] shadow-[0_0_8px_#B23A3A]" />
-                        Now Viewing · {activeProject.index}
-                      </span>
-                      <span className="font-mono text-[10px] text-[#6E6A66]">
-                        {activeIndex + 1}/{FLAGSHIP_PROJECTS.length}
-                      </span>
-                    </div>
+                    {presenterState === 'active' ? 'Rest' : 'Present'}
+                  </button>
+                </div>
+              </div>
+            </div>
 
+            {/* Clean Live Project Brief Card Below Presenter */}
+            <div className="mx-auto w-full max-w-[360px] rounded-xl border border-white/[0.08] bg-[#111115]/95 p-5 shadow-[0_20px_50px_rgba(0,0,0,0.6)]">
+              {/* Interactive Project Index Selector Rail (01..08) */}
+              <div className="mb-4 flex items-center justify-between gap-1 border-b border-white/[0.06] pb-3">
+                {FLAGSHIP_PROJECTS.map((p, i) => {
+                  const current = i === activeIndex;
+                  return (
+                    <button
+                      key={p.id}
+                      type="button"
+                      onClick={() => jumpToProject(i)}
+                      className={`relative rounded px-1.5 py-1 font-mono text-[10px] transition-colors ${
+                        current ? 'text-[#F5F3F0]' : 'text-[#6E6A66] hover:text-[#A39E99]'
+                      }`}
+                      title={p.title}
+                    >
+                      {current && (
+                        <motion.span
+                          layoutId="project-rail-pill"
+                          transition={{ type: 'spring', stiffness: 320, damping: 30 }}
+                          className="absolute inset-0 rounded bg-[#9B2C2C]"
+                        />
+                      )}
+                      <span className="relative z-10">{p.index}</span>
+                    </button>
+                  );
+                })}
+              </div>
+
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={activeProject.id}
+                  initial={{ opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -6 }}
+                  transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+                >
+                  <div className="flex items-baseline justify-between gap-2">
                     <h3 className="font-display text-lg font-bold tracking-tight text-[#F5F3F0]">
                       {activeProject.title}
                     </h3>
-                    <p className="mt-0.5 font-mono text-[10px] uppercase tracking-[0.08em] text-[#A39E99]">
-                      {activeProject.role}
-                    </p>
-
-                    <p className="mt-2.5 text-xs leading-relaxed text-[#A39E99]">
-                      {activeProject.commentary}
-                    </p>
-
-                    <div className="mt-3 flex flex-wrap gap-1.5">
-                      {activeProject.stack.slice(0, 4).map((t) => (
-                        <span
-                          key={t}
-                          className="rounded border border-[#9B2C2C]/35 bg-[#9B2C2C]/12 px-2 py-0.5 font-mono text-[9.5px] text-[#F5F3F0]/90"
-                        >
-                          {t}
-                        </span>
-                      ))}
-                    </div>
-
-                    <div className="mt-3 border-t border-white/[0.06] pt-2.5 font-mono text-[10px] font-medium text-[#F5F3F0]">
-                      <span className="text-[#B23A3A]">Impact:</span> {activeProject.impactHeadline}
-                    </div>
-                  </motion.div>
-                </AnimatePresence>
-              </div>
+                    <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#B23A3A]">
+                      {activeProject.year}
+                    </span>
+                  </div>
+                  <p className="mt-0.5 font-mono text-[10px] uppercase tracking-[0.08em] text-[#A39E99]">
+                    {activeProject.role}
+                  </p>
+                  <p className="mt-2.5 text-xs leading-relaxed text-[#A39E99]">
+                    {activeProject.commentary}
+                  </p>
+                  <div className="mt-3.5 flex items-center justify-between gap-2 border-t border-white/[0.06] pt-3">
+                    <span className="font-mono text-[10px] text-[#F5F3F0]/85">
+                      {activeProject.impactHeadline}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => setSelected(activeProject)}
+                      className="inline-flex shrink-0 items-center gap-1 font-mono text-[10px] uppercase tracking-[0.12em] text-[#B23A3A] transition-colors hover:text-[#F5F3F0]"
+                    >
+                      Inspect <ArrowUpRight className="h-3 w-3" />
+                    </button>
+                  </div>
+                </motion.div>
+              </AnimatePresence>
             </div>
           </div>
         </div>
 
-        {/* RIGHT — 16:9 Project Showcase Feed */}
+        {/* RIGHT — 16:9 Project Showcase Feed with Magnetic Spotlight */}
         <div className="flex flex-col gap-7 lg:col-span-7">
           {FLAGSHIP_PROJECTS.map((project, idx) => {
             const isActive = idx === activeIndex;
@@ -238,30 +226,28 @@ export function SelectedWorks() {
                   cardRefs.current[idx] = el;
                 }}
                 data-idx={idx}
-                initial={{ opacity: 0, y: 28 }}
+                initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.18 }}
-                transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+                viewport={{ once: true, amount: 0.16 }}
+                transition={{ duration: 0.52, ease: [0.22, 1, 0.36, 1] }}
+                onMouseMove={handleCardMouseMove}
                 onMouseEnter={() => {
                   hoverLockRef.current = true;
                   setActiveIndex(idx);
-                  scheduleGesture(idx, 240);
                 }}
                 onMouseLeave={() => {
                   hoverLockRef.current = false;
                 }}
                 onClick={() => setSelected(project)}
-                className={`group cursor-pointer overflow-hidden rounded-2xl border bg-[#111115] transition-all duration-300 ${
+                className={`spotlight-card group relative cursor-pointer overflow-hidden rounded-2xl border bg-[#111115] transition-all duration-300 ${
                   isActive
-                    ? 'border-[#9B2C2C]/65 shadow-[0_28px_80px_rgba(0,0,0,0.75),0_0_40px_rgba(155,44,44,0.14)]'
+                    ? 'border-[#9B2C2C]/60 shadow-[0_24px_70px_rgba(0,0,0,0.72),0_0_32px_rgba(155,44,44,0.12)]'
                     : 'border-white/[0.06] hover:border-[#9B2C2C]/45'
                 }`}
               >
-                {/* 16:9 Artwork Header */}
                 <ProjectArtwork art={project.art} index={project.index} />
 
-                {/* Card Body */}
-                <div className="p-6 sm:p-7">
+                <div className="relative z-10 p-6 sm:p-7">
                   <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
                     <span className="rounded border border-[#9B2C2C]/40 bg-[#9B2C2C]/14 px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.12em] text-[#F5F3F0]/90">
                       {project.badge}
@@ -280,7 +266,7 @@ export function SelectedWorks() {
                         {project.subtitle}
                       </p>
                     </div>
-                    <span className="mt-1 flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/10 text-[#A39E99] transition-all group-hover:border-[#B23A3A] group-hover:bg-[#9B2C2C] group-hover:text-[#F5F3F0]">
+                    <span className="mt-1 flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/10 text-[#A39E99] transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:border-[#B23A3A] group-hover:bg-[#9B2C2C] group-hover:text-[#F5F3F0]">
                       <ArrowUpRight className="h-4 w-4" />
                     </span>
                   </div>
@@ -359,7 +345,6 @@ export function SelectedWorks() {
         </div>
       </div>
 
-      {/* Case Study Modal */}
       <CaseStudyModal project={selected} onClose={() => setSelected(null)} />
     </section>
   );

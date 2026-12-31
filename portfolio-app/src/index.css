@@ -111,6 +111,25 @@
   animation: wave-pulse 0.85s ease-in-out infinite;
 }
 
+/* Linear-style magnetic cursor spotlight sheen inside project cards */
+.spotlight-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  background: radial-gradient(
+    420px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    rgba(178, 58, 58, 0.14),
+    transparent 65%
+  );
+}
+.spotlight-card:hover::before {
+  opacity: 1;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-breathe,
   .wave-bar.playing {

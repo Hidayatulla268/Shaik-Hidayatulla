@@ -3,14 +3,15 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { FileText, Github, Menu, X } from 'lucide-react';
 
 const NAV_LINKS = [
-  { label: 'Hero', href: '#hero' },
-  { label: 'Selected Works', href: '#works' },
-  { label: 'Skills', href: '#skills' },
-  { label: 'Contact', href: '#contact' },
+  { id: 'hero', label: 'Hero', href: '#hero' },
+  { id: 'works', label: 'Selected Works', href: '#works' },
+  { id: 'skills', label: 'Skills', href: '#skills' },
+  { id: 'contact', label: 'Contact', href: '#contact' },
 ];
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
+  const [activeId, setActiveId] = useState('hero');
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
@@ -18,6 +19,21 @@ export function Navbar() {
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  useEffect(() => {
+    const sections = NAV_LINKS.map((l) => document.getElementById(l.id)).filter(Boolean) as HTMLElement[];
+    const obs = new IntersectionObserver(
+      (entries) => {
+        const hit = entries
+          .filter((e) => e.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+        if (hit?.target?.id) setActiveId(hit.target.id);
+      },
+      { rootMargin: '-35% 0px -45% 0px', threshold: [0.1, 0.35, 0.6] }
+    );
+    sections.forEach((s) => obs.observe(s));
+    return () => obs.disconnect();
   }, []);
 
   return (
@@ -29,9 +45,8 @@ export function Navbar() {
             : 'border-b border-white/[0.04] bg-[#070709]/35 backdrop-blur-md'
         }`}
       >
-        {/* Brand */}
         <a href="#hero" className="group flex items-center gap-3">
-          <span className="flex h-9 w-9 items-center justify-center rounded-md border border-[#F5F3F0]/15 bg-[#9B2C2C] font-display text-xs font-extrabold tracking-wider text-[#F5F3F0] shadow-[0_0_24px_rgba(155,44,44,0.4)] transition-transform duration-300 group-hover:scale-105">
+          <span className="flex h-9 w-9 items-center justify-center rounded-md border border-[#F5F3F0]/15 bg-[#9B2C2C] font-display text-xs font-extrabold tracking-wider text-[#F5F3F0] shadow-[0_0_24px_rgba(155,44,44,0.38)] transition-transform duration-300 group-hover:scale-105">
             SH
           </span>
           <span className="font-display text-base font-bold tracking-tight text-[#F5F3F0]">
@@ -39,21 +54,31 @@ export function Navbar() {
           </span>
         </a>
 
-        {/* Desktop Nav */}
         <ul className="hidden items-center gap-8 md:flex">
-          {NAV_LINKS.map((item) => (
-            <li key={item.href}>
-              <a
-                href={item.href}
-                className="relative font-mono text-[11px] uppercase tracking-[0.14em] text-[#A39E99] transition-colors hover:text-[#F5F3F0]"
-              >
-                {item.label}
-              </a>
-            </li>
-          ))}
+          {NAV_LINKS.map((item) => {
+            const active = activeId === item.id;
+            return (
+              <li key={item.href} className="relative py-1">
+                <a
+                  href={item.href}
+                  className={`font-mono text-[11px] uppercase tracking-[0.14em] transition-colors ${
+                    active ? 'text-[#F5F3F0]' : 'text-[#A39E99] hover:text-[#F5F3F0]'
+                  }`}
+                >
+                  {item.label}
+                </a>
+                {active && (
+                  <motion.span
+                    layoutId="nav-active-underline"
+                    transition={{ type: 'spring', stiffness: 360, damping: 32 }}
+                    className="absolute inset-x-0 -bottom-0.5 h-[1.5px] rounded-full bg-[#B23A3A]"
+                  />
+                )}
+              </li>
+            );
+          })}
         </ul>
 
-        {/* Right Actions */}
         <div className="flex items-center gap-2.5">
           <a
             href="resume.html"
@@ -82,7 +107,6 @@ export function Navbar() {
         </div>
       </nav>
 
-      {/* Mobile Drawer */}
       <AnimatePresence>
         {open && (
           <motion.div
@@ -98,7 +122,9 @@ export function Navbar() {
                   <a
                     href={item.href}
                     onClick={() => setOpen(false)}
-                    className="block font-mono text-xs uppercase tracking-[0.14em] text-[#F5F3F0]"
+                    className={`block font-mono text-xs uppercase tracking-[0.14em] ${
+                      activeId === item.id ? 'text-[#B23A3A]' : 'text-[#F5F3F0]'
+                    }`}
                   >
                     {item.label}
                   </a>

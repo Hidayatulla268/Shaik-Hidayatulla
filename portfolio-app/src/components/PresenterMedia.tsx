@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import type { PresenterVideoSet } from '../data/presenterMedia';
 
-export type PresenterState = 'idle' | 'active' | 'walk';
+export type PresenterState = 'idle' | 'active';
 
 interface Props {
   media: PresenterVideoSet;
@@ -10,22 +10,21 @@ interface Props {
   className?: string;
   objectPositionClass?: string;
   fitClass?: string;
-  /** Mirror horizontally (e.g. direct hero gesture right-to-left toward the title). */
+  /** Mirror horizontally (direct hero gaze right-to-left toward page title). */
   mirror?: boolean;
-  /** When set (ms), plays the clip once, pauses on the resting poster, then replays after the delay. */
+  /** Play clip once, rest on pixel-matched poster for delay ms, then replay once. */
   playOncePauseMs?: number;
-  /** Increment this value to immediately trigger a fresh replay when playOncePauseMs is active. */
+  /** Increment to immediately replay when playOncePauseMs is active. */
   replayTrigger?: number;
-  /** Enable gentle breathing motion on the resting poster while paused. */
-  breathePoster?: boolean;
+  /** Use a brief dark obsidian veil dip between distinct clips to avoid ghosting/double-exposure. */
+  veilTransition?: boolean;
 }
 
 /**
- * Cinema-grade presenter media layer:
- * - Supports mirrored orientation (`mirror`) for natural left/right gaze toward page copy
- * - Supports play-once + timed pause + auto-replay (`playOncePauseMs`)
- * - Performs buttery 1.2s opacity + subtle scale/blur cross-dissolves between clips
- *   with outgoing clip continuing smoothly during fade-out (zero hard cuts).
+ * Executive cinema video stage:
+ * - Zero ghosting / double-exposure: uses a smooth dark obsidian lighting dip between distinct clips.
+ * - Zero jump on pause: rests on the exact pixel-matched frame extracted from the clip.
+ * - Zero blur wobble: keeps razor-sharp portrait fidelity at all times.
  */
 export function PresenterMedia({
   media,
@@ -37,62 +36,63 @@ export function PresenterMedia({
   mirror = false,
   playOncePauseMs,
   replayTrigger = 0,
-  breathePoster = true,
+  veilTransition = false,
 }: Props) {
   const [failedSrcs, setFailedSrcs] = useState<Record<string, boolean>>({});
   const [readySrcs, setReadySrcs] = useState<Record<string, boolean>>({});
   const [isPausedHold, setIsPausedHold] = useState(false);
+  const [displayedSrc, setDisplayedSrc] = useState<string | undefined>(media.idleVideo);
+  const [veilOpacity, setVeilOpacity] = useState(0);
 
   const idleRef = useRef<HTMLVideoElement | null>(null);
-  const gestureRef = useRef<HTMLVideoElement | null>(null);
-  const altRef = useRef<HTMLVideoElement | null>(null);
-  const prevSrcRef = useRef<string | undefined>(undefined);
+  const activeRef = useRef<HTMLVideoElement | null>(null);
   const holdTimerRef = useRef<number | null>(null);
+  const veilTimerRef = useRef<number | null>(null);
 
   const uniqueSrcs = Array.from(
-    new Set([media.idleVideo, media.activeVideo, media.walkVideo].filter((s): s is string => Boolean(s)))
+    new Set([media.idleVideo, media.activeVideo].filter((s): s is string => Boolean(s)))
   );
 
   const resolveSrc = (s: PresenterState): string | undefined => {
-    if (s === 'walk' && media.walkVideo && !failedSrcs[media.walkVideo]) return media.walkVideo;
     if (s === 'active' && media.activeVideo && !failedSrcs[media.activeVideo]) return media.activeVideo;
     if (media.idleVideo && !failedSrcs[media.idleVideo]) return media.idleVideo;
     return undefined;
   };
 
   const targetSrc = resolveSrc(state);
-  const activeSrc = playOncePauseMs && isPausedHold ? undefined : targetSrc;
-  const anyReady = activeSrc ? Boolean(readySrcs[activeSrc]) : false;
+  const desiredSrc = playOncePauseMs && isPausedHold ? undefined : targetSrc;
 
-  const refFor = (src: string) => {
-    if (src === media.idleVideo) return idleRef;
-    if (src === media.activeVideo) return gestureRef;
-    return altRef;
-  };
+  const refFor = (src: string) => (src === media.idleVideo ? idleRef : activeRef);
 
-  const clearHoldTimer = () => {
+  const clearTimers = () => {
     if (holdTimerRef.current) {
       window.clearTimeout(holdTimerRef.current);
       holdTimerRef.current = null;
     }
+    if (veilTimerRef.current) {
+      window.clearTimeout(veilTimerRef.current);
+      veilTimerRef.current = null;
+    }
   };
 
-  useEffect(() => {
-    return () => clearHoldTimer();
-  }, []);
+  useEffect(() => () => clearTimers(), []);
 
-  // Immediate manual replay support (e.g. clicking "Play Intro" during the 2-minute pause)
+  // Immediate manual replay (e.g. clicking "Play Intro" during the 2-minute pause)
   useEffect(() => {
     if (!playOncePauseMs || replayTrigger === 0) return;
-    clearHoldTimer();
+    if (holdTimerRef.current) {
+      window.clearTimeout(holdTimerRef.current);
+      holdTimerRef.current = null;
+    }
     setIsPausedHold(false);
+    setDisplayedSrc(targetSrc);
     if (targetSrc) {
       const el = refFor(targetSrc).current;
       if (el) {
         try {
           el.currentTime = 0;
         } catch {
-          // ignore if metadata not ready
+          // ignore
         }
         el.play().catch(() => {});
       }
@@ -100,35 +100,56 @@ export function PresenterMedia({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [replayTrigger]);
 
-  // Smooth dissolve controller: rewind incoming clip right before fading it in,
-  // while keeping outgoing clip running smoothly as it fades out.
+  // Smooth clip switching: brief cinema veil dip avoids awkward double-exposed faces/backgrounds
   useEffect(() => {
-    if (activeSrc === prevSrcRef.current) return;
-    prevSrcRef.current = activeSrc;
+    if (desiredSrc === displayedSrc) return;
 
-    if (!activeSrc) return;
-    const el = refFor(activeSrc).current;
-    if (!el) return;
-
-    if (playOncePauseMs || activeSrc !== media.idleVideo) {
-      try {
-        el.currentTime = 0;
-      } catch {
-        // ignore if metadata not ready
+    if (!veilTransition || !displayedSrc || !desiredSrc) {
+      setDisplayedSrc(desiredSrc);
+      if (desiredSrc) {
+        const el = refFor(desiredSrc).current;
+        if (el) {
+          if (playOncePauseMs || desiredSrc !== media.idleVideo) {
+            try {
+              el.currentTime = 0;
+            } catch {
+              // ignore
+            }
+          }
+          el.play().catch(() => {});
+        }
       }
+      return;
     }
-    const p = el.play();
-    if (p && typeof p.catch === 'function') p.catch(() => {});
+
+    // Dip cleanly through #070709 studio darkness (~280ms down, swap, ~380ms up)
+    setVeilOpacity(0.92);
+    if (veilTimerRef.current) window.clearTimeout(veilTimerRef.current);
+    veilTimerRef.current = window.setTimeout(() => {
+      setDisplayedSrc(desiredSrc);
+      const el = refFor(desiredSrc).current;
+      if (el) {
+        try {
+          el.currentTime = 0;
+        } catch {
+          // ignore
+        }
+        el.play().catch(() => {});
+      }
+      window.requestAnimationFrame(() => setVeilOpacity(0));
+    }, 280);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [activeSrc, playOncePauseMs, media.idleVideo]);
+  }, [desiredSrc, veilTransition]);
 
   const handleEnded = (src: string) => {
-    if (!playOncePauseMs || src !== activeSrc) return;
-    // Smoothly dissolve back to the resting portrait, then wait playOncePauseMs before replaying once
+    if (!playOncePauseMs || src !== displayedSrc) return;
+    // Settle invisibly onto the pixel-matched final frame, hold for 2 min, then replay once
     setIsPausedHold(true);
-    clearHoldTimer();
+    setDisplayedSrc(undefined);
+    if (holdTimerRef.current) window.clearTimeout(holdTimerRef.current);
     holdTimerRef.current = window.setTimeout(() => {
       setIsPausedHold(false);
+      setDisplayedSrc(src);
       const el = refFor(src).current;
       if (el) {
         try {
@@ -141,23 +162,24 @@ export function PresenterMedia({
     }, playOncePauseMs);
   };
 
+  const showPoster = !displayedSrc || !readySrcs[displayedSrc];
   const mirrorClass = mirror ? '-scale-x-100' : '';
 
   return (
-    <div className={`relative h-full w-full ${className}`}>
-      {/* Resting high-res studio poster (instant load & calm resting frame during 2-min pause) */}
+    <div className={`relative h-full w-full overflow-hidden ${className}`}>
+      {/* Pixel-matched resting poster (instant paint & seamless 2-min pause frame) */}
       <img
         src={media.poster}
         alt={alt}
-        className={`h-full w-full ${fitClass} ${objectPositionClass} ${mirrorClass} transition-[opacity,transform] duration-[1200ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
-          anyReady ? 'opacity-0' : `${breathePoster ? 'animate-breathe' : ''} opacity-100`
+        className={`h-full w-full ${fitClass} ${objectPositionClass} ${mirrorClass} transition-opacity duration-300 ${
+          showPoster ? 'opacity-100' : 'opacity-0'
         }`}
       />
 
-      {/* Preloaded video layers with smooth 1.2s cinema dissolve */}
+      {/* Crisp preloaded video layers */}
       {uniqueSrcs.map((src) => {
         if (failedSrcs[src]) return null;
-        const isCurrent = src === activeSrc && Boolean(readySrcs[src]);
+        const isCurrent = src === displayedSrc && Boolean(readySrcs[src]);
         return (
           <video
             key={src}
@@ -173,14 +195,21 @@ export function PresenterMedia({
             onCanPlay={() => setReadySrcs((prev) => ({ ...prev, [src]: true }))}
             onEnded={() => handleEnded(src)}
             onError={() => setFailedSrcs((prev) => ({ ...prev, [src]: true }))}
-            className={`absolute inset-0 h-full w-full ${fitClass} ${objectPositionClass} ${mirrorClass} will-change-[opacity,transform,filter] transition-[opacity,transform,filter] duration-[1200ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
-              isCurrent
-                ? 'scale-100 opacity-100 blur-0'
-                : 'pointer-events-none scale-[1.02] opacity-0 blur-[1.5px]'
+            className={`absolute inset-0 h-full w-full ${fitClass} ${objectPositionClass} ${mirrorClass} ${
+              isCurrent ? 'opacity-100' : 'pointer-events-none opacity-0'
             }`}
           />
         );
       })}
+
+      {/* Cinema lighting dip veil for seamless clip swaps */}
+      {veilTransition && (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-[#070709] transition-opacity duration-300 ease-out"
+          style={{ opacity: veilOpacity }}
+        />
+      )}
     </div>
   );
 }
