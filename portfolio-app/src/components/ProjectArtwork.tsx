@@ -125,30 +125,6 @@ export function ProjectArtwork({ art, index }: Props) {
           </>
         )}
 
-        {art === 'contentiq' && (
-          <>
-            <circle cx="320" cy="176" r="108" stroke="#9B2C2C" strokeOpacity="0.32" strokeWidth="1.2" />
-            <circle cx="320" cy="176" r="64" stroke="#F5F3F0" strokeOpacity="0.18" strokeWidth="1" strokeDasharray="4 5" />
-            {[
-              [175, 118],
-              [210, 250],
-              [445, 112],
-              [470, 236],
-              [320, 68],
-              [320, 282],
-            ].map(([x, y], i) => (
-              <g key={i}>
-                <line x1="320" y1="176" x2={x} y2={y} stroke="#9B2C2C" strokeOpacity="0.55" strokeWidth="1.5" />
-                <circle cx={x} cy={y} r="7" fill="#111115" stroke="#B23A3A" strokeWidth="2" />
-              </g>
-            ))}
-            <circle cx="320" cy="176" r="24" fill="#9B2C2C" fillOpacity="0.28" stroke="#B23A3A" strokeWidth="2" />
-            <circle cx="320" cy="176" r="7" fill="#F5F3F0" />
-            <text x="48" y="62" fill="#B23A3A" fontSize="11" fontFamily="JetBrains Mono, monospace" letterSpacing="1.6">HINDSIGHT MEMORY</text>
-            <text x="424" y="302" fill="#A39E99" fontSize="10.5" fontFamily="JetBrains Mono, monospace">LLAMA 3.3 70B</text>
-          </>
-        )}
-
         {art === 'finpulse' && (
           <>
             <path d="M56 260 L145 215 L220 232 L305 162 L390 184 L485 112 L584 90" stroke="#B23A3A" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />

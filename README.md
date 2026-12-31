@@ -19,7 +19,7 @@
 I am a Computer Science engineer at **VVITU** (Andhra Pradesh, India) building **production-ready AI platforms, real-time web systems, and native Android experiences**. I focus on end-to-end engineering — from autonomous emergency dispatch and cyber forensics to explainable ML, persistent-memory agents, and cross-platform apps.
 
 - **Currently building:** **RescuELINK** (smart-city emergency dispatch), **SilentMic** (Google Meet Add-on), and **FinPulse** (Indian UPI finance tracker + Android APK).
-- **Hackathon & National Tracks:** **CyberTrace** (SIH 2026 · PS-26183), **DharaniDrishti AI** (PS-26017), and **ContentIQ** (HackwithHyderabad 3.0).
+- **Hackathon & National Tracks:** **CyberTrace** (SIH 2026 · PS-26183) and **DharaniDrishti AI** (PS-26017).
 - **Researching:** Explainable AI (SHAP), persistent agent memory, and Quantum Algorithms with **IBM Qiskit**.
 
 ---
@@ -32,7 +32,6 @@ I am a Computer Science engineer at **VVITU** (Andhra Pradesh, India) building *
 | **CyberTrace** | **SIH 2026 · PS-26183 (MHA / I4C).** Enterprise crypto & UPI banking forensics platform with multi-engine analytics, 15-layer security shield & PDF architecture guides. | `JavaScript` `Python` `Forensics` `HTML5/CSS3` | [Live](https://hidayatulla268.github.io/CyberTrace/) · [Repo](https://github.com/Hidayatulla268/CyberTrace) |
 | **DharaniDrishti AI** | **PS-26017.** Predictive analytics & XAI decision support for land acquisition delays using ensemble ML (XGBoost/LightGBM/RF), SHAP waterfalls & Leaflet/Google Maps GIS. | `TypeScript` `React 19` `Python` `XGBoost` `SHAP` | [Repo](https://github.com/Hidayatulla268/Dharanidrishti_Ai) |
 | **SilentMic** | Production **Google Meet Add-on** turning attendees' phones into zero-login microphones with 320px host side panel, floating QR widget, live polls, moderation & CSV/JSON export. | `TypeScript` `Meet SDK` `PWA` `PL/pgSQL` `Docker` | [Live](https://silentmic.vercel.app) · [Repo](https://github.com/Hidayatulla268/Silentmic) |
-| **ContentIQ** | **HackwithHyderabad 3.0.** AI content strategy agent powered by **Hindsight persistent memory** + Groq Llama 3.3 70B to remember campaign benchmarks & brand voice. | `Next.js 16` `TypeScript` `FastAPI` `Hindsight` `Groq` | [Live](https://content-iq-kappa.vercel.app) · [Repo](https://github.com/Hidayatulla268/contentIQ) |
 | **FinPulse** | Indian daily-budgeting & UPI intelligence app parsing HDFC/ICICI/SBI/Axis & GPay/Paytm/PhonePe CSVs, detecting impulse leaks & shipping as **Web + Android APK**. | `Next.js 16` `React 19` `Capacitor` `Chart.js` | [Live](https://hidayatulla268.github.io/FinPulse/) · [Repo](https://github.com/Hidayatulla268/FinPulse) |
 | **Origin-Flow** | Native Android spatial multi-app context engine with service-hosted Jetpack Compose overlay (`OverlayLifecycleOwner`), radial Intent-Wheel & floating workspace stack. | `Kotlin` `Jetpack Compose` `AccessibilityService` | [Repo](https://github.com/Hidayatulla268/Origin-Flow) |
 | **College Portal** | Production 5-role college ERP (Student, Faculty, HOD, DEO, Admin) with AI attendance prediction, emergency leave workflows, syllabus milestones & Excel/PDF exports. | `Django` `Python` `PostgreSQL` `Bootstrap 5` | [Live](https://vvitu-portal.vercel.app) · [Repo](https://github.com/Hidayatulla268/VVITU-portal) |
@@ -47,7 +46,7 @@ I am a Computer Science engineer at **VVITU** (Andhra Pradesh, India) building *
   <img src="https://skillicons.dev/icons?i=ts,js,py,kotlin,react,nextjs,vite,tailwind,fastapi,django,nodejs,postgres,docker,html,css,git,github,vscode&theme=dark" alt="My Skills" />
 </p>
 
-- **AI & ML:** Google Gemini API, Groq Llama 3.3 70B, Hindsight Memory, Multi-Agent Systems, XGBoost, LightGBM, SHAP (XAI)
+- **AI & ML:** Google Gemini API, Multi-Agent Systems, XGBoost, LightGBM, Random Forest, SHAP (XAI)
 - **Web & Mobile:** TypeScript, React 19, Next.js 16, Vite, Tailwind v4, Kotlin, Jetpack Compose, Capacitor, PWAs, Google Meet Add-ons
 - **Backend & Infra:** FastAPI, Django, Node.js, PostgreSQL (PL/pgSQL), Docker, Vercel, Render, Netlify
 - **Quantum Computing:** IBM Qiskit, Qiskit Aer Simulator

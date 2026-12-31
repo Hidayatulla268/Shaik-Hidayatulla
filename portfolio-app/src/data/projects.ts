@@ -3,7 +3,6 @@ export type ProjectArtId =
   | 'cybertrace'
   | 'dharanidrishti'
   | 'silentmic'
-  | 'contentiq'
   | 'finpulse'
   | 'originflow'
   | 'collegeportal';
@@ -142,36 +141,8 @@ export const FLAGSHIP_PROJECTS: ProjectItem[] = [
     art: 'silentmic',
   },
   {
-    id: 'contentiq',
-    index: '05',
-    title: 'ContentIQ',
-    subtitle: 'AI Content Strategy Agent With Persistent Memory',
-    badge: 'HackwithHyderabad 3.0',
-    category: 'Hackathon',
-    role: 'Agentic AI & Backend Engineer',
-    year: '2026',
-    summary:
-      'An AI content strategist powered by Hindsight persistent memory and Groq Llama 3.3 70B that recalls past campaign ROI, voice, and failed angles.',
-    commentary:
-      'Solves stateless LLM amnesia — Hindsight lets this agent learn from past campaign outcomes instead of repeating generic copy.',
-    impactHeadline: 'Stateful memory loop via Hindsight',
-    problem:
-      'Conventional AI content generators are completely amnesic: they forget previously covered topics, repeat underperforming angles, and lose brand context between prompts.',
-    solution:
-      'Integrated Hindsight as a persistent semantic memory layer beneath Groq Llama 3.3 70B inside a FastAPI + Next.js 16 architecture, continuously retrieving campaign benchmarks and refining strategy from real feedback.',
-    highlights: [
-      'Built for the HackwithHyderabad 3.0 official challenge on AI agents that learn with Hindsight.',
-      'FastAPI backend orchestrates memory retention, historical retrieval, and trend detection.',
-      'Modern Next.js 16 frontend packaged with Docker Compose for reproducible deployment.',
-    ],
-    stack: ['Next.js 16', 'TypeScript', 'FastAPI', 'Python', 'Hindsight', 'Groq Llama 3.3', 'Docker'],
-    liveUrl: 'https://content-iq-kappa.vercel.app',
-    githubUrl: 'https://github.com/Hidayatulla268/contentIQ',
-    art: 'contentiq',
-  },
-  {
     id: 'finpulse',
-    index: '06',
+    index: '05',
     title: 'FinPulse',
     subtitle: 'Real-Time Daily Budgeting & UPI Intelligence for India',
     badge: 'Web + Android APK',
@@ -199,7 +170,7 @@ export const FLAGSHIP_PROJECTS: ProjectItem[] = [
   },
   {
     id: 'originflow',
-    index: '07',
+    index: '06',
     title: 'Origin-Flow',
     subtitle: 'Spatial Multi-App Context Engine for Android',
     badge: 'Native Kotlin · Overlay',
@@ -226,7 +197,7 @@ export const FLAGSHIP_PROJECTS: ProjectItem[] = [
   },
   {
     id: 'collegeportal',
-    index: '08',
+    index: '07',
     title: 'College Portal',
     subtitle: 'Production Multi-Role University ERP System',
     badge: '5-Role RBAC ERP',
@@ -288,11 +259,10 @@ export const SKILL_DOMAINS = [
     items: [
       'Google Gemini API',
       'Multimodal Vision',
-      'Groq Llama 3.3 70B',
-      'Hindsight Memory',
       'Multi-Agent Systems',
       'XGBoost',
       'LightGBM',
+      'Random Forest',
       'SHAP (XAI)',
       'IBM Qiskit',
     ],
@@ -307,7 +277,6 @@ export const SKILL_DOMAINS = [
       'Next.js 16',
       'Vite',
       'Tailwind CSS v4',
-      'Framer Motion',
       'FastAPI',
       'Django',
       'Node.js',
@@ -361,9 +330,9 @@ export const EXPERIENCE_TIMELINE = [
   },
   {
     period: 'Aug – Sep 2026',
-    title: 'CyberTrace, DharaniDrishti AI & ContentIQ',
-    org: 'SIH 2026 · HackwithHyderabad 3.0',
-    desc: 'Delivered MHA/I4C forensics (PS-26183), SHAP infrastructure delay forecasting (PS-26017), and persistent-memory content agents.',
+    title: 'CyberTrace & DharaniDrishti AI',
+    org: 'SIH 2026 · National Problem Statements',
+    desc: 'Delivered MHA/I4C crypto & UPI forensics (PS-26183) and SHAP infrastructure delay forecasting (PS-26017).',
   },
   {
     period: '2022 – Present',
