@@ -74,10 +74,10 @@
     opacity: 0;
   }
   20% {
-    opacity: 0.72;
+    opacity: 0.45;
   }
   80% {
-    opacity: 0.45;
+    opacity: 0.28;
   }
   100% {
     transform: translate3d(14px, -46px, 0) scale(1.1);

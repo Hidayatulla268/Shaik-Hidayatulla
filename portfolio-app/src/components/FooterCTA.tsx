@@ -39,7 +39,7 @@ export function FooterCTA() {
         className="pointer-events-none absolute inset-x-0 bottom-0 h-[360px]"
         style={{
           background:
-            'radial-gradient(ellipse 56% 70% at 50% 100%, rgba(212, 175, 55, 0.09) 0%, transparent 72%)',
+            'radial-gradient(ellipse 56% 70% at 50% 100%, rgba(212, 175, 55, 0.045) 0%, transparent 72%)',
         }}
       />
 

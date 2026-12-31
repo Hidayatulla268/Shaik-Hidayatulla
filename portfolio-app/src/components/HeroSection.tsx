@@ -41,16 +41,16 @@ const PROOF_METRICS = [
   },
 ];
 
-// Initial ambient values match the resting smiling poster frame so first paint has zero jump
+// Initial ambient values match the resting smiling poster frame (soft, dimmed executive mood)
 const INITIAL_LIGHT_VARS = {
-  '--ray-o': '0.52',
-  '--arc-o': '0.28',
-  '--left-o': '0.18',
-  '--right-o': '0.14',
-  '--bokeh-o': '0.58',
-  '--wash-o': '0.22',
+  '--ray-o': '0.24',
+  '--arc-o': '0.14',
+  '--left-o': '0.09',
+  '--right-o': '0.07',
+  '--bokeh-o': '0.32',
+  '--wash-o': '0.10',
   '--arc-shift': '0px',
-  '--headline-glow': '0.18',
+  '--headline-glow': '0.08',
 } as CSSProperties;
 
 // Hardware-accelerated true-alpha feathered masks (zero dark overlay bars, zero mask-composite lag)
@@ -78,14 +78,14 @@ export function HeroSection() {
 
     const s = isResting ? sampleHeroLight(7.8) : sampleHeroLight(timeSec);
 
-    const rayOpacity = 0.28 + s.top * 0.62 + s.warm * 0.22;
-    const arcOpacity = 0.14 + s.arc * 0.78;
-    const leftSpill = 0.1 + s.left * 0.72 + s.arc * 0.18;
-    const rightSpill = 0.08 + s.right * 0.72 + s.warm * 0.15;
-    const bokehOpacity = 0.36 + s.bokeh * 0.64;
-    const washOpacity = 0.1 + s.warm * 0.62 + s.arc * 0.16;
-    const arcShiftPx = (s.right - s.left) * 44;
-    const headlineGlow = 0.1 + s.arc * 0.42 + s.left * 0.28;
+    const rayOpacity = 0.10 + s.top * 0.28 + s.warm * 0.10;
+    const arcOpacity = 0.06 + s.arc * 0.34;
+    const leftSpill = 0.04 + s.left * 0.30 + s.arc * 0.08;
+    const rightSpill = 0.03 + s.right * 0.30 + s.warm * 0.06;
+    const bokehOpacity = 0.18 + s.bokeh * 0.34;
+    const washOpacity = 0.04 + s.warm * 0.28 + s.arc * 0.08;
+    const arcShiftPx = (s.right - s.left) * 38;
+    const headlineGlow = 0.04 + s.arc * 0.16 + s.left * 0.10;
 
     el.style.setProperty('--ray-o', rayOpacity.toFixed(3));
     el.style.setProperty('--arc-o', arcOpacity.toFixed(3));
@@ -111,7 +111,7 @@ export function HeroSection() {
           className="pointer-events-none absolute inset-0"
           style={{
             background:
-              'radial-gradient(ellipse 52% 82% at 72% 48%, rgba(22,38,40,0.88) 0%, rgba(18,30,39,0.52) 48%, rgba(15,23,42,0) 80%)',
+              'radial-gradient(ellipse 52% 82% at 72% 48%, rgba(20,34,38,0.62) 0%, rgba(16,26,36,0.34) 48%, rgba(15,23,42,0) 80%)',
           }}
         />
 
@@ -122,7 +122,7 @@ export function HeroSection() {
           style={{
             opacity: 'var(--wash-o)',
             background:
-              'radial-gradient(ellipse 78% 68% at 68% 34%, rgba(212,175,55,0.16) 0%, rgba(196,158,64,0.06) 44%, transparent 76%)',
+              'radial-gradient(ellipse 78% 68% at 68% 34%, rgba(212,175,55,0.11) 0%, rgba(196,158,64,0.04) 44%, transparent 76%)',
             willChange: 'opacity',
           }}
         />
@@ -134,7 +134,7 @@ export function HeroSection() {
           style={{
             opacity: 'var(--ray-o)',
             background:
-              'conic-gradient(from 198deg at 74% -10%, transparent 0deg, rgba(235,198,92,0.17) 10deg, transparent 22deg, rgba(212,175,55,0.14) 34deg, transparent 46deg, rgba(235,198,92,0.12) 58deg, transparent 70deg, rgba(212,175,55,0.09) 82deg, transparent 96deg)',
+              'conic-gradient(from 198deg at 74% -10%, transparent 0deg, rgba(212,175,55,0.12) 10deg, transparent 22deg, rgba(212,175,55,0.09) 34deg, transparent 46deg, rgba(212,175,55,0.08) 58deg, transparent 70deg, rgba(212,175,55,0.06) 82deg, transparent 96deg)',
             willChange: 'opacity',
           }}
         />
@@ -147,7 +147,7 @@ export function HeroSection() {
             opacity: 'var(--arc-o)',
             transform: 'translate3d(var(--arc-shift), 0, 0)',
             background:
-              'radial-gradient(ellipse 68% 26% at 68% 39%, rgba(243,210,115,0.22) 0%, rgba(212,175,55,0.09) 46%, transparent 76%)',
+              'radial-gradient(ellipse 68% 26% at 68% 39%, rgba(212,175,55,0.14) 0%, rgba(212,175,55,0.05) 46%, transparent 76%)',
             willChange: 'opacity, transform',
           }}
         />
@@ -159,7 +159,7 @@ export function HeroSection() {
           style={{
             opacity: 'var(--left-o)',
             background:
-              'radial-gradient(ellipse 46% 52% at 32% 46%, rgba(232,192,84,0.17) 0%, rgba(212,175,55,0.05) 52%, transparent 78%)',
+              'radial-gradient(ellipse 46% 52% at 32% 46%, rgba(212,175,55,0.11) 0%, rgba(212,175,55,0.03) 52%, transparent 78%)',
             willChange: 'opacity',
           }}
         />
@@ -171,7 +171,7 @@ export function HeroSection() {
           style={{
             opacity: 'var(--right-o)',
             background:
-              'radial-gradient(ellipse 32% 54% at 95% 44%, rgba(235,198,92,0.20) 0%, transparent 72%)',
+              'radial-gradient(ellipse 32% 54% at 95% 44%, rgba(212,175,55,0.13) 0%, transparent 72%)',
             willChange: 'opacity',
           }}
         />
@@ -191,8 +191,8 @@ export function HeroSection() {
                 top: m.top,
                 width: `${m.size}px`,
                 height: `${m.size}px`,
-                background: i % 2 === 0 ? '#D4AF37' : '#F3E3A8',
-                boxShadow: '0 0 10px rgba(235,198,92,0.68)',
+                background: i % 2 === 0 ? '#D4AF37' : '#E7D49A',
+                boxShadow: '0 0 6px rgba(212,175,55,0.38)',
                 animationDuration: m.dur,
                 animationDelay: m.delay,
               }}
@@ -291,14 +291,20 @@ export function HeroSection() {
               style={{
                 opacity: 'var(--arc-o)',
                 background:
-                  'radial-gradient(ellipse 62% 54% at 50% 38%, rgba(235,198,92,0.22) 0%, rgba(212,175,55,0.08) 46%, transparent 74%)',
+                  'radial-gradient(ellipse 62% 54% at 50% 38%, rgba(212,175,55,0.13) 0%, rgba(212,175,55,0.04) 46%, transparent 74%)',
                 willChange: 'opacity',
               }}
             />
 
             {/* Nested horizontal + vertical linear alpha masks dissolve ALL 4 borders to 0% opacity without pinching or lagging */}
             <div className="h-full w-full" style={HORIZONTAL_FEATHER_MASK}>
-              <div className="h-full w-full" style={VERTICAL_FEATHER_MASK}>
+              <div
+                className="h-full w-full"
+                style={{
+                  ...VERTICAL_FEATHER_MASK,
+                  filter: 'brightness(0.84) contrast(1.04)',
+                }}
+              >
                 <PresenterMedia
                   media={HERO_PRESENTER_MEDIA}
                   state="idle"
