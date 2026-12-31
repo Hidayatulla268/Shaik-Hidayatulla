@@ -1,32 +1,30 @@
 @import "tailwindcss";
 
 @theme {
-  --color-obsidian: #070709;
-  --color-charcoal: #111115;
-  --color-charcoal-light: #18181f;
-  --color-ivory: #F5F3F0;
-  --color-ash: #A39E99;
-  --color-ash-dim: #6E6A66;
+  --color-obsidian: #060506;
+  --color-charcoal: #0E0C0D;
+  --color-ivory: #F5F0E8;
+  --color-stone: #9E968F;
+  --color-stone-dim: #6C6560;
   --color-brick: #9B2C2C;
-  --color-brick-bright: #B23A3A;
-  --color-brick-ember: #D1524C;
-  --font-display: "Syne", sans-serif;
-  --font-sans: "DM Sans", sans-serif;
+  --color-crimson: #C44841;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Inter", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", monospace;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
-    background-color: #070709;
-    color: #F5F3F0;
-    font-family: "DM Sans", sans-serif;
+    background-color: #060506;
+    color: #F5F0E8;
+    font-family: "Inter", system-ui, sans-serif;
     overflow-x: clip;
   }
 
   body {
-    background-color: #070709;
-    color: #F5F3F0;
+    background-color: #060506;
+    color: #F5F0E8;
     overflow-x: clip;
     min-height: 100vh;
   }
@@ -35,67 +33,22 @@
     width: 4px;
   }
   ::-webkit-scrollbar-track {
-    background: #070709;
+    background: #060506;
   }
   ::-webkit-scrollbar-thumb {
-    background: linear-gradient(to bottom, #B23A3A, #5C1818);
+    background: #7A2323;
     border-radius: 4px;
   }
 }
 
-/* Fixed subtle CSS film-grain overlay (opacity: 0.03) */
-.film-grain {
-  position: fixed;
-  inset: 0;
-  z-index: 60;
-  pointer-events: none;
-  opacity: 0.03;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23grain)'/%3E%3C/svg%3E");
+.font-editorial {
+  font-family: "Cormorant Garamond", Georgia, serif;
 }
 
-/* Seamless presenter cutout masking — dissolves all 4 edges invisibly into #070709 */
-.presenter-mask-hero {
-  -webkit-mask-image:
-    radial-gradient(ellipse 68% 82% at 50% 42%, #000 44%, rgba(0, 0, 0, 0.72) 68%, transparent 96%),
-    linear-gradient(to top, transparent 2%, #000 32%, #000 94%, transparent 100%);
-  -webkit-mask-composite: source-in;
-  mask-image:
-    radial-gradient(ellipse 68% 82% at 50% 42%, #000 44%, rgba(0, 0, 0, 0.72) 68%, transparent 96%),
-    linear-gradient(to top, transparent 2%, #000 32%, #000 94%, transparent 100%);
-  mask-composite: intersect;
-}
-
-.presenter-mask-full {
-  -webkit-mask-image:
-    radial-gradient(ellipse 64% 88% at 50% 48%, #000 46%, rgba(0, 0, 0, 0.74) 70%, transparent 96%),
-    linear-gradient(to top, transparent 0%, #000 20%, #000 96%, transparent 100%);
-  -webkit-mask-composite: source-in;
-  mask-image:
-    radial-gradient(ellipse 64% 88% at 50% 48%, #000 46%, rgba(0, 0, 0, 0.74) 70%, transparent 96%),
-    linear-gradient(to top, transparent 0%, #000 20%, #000 96%, transparent 100%);
-  mask-composite: intersect;
-}
-
-/* Subtle natural breathing animation */
-@keyframes breathe-subtle {
-  0%, 100% {
-    transform: translate3d(0, 0, 0) scale(1.01, 1.01);
-  }
-  50% {
-    transform: translate3d(0, -4px, 0) scale(1.018, 1.028);
-  }
-}
-
-.animate-breathe {
-  transform-origin: center 88%;
-  animation: breathe-subtle 5.2s ease-in-out infinite;
-  will-change: transform;
-}
-
-/* Audio waveform idle & active animation */
+/* Lightweight GPU-only waveform animation */
 @keyframes wave-pulse {
   0%, 100% {
-    transform: scaleY(0.32);
+    transform: scaleY(0.35);
   }
   50% {
     transform: scaleY(1);
@@ -104,34 +57,14 @@
 
 .wave-bar {
   transform-origin: center bottom;
-  transition: transform 0.25s ease;
 }
 
 .wave-bar.playing {
-  animation: wave-pulse 1.15s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
-}
-
-/* Linear-style magnetic cursor spotlight sheen inside project cards */
-.spotlight-card::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 0.35s ease;
-  background: radial-gradient(
-    420px circle at var(--spot-x, 50%) var(--spot-y, 50%),
-    rgba(178, 58, 58, 0.14),
-    transparent 65%
-  );
-}
-.spotlight-card:hover::before {
-  opacity: 1;
+  animation: wave-pulse 1.15s ease-in-out infinite;
+  will-change: transform;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-breathe,
   .wave-bar.playing {
     animation: none !important;
   }
