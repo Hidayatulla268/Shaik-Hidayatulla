@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowUpRight, Play, Square } from 'lucide-react';
 import { HERO_PRESENTER_MEDIA } from '../data/presenterMedia';
-import { PresenterMedia } from './PresenterMedia';
 
 const WAVE_HEIGHTS = [0.45, 0.9, 0.6, 1.0, 0.72];
 
@@ -53,7 +52,6 @@ const PROOF_METRICS = [
 
 export function HeroSection() {
   const [isPlaying, setIsPlaying] = useState(false);
-  const [replayTrigger, setReplayTrigger] = useState(0);
 
   useEffect(() => {
     if ('speechSynthesis' in window) {
@@ -71,7 +69,6 @@ export function HeroSection() {
   const toggleIntro = () => {
     if (!('speechSynthesis' in window)) {
       setIsPlaying((prev) => !prev);
-      if (!isPlaying) setReplayTrigger((n) => n + 1);
       return;
     }
     if (isPlaying) {
@@ -89,7 +86,6 @@ export function HeroSection() {
     utterance.onend = () => setIsPlaying(false);
     utterance.onerror = () => setIsPlaying(false);
     setIsPlaying(true);
-    setReplayTrigger((n) => n + 1);
     window.speechSynthesis.speak(utterance);
   };
 
@@ -142,87 +138,86 @@ export function HeroSection() {
           </div>
         </motion.div>
 
-        {/* RIGHT (40% ≈ 5 cols) — Framed Portrait + Subtle Gold Radial Glow + Floating Status Pill */}
+        {/* RIGHT (40% ≈ 5 cols) — Sleek Circular Editorial Frame with Real Untouched Photo */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.12, ease: 'easeOut' }}
-          className="relative mx-auto w-full max-w-[420px] lg:col-span-5 lg:max-w-none"
+          className="relative mx-auto flex w-full max-w-[390px] flex-col items-center lg:col-span-5 lg:max-w-none"
         >
-          {/* Ambient Champagne Gold radial glow (rgba(212, 175, 55, 0.1)) */}
+          {/* Ambient Champagne Gold radial glow (rgba(212, 175, 55, 0.10)) */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -inset-8 -z-0"
+            className="pointer-events-none absolute top-1/2 left-1/2 h-[360px] w-[360px] -translate-x-1/2 -translate-y-1/2 rounded-full"
             style={{
               background:
-                'radial-gradient(circle at 50% 45%, rgba(212, 175, 55, 0.10) 0%, transparent 70%)',
+                'radial-gradient(circle, rgba(212, 175, 55, 0.12) 0%, transparent 70%)',
             }}
           />
 
-          {/* Floating Status Pill Badge */}
-          <div className="absolute -top-3.5 left-6 z-20 inline-flex items-center gap-2 rounded-full border border-[rgba(212,175,55,0.35)] bg-[#1E293B] px-3.5 py-1.5 shadow-lg">
-            <span className="h-2 w-2 rounded-full bg-[#D4AF37]" />
-            <span className="font-kicker text-[10.5px]">Open to 2026 Roles</span>
-          </div>
-
-          <div className="relative z-10 overflow-hidden rounded-lg border border-[#334155] bg-[#1E293B] shadow-[0_28px_70px_rgba(15,23,42,0.75)]">
-            <div className="relative aspect-[4/5] w-full overflow-hidden">
-              <PresenterMedia
-                media={HERO_PRESENTER_MEDIA}
-                state={isPlaying ? 'active' : 'idle'}
-                alt="Shaik Hidayatulla studio portrait"
-                fitClass="object-cover"
-                objectPositionClass="object-top"
-                playOncePauseMs={120_000}
-                replayTrigger={replayTrigger}
+          {/* Outer Architectural Circular Ring */}
+          <div className="relative rounded-full border border-[rgba(212,175,55,0.28)] bg-[#1E293B]/45 p-3 shadow-[0_28px_70px_rgba(15,23,42,0.72)]">
+            <div className="relative h-[290px] w-[290px] overflow-hidden rounded-full border border-[#334155] bg-[#1E293B] sm:h-[330px] sm:w-[330px] lg:h-[350px] lg:w-[350px]">
+              <img
+                src={HERO_PRESENTER_MEDIA.poster}
+                alt="Shaik Hidayatulla"
+                className="h-full w-full object-cover object-[50%_18%]"
               />
+              {/* Subtle executive edge vignette harmonizing with Midnight Navy */}
               <div
-                className="pointer-events-none absolute inset-x-0 bottom-0 h-28"
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 rounded-full"
                 style={{
-                  background: 'linear-gradient(to top, rgba(15,23,42,0.88) 4%, transparent 100%)',
+                  boxShadow: 'inset 0 0 42px rgba(15, 23, 42, 0.45)',
                 }}
               />
             </div>
 
-            {/* Subtle Voice Intro Footer Bar */}
-            <div className="flex items-center justify-between gap-3 border-t border-[#334155] bg-[#1E293B] px-5 py-3.5">
-              <div>
-                <p className="font-editorial text-[16px] font-semibold leading-tight text-[#FFFFFF]">
-                  Shaik Hidayatulla
-                </p>
-                <p className="text-[11px] uppercase tracking-[0.1em] text-[#CBD5E1]/80">
-                  Andhra Pradesh, India
-                </p>
-              </div>
-              <button
-                type="button"
-                onClick={toggleIntro}
-                className="inline-flex items-center gap-2 rounded-full border border-[#334155] bg-[#0F172A] px-3 py-1.5 text-[11px] font-medium uppercase tracking-[0.1em] text-[#FFFFFF] transition-colors hover:border-[#D4AF37]"
-              >
-                <span className="flex h-4 w-4 items-center justify-center rounded-full bg-[#D4AF37] text-[#0F172A]">
-                  {isPlaying ? (
-                    <Square className="h-1.5 w-1.5 fill-current" />
-                  ) : (
-                    <Play className="ml-0.5 h-1.5 w-1.5 fill-current" />
-                  )}
-                </span>
-                <span>{isPlaying ? 'Stop' : 'Intro'}</span>
-                <span className="flex h-3 items-end gap-[1.5px]" aria-hidden="true">
-                  {WAVE_HEIGHTS.map((h, i) => (
-                    <span
-                      key={i}
-                      className={`wave-bar w-[1.5px] rounded-full bg-[#D4AF37] ${
-                        isPlaying ? 'playing opacity-100' : 'opacity-65'
-                      }`}
-                      style={{
-                        height: `${Math.round(h * 11)}px`,
-                        animationDelay: `${i * 0.12}s`,
-                      }}
-                    />
-                  ))}
-                </span>
-              </button>
+            {/* Floating Status Pill Badge */}
+            <div className="absolute top-5 right-2 z-20 inline-flex items-center gap-2 rounded-full border border-[rgba(212,175,55,0.38)] bg-[#1E293B] px-3.5 py-1.5 shadow-lg sm:right-4">
+              <span className="h-2 w-2 rounded-full bg-[#D4AF37]" />
+              <span className="font-kicker text-[10px]">Open to 2026</span>
             </div>
+          </div>
+
+          {/* Clean Name & Smooth Male Voice Intro Bar below Circle */}
+          <div className="mt-7 flex w-full max-w-[340px] items-center justify-between gap-3 rounded-full border border-[#334155] bg-[#1E293B]/90 px-5 py-3 shadow-lg">
+            <div>
+              <p className="font-editorial text-[16px] font-semibold leading-tight text-[#FFFFFF]">
+                Shaik Hidayatulla
+              </p>
+              <p className="text-[11px] uppercase tracking-[0.1em] text-[#CBD5E1]/80">
+                Andhra Pradesh, India
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={toggleIntro}
+              className="inline-flex items-center gap-2 rounded-full border border-[#334155] bg-[#0F172A] px-3 py-1.5 text-[11px] font-medium uppercase tracking-[0.1em] text-[#FFFFFF] transition-colors hover:border-[#D4AF37]"
+            >
+              <span className="flex h-4 w-4 items-center justify-center rounded-full bg-[#D4AF37] text-[#0F172A]">
+                {isPlaying ? (
+                  <Square className="h-1.5 w-1.5 fill-current" />
+                ) : (
+                  <Play className="ml-0.5 h-1.5 w-1.5 fill-current" />
+                )}
+              </span>
+              <span>{isPlaying ? 'Stop' : 'Intro'}</span>
+              <span className="flex h-3 items-end gap-[1.5px]" aria-hidden="true">
+                {WAVE_HEIGHTS.map((h, i) => (
+                  <span
+                    key={i}
+                    className={`wave-bar w-[1.5px] rounded-full bg-[#D4AF37] ${
+                      isPlaying ? 'playing opacity-100' : 'opacity-65'
+                    }`}
+                    style={{
+                      height: `${Math.round(h * 11)}px`,
+                      animationDelay: `${i * 0.12}s`,
+                    }}
+                  />
+                ))}
+              </span>
+            </button>
           </div>
         </motion.div>
       </div>
