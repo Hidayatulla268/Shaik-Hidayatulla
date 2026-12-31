@@ -13,13 +13,14 @@ interface Props {
   mirror?: boolean;
   playOncePauseMs?: number;
   replayTrigger?: number;
+  onTimeSync?: (timeSec: number, isResting: boolean) => void;
 }
 
 /**
  * Lightweight, zero-lag video presenter:
  * - Only decodes & plays the single visible active clip (pauses automatically when scrolled off-screen).
  * - Uses pixel-matched resting poster frames so load and 2-min pause have zero visual jump.
- * - Uses zero heavy CSS masks or blur filters for buttery 60fps scrolling.
+ * - Optional GPU-friendly `onTimeSync` rAF hook lets page lighting track `<video>.currentTime` with zero React re-renders.
  */
 export function PresenterMedia({
   media,
@@ -31,10 +32,13 @@ export function PresenterMedia({
   mirror = false,
   playOncePauseMs,
   replayTrigger = 0,
+  onTimeSync,
 }: Props) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const holdTimerRef = useRef<number | null>(null);
+  const onTimeSyncRef = useRef(onTimeSync);
+  onTimeSyncRef.current = onTimeSync;
 
   const [inView, setInView] = useState(true);
   const [isPausedHold, setIsPausedHold] = useState(false);
@@ -48,7 +52,7 @@ export function PresenterMedia({
       ? media.activeVideo
       : media.idleVideo;
 
-  // Pause decoder completely when scrolled out of viewport (huge lag fix!)
+  // Pause decoder completely when scrolled out of viewport
   useEffect(() => {
     const el = containerRef.current;
     if (!el) return;
@@ -101,8 +105,28 @@ export function PresenterMedia({
     }
   }, [inView, activeSrc]);
 
+  // Zero-re-render rAF lighting sync while video is actively playing in view
+  useEffect(() => {
+    if (!activeSrc || !inView || isPausedHold) return;
+    if (!onTimeSyncRef.current) return;
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
+
+    let rafId = 0;
+    const tick = () => {
+      const v = videoRef.current;
+      if (v && !v.paused) {
+        onTimeSyncRef.current?.(v.currentTime, false);
+      }
+      rafId = window.requestAnimationFrame(tick);
+    };
+    rafId = window.requestAnimationFrame(tick);
+    return () => window.cancelAnimationFrame(rafId);
+  }, [activeSrc, inView, isPausedHold]);
+
   const handleEnded = () => {
     if (!playOncePauseMs) return;
+    const v = videoRef.current;
+    onTimeSyncRef.current?.(v?.duration || 7.8, true);
     setIsPausedHold(true);
     if (holdTimerRef.current) window.clearTimeout(holdTimerRef.current);
     holdTimerRef.current = window.setTimeout(() => {
@@ -113,7 +137,7 @@ export function PresenterMedia({
   const mirrorStyle = mirror ? { transform: 'scaleX(-1)' } : undefined;
 
   return (
-    <div ref={containerRef} className={`relative h-full w-full overflow-hidden bg-[#0F172A] ${className}`}>
+    <div ref={containerRef} className={`relative h-full w-full overflow-hidden bg-transparent ${className}`}>
       {/* Instant pixel-matched poster frame */}
       <img
         src={media.poster}

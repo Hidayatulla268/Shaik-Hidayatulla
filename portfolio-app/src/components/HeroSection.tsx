@@ -1,6 +1,8 @@
+import { type CSSProperties, useCallback, useRef } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
 import { HERO_PRESENTER_MEDIA } from '../data/presenterMedia';
+import { sampleHeroLight } from '../data/heroLightCurve';
 import { PresenterMedia } from './PresenterMedia';
 
 // Delicate golden bokeh motes positioned to continue the video's golden dust seamlessly across the Hero
@@ -39,31 +41,133 @@ const PROOF_METRICS = [
   },
 ];
 
+// Initial ambient values match the resting smiling poster frame so first paint has zero jump
+const INITIAL_LIGHT_VARS = {
+  '--ray-o': '0.52',
+  '--arc-o': '0.28',
+  '--left-o': '0.18',
+  '--right-o': '0.14',
+  '--bokeh-o': '0.58',
+  '--wash-o': '0.22',
+  '--arc-shift': '0px',
+  '--headline-glow': '0.18',
+} as CSSProperties;
+
 export function HeroSection() {
+  const stageRef = useRef<HTMLDivElement | null>(null);
+
+  // Writes measured video light intensities straight to GPU CSS variables (zero React re-renders!)
+  const handleLightSync = useCallback((timeSec: number, isResting: boolean) => {
+    const el = stageRef.current;
+    if (!el) return;
+
+    const s = isResting ? sampleHeroLight(7.8) : sampleHeroLight(timeSec);
+
+    // Exaggerate slightly within tasteful executive bounds so the spill feels genuinely linked to the video
+    const rayOpacity = 0.28 + s.top * 0.62 + s.warm * 0.22;
+    const arcOpacity = 0.14 + s.arc * 0.78;
+    const leftSpill = 0.1 + s.left * 0.72 + s.arc * 0.18;
+    const rightSpill = 0.08 + s.right * 0.72 + s.warm * 0.15;
+    const bokehOpacity = 0.36 + s.bokeh * 0.64;
+    const washOpacity = 0.1 + s.warm * 0.62 + s.arc * 0.16;
+    const arcShiftPx = (s.right - s.left) * 44;
+    const headlineGlow = 0.1 + s.arc * 0.42 + s.left * 0.28;
+
+    el.style.setProperty('--ray-o', rayOpacity.toFixed(3));
+    el.style.setProperty('--arc-o', arcOpacity.toFixed(3));
+    el.style.setProperty('--left-o', leftSpill.toFixed(3));
+    el.style.setProperty('--right-o', rightSpill.toFixed(3));
+    el.style.setProperty('--bokeh-o', bokehOpacity.toFixed(3));
+    el.style.setProperty('--wash-o', washOpacity.toFixed(3));
+    el.style.setProperty('--arc-shift', `${arcShiftPx.toFixed(1)}px`);
+    el.style.setProperty('--headline-glow', headlineGlow.toFixed(3));
+  }, []);
+
   return (
     <section id="hero" className="relative overflow-hidden bg-[#0F172A] pt-20">
-      {/* FULL-BLEED ATMOSPHERIC STAGE — Video rays & gold bokeh spill seamlessly across the Hero */}
-      <div className="relative flex min-h-[calc(100vh-5rem)] w-full items-center overflow-hidden">
-        {/* Subtle Champagne Gold volumetric sunrays extending from top-right across the #0F172A canvas */}
+      {/* FULL-BLEED ATMOSPHERIC STAGE — Lighting spills dynamically across the entire Hero in lockstep with the video */}
+      <div
+        ref={stageRef}
+        style={INITIAL_LIGHT_VARS}
+        className="relative flex min-h-[calc(100vh-5rem)] w-full items-center overflow-hidden"
+      >
+        {/* Matching deep slate-teal ambient studio pocket behind right side so the video's backdrop dissolves into #0F172A */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0"
           style={{
             background:
-              'conic-gradient(from 205deg at 76% -8%, transparent 0deg, rgba(212,175,55,0.09) 14deg, transparent 28deg, rgba(212,175,55,0.07) 40deg, transparent 54deg, rgba(212,175,55,0.06) 66deg, transparent 84deg)',
-          }}
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0"
-          style={{
-            background:
-              'radial-gradient(ellipse 52% 60% at 74% 38%, rgba(212,175,55,0.10) 0%, transparent 72%), radial-gradient(ellipse 40% 45% at 18% 45%, rgba(212,175,55,0.05) 0%, transparent 70%)',
+              'radial-gradient(ellipse 46% 78% at 74% 52%, rgba(24,42,46,0.72) 0%, rgba(15,23,42,0.18) 58%, transparent 82%)',
           }}
         />
 
-        {/* Lightweight floating golden dust motes unifying the page & video atmosphere */}
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+        {/* Video-synced overall warm Champagne ambience washing subtly over the #0F172A canvas */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0"
+          style={{
+            opacity: 'var(--wash-o)',
+            background:
+              'radial-gradient(ellipse 75% 65% at 68% 34%, rgba(212,175,55,0.16) 0%, rgba(196,158,64,0.06) 44%, transparent 76%)',
+            willChange: 'opacity',
+          }}
+        />
+
+        {/* Video-synced Champagne Gold volumetric sunrays fanning from top-right straight across the Hero */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0"
+          style={{
+            opacity: 'var(--ray-o)',
+            background:
+              'conic-gradient(from 198deg at 74% -10%, transparent 0deg, rgba(235,198,92,0.17) 10deg, transparent 22deg, rgba(212,175,55,0.14) 34deg, transparent 46deg, rgba(235,198,92,0.12) 58deg, transparent 70deg, rgba(212,175,55,0.09) 82deg, transparent 96deg)',
+            willChange: 'opacity',
+          }}
+        />
+
+        {/* Video-synced sweeping curved golden halo extending past the video frame across the webpage */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0"
+          style={{
+            opacity: 'var(--arc-o)',
+            transform: 'translate3d(var(--arc-shift), 0, 0)',
+            background:
+              'radial-gradient(ellipse 64% 24% at 68% 39%, rgba(243,210,115,0.22) 0%, rgba(212,175,55,0.09) 46%, transparent 74%)',
+            willChange: 'opacity, transform',
+          }}
+        />
+
+        {/* Left-edge spilled glow reaching over behind the headline when the video's left rim flares */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0"
+          style={{
+            opacity: 'var(--left-o)',
+            background:
+              'radial-gradient(ellipse 46% 52% at 32% 46%, rgba(232,192,84,0.17) 0%, rgba(212,175,55,0.05) 52%, transparent 78%)',
+            willChange: 'opacity',
+          }}
+        />
+
+        {/* Right-edge spilled glow radiating outward when the video's right rim flares */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0"
+          style={{
+            opacity: 'var(--right-o)',
+            background:
+              'radial-gradient(ellipse 32% 54% at 95% 44%, rgba(235,198,92,0.20) 0%, transparent 72%)',
+            willChange: 'opacity',
+          }}
+        />
+
+        {/* Lightweight floating golden dust motes whose brightness swells synchronously with the video's bokeh burst */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 overflow-hidden"
+          style={{ opacity: 'var(--bokeh-o)', willChange: 'opacity' }}
+        >
           {GOLD_MOTES.map((m, i) => (
             <span
               key={i}
@@ -74,7 +178,7 @@ export function HeroSection() {
                 width: `${m.size}px`,
                 height: `${m.size}px`,
                 background: i % 2 === 0 ? '#D4AF37' : '#F3E3A8',
-                boxShadow: '0 0 8px rgba(212,175,55,0.55)',
+                boxShadow: '0 0 10px rgba(235,198,92,0.68)',
                 animationDuration: m.dur,
                 animationDelay: m.delay,
               }}
@@ -85,7 +189,7 @@ export function HeroSection() {
         {/* Subtle golden hairline corner ornament matching editorial prestige */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute right-8 top-8 hidden h-12 w-12 border-r border-t border-[rgba(212,175,55,0.28)] lg:block"
+          className="pointer-events-none absolute right-8 top-8 hidden h-12 w-12 border-r border-t border-[rgba(212,175,55,0.32)] lg:block"
         />
 
         {/* SINGLE-DECODER RESPONSIVE SPLIT — Zero zooming, exact 9:16 video framing on every screen */}
@@ -111,7 +215,13 @@ export function HeroSection() {
 
             <h1 className="font-editorial text-[clamp(2.6rem,5.2vw,4.55rem)] font-bold leading-[1.06] text-[#FFFFFF]">
               Building Scalable{' '}
-              <span className="font-editorial-italic text-[#D4AF37]">
+              <span
+                className="font-editorial-italic text-[#D4AF37]"
+                style={{
+                  textShadow:
+                    '0 0 28px rgba(235, 198, 92, var(--headline-glow))',
+                }}
+              >
                 Digital Experiences
               </span>{' '}
               with{' '}
@@ -120,10 +230,19 @@ export function HeroSection() {
               </span>
             </h1>
 
-            {/* Matching delicate gold ornament rule */}
+            {/* Matching delicate gold ornament rule glowing with the video */}
             <div aria-hidden="true" className="mt-6 flex items-center gap-2.5">
-              <span className="h-[1px] w-16 bg-gradient-to-r from-[#D4AF37] to-transparent" />
-              <span className="h-1.5 w-1.5 rotate-45 border border-[#D4AF37]/80" />
+              <span
+                className="h-[1px] w-20 bg-gradient-to-r from-[#F3D273] via-[#D4AF37] to-transparent"
+                style={{ opacity: 'var(--ray-o)' }}
+              />
+              <span
+                className="h-1.5 w-1.5 rotate-45 border border-[#F3D273]"
+                style={{
+                  opacity: 'var(--ray-o)',
+                  boxShadow: '0 0 10px rgba(235,198,92,0.65)',
+                }}
+              />
             </div>
 
             <p className="mt-5 max-w-[540px] text-[16.5px] font-normal leading-[1.65] text-[#CBD5E1]">
@@ -142,15 +261,27 @@ export function HeroSection() {
 
               <a
                 href="#contact"
-                className="inline-flex items-center gap-2 rounded border border-[#334155] bg-transparent px-7 py-3.5 text-[13px] font-medium uppercase tracking-[0.1em] text-[#FFFFFF] transition-colors duration-200 hover:border-[#D4AF37] hover:text-[#D4AF37]"
+                className="inline-flex items-center gap-2 rounded border border-[#334155] bg-[#0F172A]/45 px-7 py-3.5 text-[13px] font-medium uppercase tracking-[0.1em] text-[#FFFFFF] transition-colors duration-200 hover:border-[#D4AF37] hover:text-[#D4AF37]"
               >
                 Get in Touch
               </a>
             </div>
           </motion.div>
 
-          {/* RIGHT — Un-zoomed 9:16 Full-Frame Seamless Video (single instance for desktop & mobile) */}
+          {/* RIGHT — Un-zoomed 9:16 Full-Frame Seamless Video synced to page lighting */}
           <div className="order-1 relative mx-auto aspect-[9/16] w-full max-w-[300px] shrink-0 sm:max-w-[330px] lg:order-2 lg:mx-0 lg:h-[calc(100vh-6rem)] lg:min-h-[540px] lg:max-h-[780px] lg:w-auto lg:max-w-none">
+            {/* Soft back-glow halo peeking around the video edges in exact sync with the video's arc flare */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -inset-x-10 -inset-y-6"
+              style={{
+                opacity: 'var(--arc-o)',
+                background:
+                  'radial-gradient(ellipse 68% 58% at 50% 38%, rgba(235,198,92,0.22) 0%, rgba(212,175,55,0.08) 48%, transparent 76%)',
+                willChange: 'opacity',
+              }}
+            />
+
             <PresenterMedia
               media={HERO_PRESENTER_MEDIA}
               state="idle"
@@ -158,23 +289,37 @@ export function HeroSection() {
               fitClass="object-contain"
               objectPositionClass="object-center"
               playOncePauseMs={120_000}
+              onTimeSync={handleLightSync}
             />
-            {/* Soft outer-edge horizontal blend into #0F172A — keeps the entire subject crisp & uncropped */}
+
+            {/* Feather horizontal outer edges straight into the ambient page stage */}
             <div
               aria-hidden="true"
               className="pointer-events-none absolute inset-0"
               style={{
                 background:
-                  'linear-gradient(90deg, #0F172A 0%, rgba(15,23,42,0.55) 6%, transparent 18%, transparent 82%, rgba(15,23,42,0.55) 94%, #0F172A 100%)',
+                  'linear-gradient(90deg, rgba(15,23,42,0.92) 0%, rgba(15,23,42,0.42) 8%, transparent 22%, transparent 78%, rgba(15,23,42,0.42) 92%, rgba(15,23,42,0.92) 100%)',
               }}
             />
-            {/* Soft outer-edge vertical blend into #0F172A */}
+            {/* Feather top & bottom outer edges so rays emerge naturally into the hero sky */}
             <div
               aria-hidden="true"
               className="pointer-events-none absolute inset-0"
               style={{
                 background:
-                  'linear-gradient(to bottom, #0F172A 0%, rgba(15,23,42,0.45) 5%, transparent 14%, transparent 84%, rgba(15,23,42,0.55) 93%, #0F172A 100%)',
+                  'linear-gradient(to bottom, rgba(15,23,42,0.88) 0%, rgba(15,23,42,0.34) 7%, transparent 18%, transparent 82%, rgba(15,23,42,0.48) 92%, #0F172A 100%)',
+              }}
+            />
+            {/* Subtle additive warm light-veil across the feathered edges so the video's glow visibly crosses the boundary */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0"
+              style={{
+                opacity: 'var(--arc-o)',
+                mixBlendMode: 'screen',
+                background:
+                  'linear-gradient(90deg, rgba(235,198,92,0.16) 0%, transparent 18%, transparent 82%, rgba(235,198,92,0.16) 100%)',
+                willChange: 'opacity',
               }}
             />
           </div>
