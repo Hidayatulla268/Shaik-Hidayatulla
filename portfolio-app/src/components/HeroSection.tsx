@@ -49,13 +49,15 @@ export function HeroSection() {
 
     window.speechSynthesis.cancel();
     const utterance = new SpeechSynthesisUtterance(INTRO_SCRIPT);
-    utterance.rate = 0.98;
-    utterance.pitch = 0.96;
+    utterance.rate = 1.1;
+    utterance.pitch = 1.0;
+    utterance.volume = 0.92;
 
     const voices = window.speechSynthesis.getVoices();
     const preferred =
+      voices.find((v) => /en/i.test(v.lang) && /natural|neural|online|aria|samantha|neerja|heera/i.test(v.name)) ||
       voices.find((v) => /en-IN/i.test(v.lang)) ||
-      voices.find((v) => /en-(US|GB)/i.test(v.lang) && /male|daniel|david|google/i.test(v.name)) ||
+      voices.find((v) => /en-(US|GB)/i.test(v.lang) && /google/i.test(v.name)) ||
       voices.find((v) => /^en/i.test(v.lang));
     if (preferred) utterance.voice = preferred;
 
@@ -131,36 +133,43 @@ export function HeroSection() {
                 </p>
               </div>
 
-              {/* Tactile Play Intro Button + Waveform */}
+              {/* Smooth, Refined Play Intro Control + Waveform */}
               <motion.button
                 type="button"
-                whileHover={{ scale: 1.02 }}
-                whileTap={{ scale: 0.97 }}
+                whileTap={{ scale: 0.98 }}
                 onClick={toggleIntro}
-                className={`inline-flex items-center gap-2.5 rounded-full border px-4 py-2 transition-colors ${
+                className={`group inline-flex items-center gap-2.5 rounded-full border px-3.5 py-1.5 backdrop-blur-md transition-all duration-500 ease-out ${
                   isPlaying
-                    ? 'border-[#B23A3A] bg-[#9B2C2C]/30 shadow-[0_0_24px_rgba(178,58,58,0.35)]'
-                    : 'border-[#9B2C2C]/50 bg-[#9B2C2C]/14 hover:bg-[#9B2C2C]/25'
+                    ? 'border-[#B23A3A]/55 bg-[#9B2C2C]/16 shadow-[0_0_20px_rgba(155,44,44,0.20)]'
+                    : 'border-white/[0.10] bg-white/[0.025] hover:border-[#B23A3A]/45 hover:bg-[#9B2C2C]/10 hover:shadow-[0_0_16px_rgba(155,44,44,0.14)]'
                 }`}
               >
-                <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#B23A3A] text-[#F5F3F0]">
+                <span
+                  className={`flex h-6 w-6 items-center justify-center rounded-full transition-all duration-500 ease-out ${
+                    isPlaying
+                      ? 'bg-[#B23A3A]/90 text-[#F5F3F0]'
+                      : 'bg-[#9B2C2C]/75 text-[#F5F3F0]/90 group-hover:bg-[#B23A3A]/85'
+                  }`}
+                >
                   {isPlaying ? (
                     <Square className="h-2.5 w-2.5 fill-current" />
                   ) : (
                     <Play className="ml-0.5 h-2.5 w-2.5 fill-current" />
                   )}
                 </span>
-                <span className="font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-[#F5F3F0]">
+                <span className="font-mono text-[10px] font-normal uppercase tracking-[0.14em] text-[#F5F3F0]/85 transition-colors duration-300 group-hover:text-[#F5F3F0]">
                   {isPlaying ? 'Stop Intro' : 'Play Intro'}
                 </span>
-                <span className="flex h-4 items-end gap-[2.5px]" aria-hidden="true">
+                <span className="flex h-3.5 items-end gap-[2px]" aria-hidden="true">
                   {WAVE_HEIGHTS.map((h, i) => (
                     <span
                       key={i}
-                      className={`wave-bar w-[2px] rounded-full bg-[#B23A3A] ${isPlaying ? 'playing' : ''}`}
+                      className={`wave-bar w-[1.5px] rounded-full bg-[#C75A53]/80 transition-opacity duration-300 group-hover:opacity-100 ${
+                        isPlaying ? 'playing opacity-100' : 'opacity-70'
+                      }`}
                       style={{
-                        height: `${Math.round(h * 15)}px`,
-                        animationDelay: `${i * 0.1}s`,
+                        height: `${Math.round(h * 14)}px`,
+                        animationDelay: `${i * 0.12}s`,
                       }}
                     />
                   ))}
