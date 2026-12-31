@@ -1,14 +1,14 @@
 @import "tailwindcss";
 
 @theme {
-  --color-obsidian: #08080A;
-  --color-surface: #0F0E10;
-  --color-surface-elevated: #141214;
-  --color-ivory: #F4F1EC;
-  --color-muted: #9D9690;
-  --color-dim: #68625E;
-  --color-brick: #A32C2C;
-  --color-crimson: #C94942;
+  --color-obsidian: #090606;
+  --color-surface: #110C0C;
+  --color-surface-soft: #161010;
+  --color-ivory: #F4EFEA;
+  --color-stone: #9F9590;
+  --color-stone-dim: #6C635E;
+  --color-brick: #9E2A2B;
+  --color-crimson: #C2453F;
   --font-display: "Space Grotesk", system-ui, sans-serif;
   --font-italic: "Instrument Serif", Georgia, serif;
   --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
@@ -18,15 +18,15 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    background-color: #08080A;
-    color: #F4F1EC;
+    background-color: #090606;
+    color: #F4EFEA;
     font-family: "Plus Jakarta Sans", system-ui, sans-serif;
     overflow-x: clip;
   }
 
   body {
-    background-color: #08080A;
-    color: #F4F1EC;
+    background-color: #090606;
+    color: #F4EFEA;
     overflow-x: clip;
     min-height: 100vh;
   }
@@ -35,10 +35,10 @@
     width: 4px;
   }
   ::-webkit-scrollbar-track {
-    background: #08080A;
+    background: #090606;
   }
   ::-webkit-scrollbar-thumb {
-    background: #842424;
+    background: #7B2222;
     border-radius: 4px;
   }
 }
@@ -52,7 +52,7 @@
   font-style: italic;
 }
 
-/* Lightweight GPU-only waveform bars */
+/* Gentle GPU-only audio waveform */
 @keyframes wave-pulse {
   0%, 100% {
     transform: scaleY(0.35);

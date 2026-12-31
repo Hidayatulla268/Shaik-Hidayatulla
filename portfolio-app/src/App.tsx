@@ -2,17 +2,19 @@ import { MotionConfig } from 'framer-motion';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
 import { SelectedWorks } from './components/SelectedWorks';
+import { AboutSection } from './components/AboutSection';
 import { SkillsExperience } from './components/SkillsExperience';
 import { FooterCTA } from './components/FooterCTA';
 
 export default function App() {
   return (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-screen bg-[#060506] text-[#F5F0E8]">
+      <div className="min-h-screen bg-[#090606] text-[#F4EFEA]">
         <Navbar />
         <main>
           <HeroSection />
           <SelectedWorks />
+          <AboutSection />
           <SkillsExperience />
         </main>
         <FooterCTA />

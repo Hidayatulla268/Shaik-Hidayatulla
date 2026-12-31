@@ -28,7 +28,7 @@ export function CaseStudyModal({ project, onClose }: Props) {
   return (
     <div
       onClick={onClose}
-      className="fixed inset-0 z-[100] flex items-center justify-center bg-[#08080A]/90 p-4 sm:p-6"
+      className="fixed inset-0 z-[100] flex items-center justify-center bg-[#090606]/90 p-4 sm:p-6"
       role="dialog"
       aria-modal="true"
       aria-labelledby="case-study-title"
