@@ -67,25 +67,6 @@
   color: #D4AF37;
 }
 
-/* Understated GPU-only audio waveform */
-@keyframes wave-pulse {
-  0%, 100% {
-    transform: scaleY(0.35);
-  }
-  50% {
-    transform: scaleY(1);
-  }
-}
-
-.wave-bar {
-  transform-origin: center bottom;
-}
-
-.wave-bar.playing {
-  animation: wave-pulse 1.15s ease-in-out infinite;
-  will-change: transform;
-}
-
 /* Subtle GPU-only floating Champagne Gold dust matching the intro video */
 @keyframes gold-drift {
   0% {
@@ -112,7 +93,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .wave-bar.playing,
   .gold-mote {
     animation: none !important;
   }

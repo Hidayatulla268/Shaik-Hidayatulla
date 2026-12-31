@@ -71,7 +71,7 @@ export function PresenterMedia({
     setVideoReady(false);
   }, [activeSrc]);
 
-  // Manual replay (clicking Play Intro)
+  // Optional manual replay trigger
   useEffect(() => {
     if (!playOncePauseMs || replayTrigger === 0) return;
     if (holdTimerRef.current) {
