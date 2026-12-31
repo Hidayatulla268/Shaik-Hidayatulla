@@ -83,20 +83,20 @@ export function HeroSection() {
   return (
     <section
       id="hero"
-      className="relative flex min-h-screen w-full items-center overflow-hidden bg-[#0B0B0D]"
+      className="relative flex min-h-screen w-full items-center overflow-hidden bg-[#0F172A]"
     >
-      {/* Subtle ambient Brick Red radial glow (rgba(184, 41, 47, 0.12)) */}
+      {/* Gentle ambient Champagne Gold backlighting (rgba(212, 175, 55, 0.08)) */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            'radial-gradient(ellipse 46% 56% at 20% 42%, rgba(184, 41, 47, 0.12) 0%, transparent 70%), radial-gradient(ellipse 48% 58% at 78% 46%, rgba(184, 41, 47, 0.12) 0%, transparent 70%)',
+            'radial-gradient(ellipse 46% 56% at 22% 40%, rgba(212, 175, 55, 0.08) 0%, transparent 72%), radial-gradient(ellipse 48% 58% at 78% 48%, rgba(212, 175, 55, 0.08) 0%, transparent 72%)',
         }}
       />
 
-      {/* Full-bleed seamless right-side portrait melting straight into #0B0B0D */}
-      <div className="pointer-events-none absolute inset-y-0 right-0 hidden w-[60%] lg:block">
+      {/* Seamless full-bleed studio portrait melting straight into Midnight Navy #0F172A */}
+      <div className="pointer-events-none absolute inset-y-0 right-0 hidden w-[58%] lg:block">
         <PresenterMedia
           media={HERO_PRESENTER_MEDIA}
           state={isPlaying ? 'active' : 'idle'}
@@ -110,20 +110,20 @@ export function HeroSection() {
           className="absolute inset-0"
           style={{
             background:
-              'linear-gradient(90deg, #0B0B0D 0%, rgba(11,11,13,0.92) 15%, rgba(11,11,13,0.45) 40%, rgba(11,11,13,0.08) 70%, rgba(11,11,13,0.75) 100%)',
+              'linear-gradient(90deg, #0F172A 0%, rgba(15,23,42,0.92) 16%, rgba(15,23,42,0.48) 42%, rgba(15,23,42,0.12) 72%, rgba(15,23,42,0.78) 100%)',
           }}
         />
         <div
           className="absolute inset-0"
           style={{
             background:
-              'linear-gradient(to top, #0B0B0D 2%, rgba(11,11,13,0.45) 22%, transparent 48%, rgba(11,11,13,0.55) 100%)',
+              'linear-gradient(to top, #0F172A 2%, rgba(15,23,42,0.42) 22%, transparent 50%, rgba(15,23,42,0.58) 100%)',
           }}
         />
       </div>
 
       {/* Main Content */}
-      <div className="relative z-10 mx-auto w-full max-w-[1320px] px-6 pb-16 pt-28 md:px-12 lg:py-28">
+      <div className="relative z-10 mx-auto w-full max-w-[1320px] px-6 pb-16 pt-28 md:px-14 lg:py-28">
         {/* Mobile blended portrait */}
         <div className="relative mx-auto mb-8 aspect-[4/5] w-full max-w-[330px] lg:hidden">
           <PresenterMedia
@@ -139,53 +139,49 @@ export function HeroSection() {
             className="pointer-events-none absolute inset-0"
             style={{
               background:
-                'radial-gradient(ellipse 68% 78% at 50% 42%, transparent 38%, #0B0B0D 96%)',
+                'radial-gradient(ellipse 68% 78% at 50% 42%, transparent 38%, #0F172A 96%)',
             }}
           />
           <div
             className="pointer-events-none absolute inset-x-0 bottom-0 h-[36%]"
             style={{
-              background: 'linear-gradient(to top, #0B0B0D 8%, transparent 100%)',
+              background: 'linear-gradient(to top, #0F172A 8%, transparent 100%)',
             }}
           />
         </div>
 
         <motion.div
-          initial={{ opacity: 0, y: 14 }}
+          initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
           className="max-w-[660px]"
         >
           {/* Kicker */}
-          <div className="mb-6 inline-flex items-center gap-2.5 rounded border border-[#242429] bg-[#141418] px-3.5 py-1.5">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#B8292F]" />
-            <span className="font-code text-[12px] text-[#8E8E93]">
-              Open to 2026 Engineering Roles
+          <div className="mb-6 flex items-center gap-3">
+            <span className="h-[1px] w-8 bg-[#D4AF37]" />
+            <span className="font-kicker text-[11px]">
+              Full-Stack · Applied AI &amp; Systems Engineer
             </span>
           </div>
 
-          {/* Hero Title — Space Grotesk Bold 700, tight -0.03em */}
-          <h1 className="font-heading text-[clamp(3.1rem,6.8vw,5.7rem)] font-bold leading-[0.98] tracking-[-0.03em] text-[#F5F5F7]">
-            Shaik
-            <br />
-            <span className="text-[#B8292F]">Hidayatulla</span>
+          {/* Editorial Prestige Headline */}
+          <h1 className="font-editorial text-[clamp(3rem,6.4vw,5.4rem)] font-bold leading-[1.02] text-[#FFFFFF]">
+            Shaik{' '}
+            <span className="font-editorial-italic text-[#D4AF37]">
+              Hidayatulla
+            </span>
           </h1>
 
-          {/* Role line */}
-          <p className="font-code mt-5 text-[13px] text-[#F5F5F7]/85">
-            Full-Stack · Applied AI &amp; Systems Engineer
+          {/* Subtitle */}
+          <p className="mt-5 max-w-[540px] text-[16.5px] font-normal leading-[1.65] text-[#CBD5E1]">
+            Software engineer crafting refined, dependable systems across autonomous emergency dispatch, cyber forensics, explainable machine learning, real-time web applications, and native Android.
           </p>
 
-          {/* Body Text — Plus Jakarta Sans 400, line-height 1.6 */}
-          <p className="font-body mt-5 max-w-[540px] text-[16px] font-normal leading-[1.6] text-[#8E8E93]">
-            Software engineer building dependable, production-grade systems across autonomous emergency dispatch, cyber forensics, explainable machine learning, real-time web tooling, and native Android.
-          </p>
-
-          {/* Primary & Secondary CTAs + Smooth Male Voice Intro */}
-          <div className="mt-9 flex flex-wrap items-center gap-3.5">
+          {/* Champagne Gold CTA Row + Smooth Male Voice Intro */}
+          <div className="mt-10 flex flex-wrap items-center gap-4">
             <a
               href="#works"
-              className="font-heading inline-flex items-center gap-2 rounded bg-[#B8292F] px-6 py-3 text-sm font-semibold text-[#F5F5F7] transition-colors duration-200 hover:bg-[#961E23]"
+              className="inline-flex items-center gap-2 rounded bg-[#D4AF37] px-6 py-3 text-[13px] font-medium uppercase tracking-[0.08em] text-[#0F172A] transition-colors duration-200 hover:bg-[#B8962E]"
             >
               View Projects
               <ArrowUpRight className="h-4 w-4" />
@@ -193,9 +189,9 @@ export function HeroSection() {
 
             <a
               href="resume.html"
-              className="font-heading inline-flex items-center gap-2 rounded border border-[#242429] bg-[#141418] px-6 py-3 text-sm font-semibold text-[#F5F5F7] transition-colors duration-200 hover:border-[#B8292F]"
+              className="inline-flex items-center gap-2 rounded border border-[#334155] bg-[#1E293B] px-6 py-3 text-[13px] font-medium uppercase tracking-[0.08em] text-[#FFFFFF] transition-colors duration-200 hover:border-[#D4AF37]/60 hover:text-[#D4AF37]"
             >
-              <FileText className="h-4 w-4 text-[#B8292F]" />
+              <FileText className="h-4 w-4 text-[#D4AF37]" />
               Resume
             </a>
 
@@ -204,25 +200,25 @@ export function HeroSection() {
               onClick={toggleIntro}
               className={`group inline-flex items-center gap-2.5 rounded border px-4 py-3 transition-all duration-300 ${
                 isPlaying
-                  ? 'border-[#B8292F] bg-[#141418]'
-                  : 'border-[#242429] bg-[#141418] hover:border-[#B8292F]/70'
+                  ? 'border-[#D4AF37]/60 bg-[#1E293B]'
+                  : 'border-[#334155] bg-[#1E293B]/70 hover:border-[#D4AF37]/40'
               }`}
             >
-              <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#B8292F] text-[#F5F5F7] transition-colors group-hover:bg-[#961E23]">
+              <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#D4AF37] text-[#0F172A] transition-colors group-hover:bg-[#B8962E]">
                 {isPlaying ? (
                   <Square className="h-2 w-2 fill-current" />
                 ) : (
                   <Play className="ml-0.5 h-2 w-2 fill-current" />
                 )}
               </span>
-              <span className="font-code text-[12px] text-[#F5F5F7]">
+              <span className="text-[12px] font-medium uppercase tracking-[0.1em] text-[#FFFFFF]">
                 {isPlaying ? 'Stop' : 'Intro'}
               </span>
               <span className="flex h-3.5 items-end gap-[2px]" aria-hidden="true">
                 {WAVE_HEIGHTS.map((h, i) => (
                   <span
                     key={i}
-                    className={`wave-bar w-[1.5px] rounded-full bg-[#B8292F] ${
+                    className={`wave-bar w-[1.5px] rounded-full bg-[#D4AF37] ${
                       isPlaying ? 'playing opacity-100' : 'opacity-65'
                     }`}
                     style={{
@@ -235,19 +231,19 @@ export function HeroSection() {
             </button>
           </div>
 
-          {/* Sharp Bento Metrics Strip */}
-          <div className="mt-12 grid max-w-[560px] grid-cols-3 divide-x divide-[#242429] rounded border border-[#242429] bg-[#141418]">
-            <div className="p-4">
-              <div className="font-heading text-2xl font-bold text-[#F5F5F7]">7+</div>
-              <div className="font-code mt-1 text-[12px] text-[#8E8E93]">Flagships</div>
+          {/* Executive Metrics Row */}
+          <div className="mt-14 grid max-w-[540px] grid-cols-3 divide-x divide-[#334155] border-y border-[#334155] py-5">
+            <div className="pr-5">
+              <div className="font-editorial text-2xl font-bold text-[#FFFFFF]">7+</div>
+              <div className="font-kicker mt-1 text-[10px]">Flagship Builds</div>
             </div>
-            <div className="p-4">
-              <div className="font-heading text-2xl font-bold text-[#F5F5F7]">5+</div>
-              <div className="font-code mt-1 text-[12px] text-[#8E8E93]">Live Apps</div>
+            <div className="px-5">
+              <div className="font-editorial text-2xl font-bold text-[#FFFFFF]">5+</div>
+              <div className="font-kicker mt-1 text-[10px]">Live Systems</div>
             </div>
-            <div className="p-4">
-              <div className="font-heading text-2xl font-bold text-[#B8292F]">2026</div>
-              <div className="font-code mt-1 text-[12px] text-[#8E8E93]">SIH Track</div>
+            <div className="pl-5">
+              <div className="font-editorial text-2xl font-bold text-[#D4AF37]">2026</div>
+              <div className="font-kicker mt-1 text-[10px]">SIH Track</div>
             </div>
           </div>
         </motion.div>

@@ -9,7 +9,7 @@ import { FooterCTA } from './components/FooterCTA';
 export default function App() {
   return (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-screen bg-[#0B0B0D] text-[#F5F5F7]">
+      <div className="min-h-screen bg-[#0F172A] text-[#FFFFFF]">
         <Navbar />
         <main>
           <HeroSection />

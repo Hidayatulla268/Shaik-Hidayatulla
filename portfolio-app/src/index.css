@@ -1,68 +1,73 @@
 @import "tailwindcss";
 
 @theme {
-  --color-obsidian: #0B0B0D;
-  --color-charcoal: #141418;
-  --color-hairline: #242429;
-  --color-brick: #B8292F;
-  --color-brick-hover: #961E23;
-  --color-alabaster: #F5F5F7;
-  --color-slate-cool: #8E8E93;
-  --font-heading: "Space Grotesk", system-ui, sans-serif;
-  --font-body: "Plus Jakarta Sans", system-ui, sans-serif;
-  --font-code: "Fira Code", ui-monospace, monospace;
+  --color-navy: #0F172A;
+  --color-slate-deep: #1E293B;
+  --color-hairline: #334155;
+  --color-gold: #D4AF37;
+  --color-gold-hover: #B8962E;
+  --color-pure: #FFFFFF;
+  --color-silver: #CBD5E1;
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-sans: "DM Sans", system-ui, sans-serif;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
-    background-color: #0B0B0D;
-    color: #F5F5F7;
-    font-family: "Plus Jakarta Sans", system-ui, sans-serif;
-    line-height: 1.6;
+    background-color: #0F172A;
+    color: #FFFFFF;
+    font-family: "DM Sans", system-ui, sans-serif;
+    line-height: 1.65;
     overflow-x: clip;
   }
 
   body {
-    background-color: #0B0B0D;
-    color: #F5F5F7;
-    font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+    background-color: #0F172A;
+    color: #FFFFFF;
+    font-family: "DM Sans", system-ui, sans-serif;
     overflow-x: clip;
     min-height: 100vh;
   }
 
   h1, h2, h3, h4 {
-    font-family: "Space Grotesk", system-ui, sans-serif;
+    font-family: "Playfair Display", Georgia, serif;
+    letter-spacing: -0.02em;
   }
 
   ::-webkit-scrollbar {
     width: 4px;
   }
   ::-webkit-scrollbar-track {
-    background: #0B0B0D;
+    background: #0F172A;
   }
   ::-webkit-scrollbar-thumb {
-    background: #B8292F;
+    background: #D4AF37;
     border-radius: 2px;
   }
 }
 
-.font-heading {
-  font-family: "Space Grotesk", system-ui, sans-serif;
+.font-editorial {
+  font-family: "Playfair Display", Georgia, serif;
+  letter-spacing: -0.02em;
 }
 
-.font-body {
-  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+.font-editorial-italic {
+  font-family: "Playfair Display", Georgia, serif;
+  font-weight: 700;
+  font-style: italic;
+  letter-spacing: -0.02em;
 }
 
-.font-code {
-  font-family: "Fira Code", ui-monospace, monospace;
-  font-weight: 400;
+.font-kicker {
+  font-family: "DM Sans", system-ui, sans-serif;
+  font-weight: 500;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.12em;
+  color: #D4AF37;
 }
 
-/* Lightweight GPU-only waveform bars */
+/* Understated GPU-only audio waveform */
 @keyframes wave-pulse {
   0%, 100% {
     transform: scaleY(0.35);

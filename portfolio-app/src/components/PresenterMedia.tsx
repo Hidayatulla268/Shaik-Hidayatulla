@@ -113,7 +113,7 @@ export function PresenterMedia({
   const mirrorStyle = mirror ? { transform: 'scaleX(-1)' } : undefined;
 
   return (
-    <div ref={containerRef} className={`relative h-full w-full overflow-hidden bg-[#0B0B0D] ${className}`}>
+    <div ref={containerRef} className={`relative h-full w-full overflow-hidden bg-[#0F172A] ${className}`}>
       {/* Instant pixel-matched poster frame */}
       <img
         src={media.poster}
