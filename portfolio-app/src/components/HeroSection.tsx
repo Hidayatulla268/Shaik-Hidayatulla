@@ -53,6 +53,21 @@ const INITIAL_LIGHT_VARS = {
   '--headline-glow': '0.18',
 } as CSSProperties;
 
+// Hardware-accelerated true-alpha feathered masks (zero dark overlay bars, zero mask-composite lag)
+const HORIZONTAL_FEATHER_MASK: CSSProperties = {
+  maskImage:
+    'linear-gradient(90deg, transparent 0%, rgba(0,0,0,0.22) 6%, rgba(0,0,0,0.72) 14%, #000 24%, #000 76%, rgba(0,0,0,0.72) 86%, rgba(0,0,0,0.22) 94%, transparent 100%)',
+  WebkitMaskImage:
+    'linear-gradient(90deg, transparent 0%, rgba(0,0,0,0.22) 6%, rgba(0,0,0,0.72) 14%, #000 24%, #000 76%, rgba(0,0,0,0.72) 86%, rgba(0,0,0,0.22) 94%, transparent 100%)',
+};
+
+const VERTICAL_FEATHER_MASK: CSSProperties = {
+  maskImage:
+    'linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.25) 6%, rgba(0,0,0,0.78) 14%, #000 22%, #000 76%, rgba(0,0,0,0.68) 86%, rgba(0,0,0,0.20) 94%, transparent 100%)',
+  WebkitMaskImage:
+    'linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.25) 6%, rgba(0,0,0,0.78) 14%, #000 22%, #000 76%, rgba(0,0,0,0.68) 86%, rgba(0,0,0,0.20) 94%, transparent 100%)',
+};
+
 export function HeroSection() {
   const stageRef = useRef<HTMLDivElement | null>(null);
 
@@ -63,7 +78,6 @@ export function HeroSection() {
 
     const s = isResting ? sampleHeroLight(7.8) : sampleHeroLight(timeSec);
 
-    // Exaggerate slightly within tasteful executive bounds so the spill feels genuinely linked to the video
     const rayOpacity = 0.28 + s.top * 0.62 + s.warm * 0.22;
     const arcOpacity = 0.14 + s.arc * 0.78;
     const leftSpill = 0.1 + s.left * 0.72 + s.arc * 0.18;
@@ -91,13 +105,13 @@ export function HeroSection() {
         style={INITIAL_LIGHT_VARS}
         className="relative flex min-h-[calc(100vh-5rem)] w-full items-center overflow-hidden"
       >
-        {/* Matching deep slate-teal ambient studio pocket behind right side so the video's backdrop dissolves into #0F172A */}
+        {/* Seamless deep slate-teal ambient studio backdrop matching the video's exact RGB(22,34,35) tone */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0"
           style={{
             background:
-              'radial-gradient(ellipse 46% 78% at 74% 52%, rgba(24,42,46,0.72) 0%, rgba(15,23,42,0.18) 58%, transparent 82%)',
+              'radial-gradient(ellipse 52% 82% at 72% 48%, rgba(22,38,40,0.88) 0%, rgba(18,30,39,0.52) 48%, rgba(15,23,42,0) 80%)',
           }}
         />
 
@@ -108,7 +122,7 @@ export function HeroSection() {
           style={{
             opacity: 'var(--wash-o)',
             background:
-              'radial-gradient(ellipse 75% 65% at 68% 34%, rgba(212,175,55,0.16) 0%, rgba(196,158,64,0.06) 44%, transparent 76%)',
+              'radial-gradient(ellipse 78% 68% at 68% 34%, rgba(212,175,55,0.16) 0%, rgba(196,158,64,0.06) 44%, transparent 76%)',
             willChange: 'opacity',
           }}
         />
@@ -133,7 +147,7 @@ export function HeroSection() {
             opacity: 'var(--arc-o)',
             transform: 'translate3d(var(--arc-shift), 0, 0)',
             background:
-              'radial-gradient(ellipse 64% 24% at 68% 39%, rgba(243,210,115,0.22) 0%, rgba(212,175,55,0.09) 46%, transparent 74%)',
+              'radial-gradient(ellipse 68% 26% at 68% 39%, rgba(243,210,115,0.22) 0%, rgba(212,175,55,0.09) 46%, transparent 76%)',
             willChange: 'opacity, transform',
           }}
         />
@@ -192,7 +206,7 @@ export function HeroSection() {
           className="pointer-events-none absolute right-8 top-8 hidden h-12 w-12 border-r border-t border-[rgba(212,175,55,0.32)] lg:block"
         />
 
-        {/* SINGLE-DECODER RESPONSIVE SPLIT — Zero zooming, exact 9:16 video framing on every screen */}
+        {/* SINGLE-DECODER RESPONSIVE SPLIT — Zero zooming, exact 9:16 video dissolved straight into the page */}
         <div className="relative z-10 mx-auto grid w-full max-w-[1320px] grid-cols-1 items-center gap-10 px-6 py-10 md:px-14 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-12 lg:py-6">
           {/* LEFT — Editorial Copy & CTAs */}
           <motion.div
@@ -268,60 +282,34 @@ export function HeroSection() {
             </div>
           </motion.div>
 
-          {/* RIGHT — Un-zoomed 9:16 Full-Frame Seamless Video synced to page lighting */}
-          <div className="order-1 relative mx-auto aspect-[9/16] w-full max-w-[300px] shrink-0 sm:max-w-[330px] lg:order-2 lg:mx-0 lg:h-[calc(100vh-6rem)] lg:min-h-[540px] lg:max-h-[780px] lg:w-auto lg:max-w-none">
-            {/* Soft back-glow halo peeking around the video edges in exact sync with the video's arc flare */}
+          {/* RIGHT — Un-zoomed 9:16 video with TRUE ALPHA feathered edges (zero box, zero seam, rays flow right through!) */}
+          <div className="order-1 relative mx-auto aspect-[9/16] w-full max-w-[300px] shrink-0 sm:max-w-[340px] lg:order-2 lg:mx-0 lg:h-[calc(100vh-5.5rem)] lg:min-h-[540px] lg:max-h-[800px] lg:w-auto lg:max-w-none">
+            {/* Wide seamless ambient back-glow extending far past the feathered video */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute -inset-x-10 -inset-y-6"
+              className="pointer-events-none absolute -inset-x-36 -inset-y-20"
               style={{
                 opacity: 'var(--arc-o)',
                 background:
-                  'radial-gradient(ellipse 68% 58% at 50% 38%, rgba(235,198,92,0.22) 0%, rgba(212,175,55,0.08) 48%, transparent 76%)',
+                  'radial-gradient(ellipse 62% 54% at 50% 38%, rgba(235,198,92,0.22) 0%, rgba(212,175,55,0.08) 46%, transparent 74%)',
                 willChange: 'opacity',
               }}
             />
 
-            <PresenterMedia
-              media={HERO_PRESENTER_MEDIA}
-              state="idle"
-              alt="Shaik Hidayatulla studio intro"
-              fitClass="object-contain"
-              objectPositionClass="object-center"
-              playOncePauseMs={120_000}
-              onTimeSync={handleLightSync}
-            />
-
-            {/* Feather horizontal outer edges straight into the ambient page stage */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0"
-              style={{
-                background:
-                  'linear-gradient(90deg, rgba(15,23,42,0.92) 0%, rgba(15,23,42,0.42) 8%, transparent 22%, transparent 78%, rgba(15,23,42,0.42) 92%, rgba(15,23,42,0.92) 100%)',
-              }}
-            />
-            {/* Feather top & bottom outer edges so rays emerge naturally into the hero sky */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0"
-              style={{
-                background:
-                  'linear-gradient(to bottom, rgba(15,23,42,0.88) 0%, rgba(15,23,42,0.34) 7%, transparent 18%, transparent 82%, rgba(15,23,42,0.48) 92%, #0F172A 100%)',
-              }}
-            />
-            {/* Subtle additive warm light-veil across the feathered edges so the video's glow visibly crosses the boundary */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0"
-              style={{
-                opacity: 'var(--arc-o)',
-                mixBlendMode: 'screen',
-                background:
-                  'linear-gradient(90deg, rgba(235,198,92,0.16) 0%, transparent 18%, transparent 82%, rgba(235,198,92,0.16) 100%)',
-                willChange: 'opacity',
-              }}
-            />
+            {/* Nested horizontal + vertical linear alpha masks dissolve ALL 4 borders to 0% opacity without pinching or lagging */}
+            <div className="h-full w-full" style={HORIZONTAL_FEATHER_MASK}>
+              <div className="h-full w-full" style={VERTICAL_FEATHER_MASK}>
+                <PresenterMedia
+                  media={HERO_PRESENTER_MEDIA}
+                  state="idle"
+                  alt="Shaik Hidayatulla studio intro"
+                  fitClass="object-contain"
+                  objectPositionClass="object-center"
+                  playOncePauseMs={120_000}
+                  onTimeSync={handleLightSync}
+                />
+              </div>
+            </div>
           </div>
         </div>
       </div>
