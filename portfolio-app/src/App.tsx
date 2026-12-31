@@ -2,8 +2,7 @@ import { MotionConfig } from 'framer-motion';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
 import { SelectedWorks } from './components/SelectedWorks';
-import { AboutSection } from './components/AboutSection';
-import { SkillsExperience } from './components/SkillsExperience';
+import { AboutExpertiseSection } from './components/AboutExpertiseSection';
 import { FooterCTA } from './components/FooterCTA';
 
 export default function App() {
@@ -14,8 +13,7 @@ export default function App() {
         <main>
           <HeroSection />
           <SelectedWorks />
-          <AboutSection />
-          <SkillsExperience />
+          <AboutExpertiseSection />
         </main>
         <FooterCTA />
       </div>
