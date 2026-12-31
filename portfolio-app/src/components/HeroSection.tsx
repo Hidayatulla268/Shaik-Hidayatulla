@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowDownRight, FileText, Play, Square } from 'lucide-react';
+import { ArrowUpRight, FileText, Play, Square } from 'lucide-react';
 import { HERO_PRESENTER_MEDIA } from '../data/presenterMedia';
 import { PresenterMedia } from './PresenterMedia';
 
@@ -83,10 +83,20 @@ export function HeroSection() {
   return (
     <section
       id="hero"
-      className="relative flex min-h-screen w-full items-center overflow-hidden bg-[#090606]"
+      className="relative flex min-h-screen w-full items-center overflow-hidden bg-[#0B0B0D]"
     >
-      {/* FULL-BLEED BACKGROUND PRESENTER — Zero box, zero border, melts directly into #090606 */}
-      <div className="pointer-events-none absolute inset-y-0 right-0 hidden w-[64%] lg:block">
+      {/* Subtle ambient Brick Red radial glow (rgba(184, 41, 47, 0.12)) */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0"
+        style={{
+          background:
+            'radial-gradient(ellipse 46% 56% at 20% 42%, rgba(184, 41, 47, 0.12) 0%, transparent 70%), radial-gradient(ellipse 48% 58% at 78% 46%, rgba(184, 41, 47, 0.12) 0%, transparent 70%)',
+        }}
+      />
+
+      {/* Full-bleed seamless right-side portrait melting straight into #0B0B0D */}
+      <div className="pointer-events-none absolute inset-y-0 right-0 hidden w-[60%] lg:block">
         <PresenterMedia
           media={HERO_PRESENTER_MEDIA}
           state={isPlaying ? 'active' : 'idle'}
@@ -96,36 +106,26 @@ export function HeroSection() {
           playOncePauseMs={120_000}
           replayTrigger={replayTrigger}
         />
-
-        {/* Smooth feathered blend merging portrait seamlessly into the #090606 page canvas */}
         <div
           className="absolute inset-0"
           style={{
             background:
-              'linear-gradient(90deg, #090606 0%, rgba(9,6,6,0.92) 14%, rgba(9,6,6,0.48) 38%, rgba(9,6,6,0.10) 68%, rgba(9,6,6,0.72) 100%)',
+              'linear-gradient(90deg, #0B0B0D 0%, rgba(11,11,13,0.92) 15%, rgba(11,11,13,0.45) 40%, rgba(11,11,13,0.08) 70%, rgba(11,11,13,0.75) 100%)',
           }}
         />
         <div
           className="absolute inset-0"
           style={{
             background:
-              'linear-gradient(to top, #090606 2%, rgba(9,6,6,0.45) 22%, transparent 48%, rgba(9,6,6,0.55) 100%)',
-          }}
-        />
-        {/* Subtle warm brick-red studio rim glow tying page & portrait together */}
-        <div
-          className="absolute inset-0"
-          style={{
-            background:
-              'radial-gradient(ellipse 52% 58% at 62% 42%, rgba(158,42,43,0.16) 0%, transparent 72%)',
+              'linear-gradient(to top, #0B0B0D 2%, rgba(11,11,13,0.45) 22%, transparent 48%, rgba(11,11,13,0.55) 100%)',
           }}
         />
       </div>
 
-      {/* Content Container sitting organically inside the same unified canvas */}
-      <div className="relative z-10 mx-auto w-full max-w-[1320px] px-6 pb-16 pt-28 md:px-14 lg:py-28">
-        {/* Mobile blended portrait (seamless, no box) */}
-        <div className="relative mx-auto mb-8 aspect-[4/5] w-full max-w-[340px] lg:hidden">
+      {/* Main Content */}
+      <div className="relative z-10 mx-auto w-full max-w-[1320px] px-6 pb-16 pt-28 md:px-12 lg:py-28">
+        {/* Mobile blended portrait */}
+        <div className="relative mx-auto mb-8 aspect-[4/5] w-full max-w-[330px] lg:hidden">
           <PresenterMedia
             media={HERO_PRESENTER_MEDIA}
             state={isPlaying ? 'active' : 'idle'}
@@ -139,13 +139,13 @@ export function HeroSection() {
             className="pointer-events-none absolute inset-0"
             style={{
               background:
-                'radial-gradient(ellipse 68% 78% at 50% 42%, transparent 38%, #090606 96%)',
+                'radial-gradient(ellipse 68% 78% at 50% 42%, transparent 38%, #0B0B0D 96%)',
             }}
           />
           <div
             className="pointer-events-none absolute inset-x-0 bottom-0 h-[36%]"
             style={{
-              background: 'linear-gradient(to top, #090606 8%, transparent 100%)',
+              background: 'linear-gradient(to top, #0B0B0D 8%, transparent 100%)',
             }}
           />
         </div>
@@ -153,66 +153,76 @@ export function HeroSection() {
         <motion.div
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-          className="max-w-[640px]"
+          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+          className="max-w-[660px]"
         >
-          <p className="mb-5 font-mono text-[10.5px] uppercase tracking-[0.22em] text-[#C2453F]">
-            Hello, I’m · Full-Stack &amp; Applied AI Engineer
-          </p>
-
-          <h1 className="font-grotesk text-[clamp(3.1rem,6.8vw,5.8rem)] font-semibold leading-[0.98] tracking-[-0.035em] text-[#F4EFEA]">
-            Shaik{' '}
-            <span className="font-accent text-[clamp(3.6rem,7.8vw,6.6rem)] font-normal tracking-[-0.01em] text-[#C2453F]">
-              Hidayatulla
+          {/* Kicker */}
+          <div className="mb-6 inline-flex items-center gap-2.5 rounded border border-[#242429] bg-[#141418] px-3.5 py-1.5">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#B8292F]" />
+            <span className="font-code text-[12px] text-[#8E8E93]">
+              Open to 2026 Engineering Roles
             </span>
+          </div>
+
+          {/* Hero Title — Space Grotesk Bold 700, tight -0.03em */}
+          <h1 className="font-heading text-[clamp(3.1rem,6.8vw,5.7rem)] font-bold leading-[0.98] tracking-[-0.03em] text-[#F5F5F7]">
+            Shaik
+            <br />
+            <span className="text-[#B8292F]">Hidayatulla</span>
           </h1>
 
-          <p className="mt-6 max-w-[510px] text-[16px] leading-[1.78] text-[#B0A6A0]">
-            Computer Science engineer building thoughtful, dependable software across emergency AI, cyber forensics, explainable machine learning, real-time web apps, and Android.
+          {/* Role line */}
+          <p className="font-code mt-5 text-[13px] text-[#F5F5F7]/85">
+            Full-Stack · Applied AI &amp; Systems Engineer
           </p>
 
-          <div className="mt-9 flex flex-wrap items-center gap-4">
+          {/* Body Text — Plus Jakarta Sans 400, line-height 1.6 */}
+          <p className="font-body mt-5 max-w-[540px] text-[16px] font-normal leading-[1.6] text-[#8E8E93]">
+            Software engineer building dependable, production-grade systems across autonomous emergency dispatch, cyber forensics, explainable machine learning, real-time web tooling, and native Android.
+          </p>
+
+          {/* Primary & Secondary CTAs + Smooth Male Voice Intro */}
+          <div className="mt-9 flex flex-wrap items-center gap-3.5">
             <a
               href="#works"
-              className="inline-flex items-center gap-2 rounded-full bg-[#9E2A2B] px-6 py-3 text-sm font-medium text-[#F4EFEA] transition-colors duration-200 hover:bg-[#B43435]"
+              className="font-heading inline-flex items-center gap-2 rounded bg-[#B8292F] px-6 py-3 text-sm font-semibold text-[#F5F5F7] transition-colors duration-200 hover:bg-[#961E23]"
             >
-              View Work
-              <ArrowDownRight className="h-4 w-4" />
+              View Projects
+              <ArrowUpRight className="h-4 w-4" />
             </a>
 
             <a
               href="resume.html"
-              className="inline-flex items-center gap-2 rounded-full border border-white/15 px-6 py-3 text-sm font-medium text-[#F4EFEA]/90 transition-colors duration-200 hover:border-[#C2453F]/60 hover:text-[#F4EFEA]"
+              className="font-heading inline-flex items-center gap-2 rounded border border-[#242429] bg-[#141418] px-6 py-3 text-sm font-semibold text-[#F5F5F7] transition-colors duration-200 hover:border-[#B8292F]"
             >
-              <FileText className="h-4 w-4 text-[#C2453F]" />
+              <FileText className="h-4 w-4 text-[#B8292F]" />
               Resume
             </a>
 
-            {/* Smooth, restrained male voice intro control (1.1x) */}
             <button
               type="button"
               onClick={toggleIntro}
-              className={`group inline-flex items-center gap-2.5 rounded-full border px-4 py-2.5 transition-all duration-500 ease-out ${
+              className={`group inline-flex items-center gap-2.5 rounded border px-4 py-3 transition-all duration-300 ${
                 isPlaying
-                  ? 'border-[#C2453F]/55 bg-[#9E2A2B]/16'
-                  : 'border-white/[0.10] bg-transparent hover:border-[#C2453F]/45 hover:bg-[#9E2A2B]/10'
+                  ? 'border-[#B8292F] bg-[#141418]'
+                  : 'border-[#242429] bg-[#141418] hover:border-[#B8292F]/70'
               }`}
             >
-              <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#9E2A2B]/80 text-[#F4EFEA] transition-colors duration-300 group-hover:bg-[#C2453F]">
+              <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#B8292F] text-[#F5F5F7] transition-colors group-hover:bg-[#961E23]">
                 {isPlaying ? (
                   <Square className="h-2 w-2 fill-current" />
                 ) : (
                   <Play className="ml-0.5 h-2 w-2 fill-current" />
                 )}
               </span>
-              <span className="text-xs font-medium tracking-wide text-[#F4EFEA]/85 transition-colors group-hover:text-[#F4EFEA]">
-                {isPlaying ? 'Stop Intro' : 'Play Intro'}
+              <span className="font-code text-[12px] text-[#F5F5F7]">
+                {isPlaying ? 'Stop' : 'Intro'}
               </span>
               <span className="flex h-3.5 items-end gap-[2px]" aria-hidden="true">
                 {WAVE_HEIGHTS.map((h, i) => (
                   <span
                     key={i}
-                    className={`wave-bar w-[1.5px] rounded-full bg-[#C2453F]/80 ${
+                    className={`wave-bar w-[1.5px] rounded-full bg-[#B8292F] ${
                       isPlaying ? 'playing opacity-100' : 'opacity-65'
                     }`}
                     style={{
@@ -225,13 +235,20 @@ export function HeroSection() {
             </button>
           </div>
 
-          {/* Quiet open metadata footer line */}
-          <div className="mt-14 flex flex-wrap items-center gap-x-8 gap-y-2 border-t border-white/[0.08] pt-5 font-mono text-[10.5px] uppercase tracking-[0.14em] text-[#9F9590]">
-            <span>Andhra Pradesh, India</span>
-            <span className="text-[#C2453F]">·</span>
-            <span>B.Tech CSE · VVITU</span>
-            <span className="text-[#C2453F]">·</span>
-            <span className="text-[#F4EFEA]">Open for 2026 Roles</span>
+          {/* Sharp Bento Metrics Strip */}
+          <div className="mt-12 grid max-w-[560px] grid-cols-3 divide-x divide-[#242429] rounded border border-[#242429] bg-[#141418]">
+            <div className="p-4">
+              <div className="font-heading text-2xl font-bold text-[#F5F5F7]">7+</div>
+              <div className="font-code mt-1 text-[12px] text-[#8E8E93]">Flagships</div>
+            </div>
+            <div className="p-4">
+              <div className="font-heading text-2xl font-bold text-[#F5F5F7]">5+</div>
+              <div className="font-code mt-1 text-[12px] text-[#8E8E93]">Live Apps</div>
+            </div>
+            <div className="p-4">
+              <div className="font-heading text-2xl font-bold text-[#B8292F]">2026</div>
+              <div className="font-code mt-1 text-[12px] text-[#8E8E93]">SIH Track</div>
+            </div>
           </div>
         </motion.div>
       </div>

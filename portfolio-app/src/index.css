@@ -1,58 +1,68 @@
 @import "tailwindcss";
 
 @theme {
-  --color-obsidian: #090606;
-  --color-surface: #110C0C;
-  --color-surface-soft: #161010;
-  --color-ivory: #F4EFEA;
-  --color-stone: #9F9590;
-  --color-stone-dim: #6C635E;
-  --color-brick: #9E2A2B;
-  --color-crimson: #C2453F;
-  --font-display: "Space Grotesk", system-ui, sans-serif;
-  --font-italic: "Instrument Serif", Georgia, serif;
-  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", monospace;
+  --color-obsidian: #0B0B0D;
+  --color-charcoal: #141418;
+  --color-hairline: #242429;
+  --color-brick: #B8292F;
+  --color-brick-hover: #961E23;
+  --color-alabaster: #F5F5F7;
+  --color-slate-cool: #8E8E93;
+  --font-heading: "Space Grotesk", system-ui, sans-serif;
+  --font-body: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-code: "Fira Code", ui-monospace, monospace;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
-    background-color: #090606;
-    color: #F4EFEA;
+    background-color: #0B0B0D;
+    color: #F5F5F7;
     font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+    line-height: 1.6;
     overflow-x: clip;
   }
 
   body {
-    background-color: #090606;
-    color: #F4EFEA;
+    background-color: #0B0B0D;
+    color: #F5F5F7;
+    font-family: "Plus Jakarta Sans", system-ui, sans-serif;
     overflow-x: clip;
     min-height: 100vh;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: "Space Grotesk", system-ui, sans-serif;
   }
 
   ::-webkit-scrollbar {
     width: 4px;
   }
   ::-webkit-scrollbar-track {
-    background: #090606;
+    background: #0B0B0D;
   }
   ::-webkit-scrollbar-thumb {
-    background: #7B2222;
-    border-radius: 4px;
+    background: #B8292F;
+    border-radius: 2px;
   }
 }
 
-.font-grotesk {
+.font-heading {
   font-family: "Space Grotesk", system-ui, sans-serif;
 }
 
-.font-accent {
-  font-family: "Instrument Serif", Georgia, serif;
-  font-style: italic;
+.font-body {
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
 }
 
-/* Gentle GPU-only audio waveform */
+.font-code {
+  font-family: "Fira Code", ui-monospace, monospace;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+/* Lightweight GPU-only waveform bars */
 @keyframes wave-pulse {
   0%, 100% {
     transform: scaleY(0.35);
