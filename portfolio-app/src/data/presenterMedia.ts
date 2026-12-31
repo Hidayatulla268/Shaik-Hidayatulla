@@ -1,5 +1,7 @@
 /**
- * Presenter Media Manifest — Using Shaik's real, untouched photograph (`shaik-real.jpg`).
+ * Presenter Media Manifest
+ * `hero-gold-intro.mp4`: watermark-free, Midnight Navy & Champagne Gold intro clip
+ * paired with exact pixel-matched smiling resting frame `hero-gold-poster.jpg`.
  */
 export interface PresenterVideoSet {
   poster: string;
@@ -8,9 +10,11 @@ export interface PresenterVideoSet {
 }
 
 export const HERO_PRESENTER_MEDIA: PresenterVideoSet = {
-  poster: 'assets/shaik-real.jpg',
+  poster: 'assets/hero-gold-poster.jpg',
+  idleVideo: 'assets/hero-gold-intro.mp4',
+  activeVideo: 'assets/hero-gold-intro.mp4',
 };
 
 export const PROJECTS_PRESENTER_MEDIA: PresenterVideoSet = {
-  poster: 'assets/shaik-real.jpg',
+  poster: 'assets/hero-gold-poster.jpg',
 };

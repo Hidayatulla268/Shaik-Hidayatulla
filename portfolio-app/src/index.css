@@ -86,8 +86,34 @@
   will-change: transform;
 }
 
+/* Subtle GPU-only floating Champagne Gold dust matching the intro video */
+@keyframes gold-drift {
+  0% {
+    transform: translate3d(0, 12px, 0) scale(0.85);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.72;
+  }
+  80% {
+    opacity: 0.45;
+  }
+  100% {
+    transform: translate3d(14px, -46px, 0) scale(1.1);
+    opacity: 0;
+  }
+}
+
+.gold-mote {
+  animation-name: gold-drift;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  will-change: transform, opacity;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .wave-bar.playing {
+  .wave-bar.playing,
+  .gold-mote {
     animation: none !important;
   }
 }
