@@ -38,7 +38,7 @@ export function CaseStudyModal({ project, onClose }: Props) {
         className="relative max-h-[90vh] w-full max-w-[780px] overflow-y-auto rounded-lg border border-[#334155] bg-[#1E293B] shadow-2xl"
       >
         <div className="relative border-b border-[#334155]">
-          <ProjectArtwork art={project.art} index={project.index} />
+          <ProjectArtwork art={project.art} index={project.index} modal />
           <button
             type="button"
             aria-label="Close case study"
