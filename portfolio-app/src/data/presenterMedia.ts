@@ -1,7 +1,6 @@
 /**
  * Presenter Media Manifest
- * `hero-gold-intro.mp4`: watermark-free, Midnight Navy & Champagne Gold intro clip
- * paired with exact pixel-matched smiling resting frame `hero-gold-poster.jpg`.
+ * Primary Hero portrait: crisp studio three-quarter shot in Midnight Navy with golden rim light.
  */
 export interface PresenterVideoSet {
   poster: string;
@@ -10,11 +9,9 @@ export interface PresenterVideoSet {
 }
 
 export const HERO_PRESENTER_MEDIA: PresenterVideoSet = {
-  poster: 'assets/hero-gold-poster.jpg',
-  idleVideo: 'assets/hero-gold-intro.mp4',
-  activeVideo: 'assets/hero-gold-intro.mp4',
+  poster: 'assets/hero-portrait.jpg',
 };
 
 export const PROJECTS_PRESENTER_MEDIA: PresenterVideoSet = {
-  poster: 'assets/hero-gold-poster.jpg',
+  poster: 'assets/hero-portrait.jpg',
 };
